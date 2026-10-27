@@ -1,0 +1,13 @@
+# Environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw data (~12 GB; download instructions in README.md)
+data/raw/
+
+# Large regenerable caches
+data/processed/eaglei_cache/
+data/processed/eaglei_filtered.parquet
+data/processed/ntl_proto/
