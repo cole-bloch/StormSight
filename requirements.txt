@@ -3,10 +3,12 @@ pandas==3.1.0
 pyarrow==26.0.0
 geopandas==1.2.0
 shapely==2.2.0
+rasterio==1.5.1
 pyproj==3.8.0
 matplotlib==3.11.2
 requests==2.34.2
 beautifulsoup4==4.15.0
+openpyxl==3.1.5
 earthengine-api==1.7.49
 xgboost==3.4.1
 scikit-learn==1.9.1

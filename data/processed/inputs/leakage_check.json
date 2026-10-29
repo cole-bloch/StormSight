@@ -1,0 +1,176 @@
+[
+ {
+  "test": "a",
+  "name": "advisory_time = synoptic_time + 3 h on every forecast row",
+  "result": "PASS",
+  "detail": "lags seen: [np.float64(3.0)]"
+ },
+ {
+  "test": "a",
+  "name": "OFCL track points are forecasts (tau >= 0, valid = synoptic + tau)",
+  "result": "PASS",
+  "detail": "0 bad rows"
+ },
+ {
+  "test": "a",
+  "name": "WPC QPF cycle started >= 6 h before the synoptic time",
+  "result": "PASS",
+  "detail": "0 rows violate; max cycle age 18 h"
+ },
+ {
+  "test": "a",
+  "name": "nhc_wind_probabilities: every product is keyed to an advisory's own synoptic time",
+  "result": "PASS",
+  "detail": "0 product times without a matching advisory"
+ },
+ {
+  "test": "a",
+  "name": "nhc_psurge: every product is keyed to an advisory's own synoptic time",
+  "result": "PASS",
+  "detail": "0 product times without a matching advisory"
+ },
+ {
+  "test": "a",
+  "name": "wpc_qpf: every product is keyed to an advisory's own synoptic time",
+  "result": "PASS",
+  "detail": "0 product times without a matching advisory"
+ },
+ {
+  "test": "a",
+  "name": "forecast_leads: every row issued >= its lead bucket before the county reference time (pre-impact)",
+  "result": "PASS",
+  "detail": "0 rows violate"
+ },
+ {
+  "test": "a",
+  "name": "forecast_leads: each row is the latest eligible advisory, and no eligible pair-bucket is missing",
+  "result": "PASS",
+  "detail": "0 mismatches over 37,053 pair-buckets"
+ },
+ {
+  "test": "a",
+  "name": "forecast_leads: every feature column is a forecast column",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "a",
+  "name": "perturbation (AL092022): corrupting the future best track and the latest advisory leaves every other advisory's forecast columns unchanged",
+  "result": "PASS",
+  "detail": "14 columns x 4,623 rows; max abs change 0; latest advisory changed: True"
+ },
+ {
+  "test": "b",
+  "name": "hindcast_bt: no label / EAGLE-I column is a feature",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "b",
+  "name": "forecast_fc48: no label / EAGLE-I column is a feature",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "b",
+  "name": "forecast_leads: no label / EAGLE-I column is a feature",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "b",
+  "name": "no feature is a near-copy of the label (|Spearman| < 0.9 with peak_frac and peak customers out)",
+  "result": "PASS",
+  "detail": "max |rho| = 0.50 (population)"
+ },
+ {
+  "test": "b",
+  "name": "static features are identical for a county across storms of the same vintage (cannot encode outcomes)",
+  "result": "PASS",
+  "detail": "27 columns checked"
+ },
+ {
+  "test": "b",
+  "name": "the EAGLE-I customer count (label denominator) is not used as exposure",
+  "result": "PASS",
+  "detail": "population (Census) used instead"
+ },
+ {
+  "test": "c",
+  "name": "leave-one-storm-out: no pair in two folds' test sets",
+  "result": "PASS",
+  "detail": "0 duplicates"
+ },
+ {
+  "test": "c",
+  "name": "leave-one-storm-out: every pair is tested exactly once",
+  "result": "PASS",
+  "detail": "10,567 test pairs vs 10,567 pairs"
+ },
+ {
+  "test": "c",
+  "name": "leave-one-storm-out: each storm is one fold's test storm",
+  "result": "PASS",
+  "detail": "46 folds"
+ },
+ {
+  "test": "c",
+  "name": "temporal holdout: train and test storms are disjoint and test is 2022-2025",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "c",
+  "name": "forecast_leads rows all belong to known pairs (so storm folds apply to them)",
+  "result": "PASS",
+  "detail": "0 unknown"
+ },
+ {
+  "test": "d",
+  "name": "hindcast_bt: not both hindcast and forecast columns",
+  "result": "PASS",
+  "detail": "19 hindcast, 0 forecast"
+ },
+ {
+  "test": "d",
+  "name": "hindcast_bt: every listed column exists in inputs_pairs",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "d",
+  "name": "forecast_fc48: not both hindcast and forecast columns",
+  "result": "PASS",
+  "detail": "0 hindcast, 14 forecast"
+ },
+ {
+  "test": "d",
+  "name": "forecast_fc48: every listed column exists in inputs_pairs",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "d",
+  "name": "forecast_leads: not both hindcast and forecast columns",
+  "result": "PASS",
+  "detail": "0 hindcast, 25 forecast"
+ },
+ {
+  "test": "d",
+  "name": "forecast_leads: every listed column exists in forecast_leads + static columns of inputs_pairs",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "d",
+  "name": "forecast_leads joins to inputs_pairs on (storm_id, fips) without column clashes",
+  "result": "PASS",
+  "detail": ""
+ },
+ {
+  "test": "d",
+  "name": "forecast_leads: the only hindcast column is evaluation metadata (actual_lead_h)",
+  "result": "PASS",
+  "detail": "actual_lead_h"
+ }
+]

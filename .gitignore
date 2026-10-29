@@ -11,3 +11,4 @@ data/raw/
 data/processed/eaglei_cache/
 data/processed/eaglei_filtered.parquet
 data/processed/ntl_proto/
+data/raw/census/api_key.txt

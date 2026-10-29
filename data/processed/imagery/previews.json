@@ -1,0 +1,55 @@
+{
+ "county": "Lee County, FL (12071)",
+ "bounds": [
+  -82.2720923576117,
+  26.316245000000002,
+  -81.562216,
+  26.78951762936289
+ ],
+ "scenes": 24,
+ "window": [
+  "2022-07-30 19:05:00",
+  "2022-09-28 19:05:00"
+ ],
+ "collection": "COPERNICUS/S2_SR_HARMONIZED",
+ "cloud_mask": "Cloud Score+ cs_cdf >= 0.6",
+ "vis": {
+  "bands": [
+   "B4",
+   "B3",
+   "B2"
+  ],
+  "min": 0,
+  "max": 2500,
+  "gamma": 1.3
+ },
+ "patches": {
+  "Downtown Fort Myers": {
+   "file": "patch_downtown_fort_myers.png",
+   "bounds": [
+    -81.88486400778618,
+    26.628501616960115,
+    -81.85913599221382,
+    26.651498383039886
+   ]
+  },
+  "Fort Myers Beach": {
+   "file": "patch_fort_myers_beach.png",
+   "bounds": [
+    -81.96284293776417,
+    26.440501616960116,
+    -81.93715706223584,
+    26.463498383039887
+   ]
+  },
+  "Lehigh Acres": {
+   "file": "patch_lehigh_acres.png",
+   "bounds": [
+    -81.65286063162588,
+    26.598501616960114,
+    -81.62713936837412,
+    26.621498383039885
+   ]
+  }
+ }
+}

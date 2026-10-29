@@ -1,0 +1,62 @@
+,group,missing_pct
+dist_km_bt,hazard (best track),0.0
+signed_dist_km_bt,hazard (best track),0.0
+speed_kmh_bt,hazard (best track),0.0
+vmax_kt_near_bt,hazard (best track),0.0
+r34_max_near_bt,hazard (best track),0.0
+r50_max_near_bt,hazard (best track),0.0
+r64_max_near_bt,hazard (best track),0.0
+track_vmax_kt_bt,hazard (best track),0.0
+dist_landfall_km_bt,hazard (best track),0.0
+landfall_vmax_kt,hazard (best track),0.0
+wind_peak_kt_bt,hazard (best track),0.0
+wind_peak_max_kt_bt,hazard (best track),0.0
+gust_peak_kt_bt,hazard (best track),0.0
+hrs_ge34kt_bt,hazard (best track),0.0
+hrs_ge50kt_bt,hazard (best track),0.0
+hrs_ge64kt_bt,hazard (best track),0.0
+rain_obs_mm_mean,hazard (observed),0.0
+rain_obs_mm_max,hazard (observed),0.0
+soil_moisture_7d,hazard (observed),0.1
+fc48_dist_km,hazard (forecast ~48 h),17.0
+fc48_vmax_kt_near,hazard (forecast ~48 h),17.0
+fc48_hrs_to_34kt,hazard (forecast ~48 h),80.2
+fc48_wind_peak_kt,hazard (forecast ~48 h),17.0
+fc48_gust_peak_kt,hazard (forecast ~48 h),17.0
+fc48_hrs_ge34kt,hazard (forecast ~48 h),17.0
+fc48_hrs_ge50kt,hazard (forecast ~48 h),17.0
+fc48_hrs_ge64kt,hazard (forecast ~48 h),17.0
+fc48_wsp34_mean_pct,hazard (forecast ~48 h),17.0
+fc48_wsp50_mean_pct,hazard (forecast ~48 h),17.0
+fc48_wsp64_mean_pct,hazard (forecast ~48 h),17.0
+fc48_qpf72_mean_mm,hazard (forecast ~48 h),17.0
+fc48_psurge3_mean_pct,hazard (forecast ~48 h),91.5
+fc48_psurge6_mean_pct,hazard (forecast ~48 h),91.5
+population,exposure,0.0
+pop_density_per_km2,exposure,0.0
+n_substations,exposure,0.0
+substations_per_1000km2,exposure,0.0
+tx_line_km,exposure,0.0
+tx_line_km_per_km2,exposure,0.0
+tx_line_km_ge230kv,exposure,0.0
+road_km,exposure,0.0
+road_km_per_km2,exposure,0.0
+tree_canopy_pct,vulnerability,0.0
+nlcd_forest_pct,vulnerability,0.0
+nlcd_developed_pct,vulnerability,0.0
+nlcd_wetland_pct,vulnerability,0.0
+canopy_height_m,vulnerability,0.0
+pct_mobile_homes,vulnerability,0.0
+median_year_built,vulnerability,0.0
+pct_age65plus,vulnerability,0.0
+median_hh_income,vulnerability,0.0
+svi_overall,vulnerability,0.0
+saidi_noMED,vulnerability,1.5
+saifi_noMED,vulnerability,2.4
+n_utilities,vulnerability,0.0
+util_share_iou,vulnerability,1.1
+util_share_coop,vulnerability,1.1
+util_share_public,vulnerability,1.1
+elev_mean_m,vulnerability,0.0
+pct_below_3m,vulnerability,0.0
+landfall_month,time,0.0

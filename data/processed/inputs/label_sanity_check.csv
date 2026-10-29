@@ -1,0 +1,19 @@
+storm,state,n_pairs,simultaneous_peak,sum_county_peaks,reference,reference_kind,pct_diff,flag,source
+Michael 2018,FL,31,320785.0,409897.0,400666,peak,-19.9,False,https://www.energy.gov/sites/prod/files/2018/10/f56/Michael%20DOE%20Event%20Summary%20Report%20%234%20Afternoon%20October%2011%2C%202018.pdf
+Michael 2018,GA,156,305314.0,427753.0,470410,peak,-35.1,True,https://www.energy.gov/sites/prod/files/2018/10/f56/Michael%20DOE%20Event%20Summary%20Report%20%236%20Afternoon%20October%2012%2C%202018.pdf
+Michael 2018,AL,42,63264.0,84267.0,87706,lower bound,-27.9,True,https://www.energy.gov/sites/default/files/2018/10/f56/Michael%20DOE%20Event%20Summary%20Report%20%234%20Afternoon%20October%2011%2C%202018_0.pdf
+Michael 2018,NC,100,587824.0,763461.0,587818,peak,0.0,False,https://www.energy.gov/sites/prod/files/2018/10/f56/Michael%20DOE%20Event%20Summary%20Report%20%236%20Afternoon%20October%2012%2C%202018.pdf
+Michael 2018,SC,46,128493.0,214722.0,128493,peak,0.0,False,https://www.energy.gov/sites/prod/files/2018/10/f56/Michael%20DOE%20Event%20Summary%20Report%20%234%20Afternoon%20October%2011%2C%202018.pdf
+Michael 2018,VA,132,572666.0,698739.0,572666,peak,0.0,False,https://www.energy.gov/sites/prod/files/2018/10/f56/Michael%20DOE%20Event%20Summary%20Report%20%236%20Afternoon%20October%2012%2C%202018.pdf
+Ida 2021,LA,63,1042264.0,1130986.0,1075158,peak,-3.1,False,https://www.energy.gov/sites/default/files/2021-09/TLP-WHITE_DOE%20Situation%20Update_Hurricane%20Ida_5.pdf
+Ida 2021,MS,73,122057.0,190309.0,148850,peak,-18.0,False,https://www.energy.gov/sites/default/files/2021-09/TLP-WHITE_DOE%20Situation%20Update_Hurricane%20Ida_5.pdf
+Ian 2022,FL,46,2500576.0,3052618.0,2700000,peak,-7.4,False,https://www.energy.gov/sites/default/files/2022-09/TLP-CLEAR_Ian_DOE%20Situation%20Update_4_CLEAN_0.pdf
+Ian 2022,SC,43,248211.0,350363.0,243000,lower bound,2.1,False,https://www.energy.gov/sites/default/files/2022-09/Ian_DOE%20Situation_Update_6.pdf
+Ian 2022,NC,75,381741.0,491483.0,326000,lower bound,17.1,False,https://www.energy.gov/sites/default/files/2022-10/TLP-CLEAR_Ian_DOE%20Situation%20Update_7%20CLEAN.pdf
+Ian 2022,VA,14,36205.0,47036.0,100000,lower bound,-63.8,True,https://www.energy.gov/sites/default/files/2022-10/TLP-CLEAR_Ian_DOE%20Situation%20Update_7%20CLEAN.pdf
+Beryl 2024,TX,117,2758468.0,2967357.0,2800000,peak,-1.5,False,https://www.energy.gov/sites/default/files/2024-07/TLP-CLEAR-DOE-Situation-Report-Beryl-02-clean.pdf
+Helene 2024,FL,50,1273035.0,1372640.0,1323821,peak,-3.8,False,https://www.energy.gov/sites/default/files/2024-10/Hurricane%20Helene%20Situation%20Report%205.pdf
+Helene 2024,GA,159,1100015.0,1283347.0,1100015,peak,0.0,False,https://www.energy.gov/sites/default/files/2024-10/Hurricane%20Helene%20Situation%20Report%205.pdf
+Helene 2024,SC,39,1344698.0,1456241.0,1372295,peak,-2.0,False,https://www.energy.gov/sites/default/files/2024-10/Hurricane%20Helene%20Situation%20Report%205.pdf
+Helene 2024,NC,37,845538.0,1105999.0,1004273,peak,-15.8,False,https://www.energy.gov/sites/default/files/2024-10/Hurricane%20Helene%20Situation%20Report%205.pdf
+Helene 2024,VA,12,112598.0,118771.0,243827,peak,-53.8,True,https://www.energy.gov/sites/default/files/2024-10/Hurricane%20Helene%20Situation%20Report%205.pdf

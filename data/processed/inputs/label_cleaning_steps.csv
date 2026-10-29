@@ -1,0 +1,8 @@
+step,rule,before,after
+Blank EAGLE-I rows,rows in storm windows with a blank customers_out,"196,552 blank rows",dropped (0 left)
+Doubled readings,snapshots 1.9-2.1x both neighbours (feed artifact) replaced by the larger neighbour,"sum of pair peaks 61,983,135","6,826 snapshots fixed; sum 58,413,026; 122 pair peaks lowered"
+Customer-total fallback,EAGLE-I MCC denominator replaced by population x median ratio when customers/resident is outside 0.2-2.0 or MCC is missing,35 pairs without a denominator; 375 pairs with peak_frac > 1,0 without; 250 with peak_frac > 1; 643 pairs use the fallback
+Connecticut FIPS,EAGLE-I uses the 8 legacy CT counties; 2022+ Census files use planning regions,"57 CT pairs, 0 join to EAGLE-I","57 CT pairs, 57 with EAGLE-I rows"
+Nicole cutoff,"the early local 2022 file ends 2022-11-12 18:30, inside Nicole's window (to 2022-11-17)","146 Nicole pairs, all window-truncated (excluded)",146 usable with the full figshare 2022 file
+2017 coverage,no coverage_history before 2018; a county with no rows counts as zero only if it reports elsewhere in that year's file,"85 2017 pairs with no rows, all treated as zero","78 likely zero, 7 uncovered (excluded)"
+Usable-label filter,"observed or likely-zero label, untruncated window","10,624 candidate pairs","10,567 modeling pairs"
