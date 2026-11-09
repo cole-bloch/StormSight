@@ -1,0 +1,4 @@
+# regenerable with: python m2/simulate.py 50 && python m2/run.py
+out/samples.npz
+out/scenarios.parquet
+__pycache__/
