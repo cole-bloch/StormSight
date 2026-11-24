@@ -16,3 +16,9 @@ nbformat==5.11.1
 jupyter==1.1.1
 nbconvert==7.17.2
 ipykernel==7.4.0
+# boundary tracker (boundary/). On a PC with an Nvidia card, install torch from pytorch.org first.
+torch==2.14.1
+s3fs==2026.4.0
+h5py==3.16.0
+scikit-image==0.26.0
+pillow==12.3.0

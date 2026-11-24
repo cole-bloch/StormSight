@@ -1,0 +1,101 @@
+1512 frames in memory, device mps
+fold=0 epoch=1 train_loss=0.1271 minutes=0.4193
+fold=0 epoch=2 train_loss=0.0410 minutes=0.8165
+fold=0 epoch=3 train_loss=0.0241 minutes=1.2191
+fold=0 epoch=4 train_loss=0.0218 minutes=1.6354
+fold=0 epoch=5 train_loss=0.0209 minutes=2.0726 test_iou_shield=0.2579 test_iou_wind34=0.1646 test_iou_wind50=0.1009 test_iou_wind64=0.0000
+fold=0 epoch=6 train_loss=0.0202 minutes=2.7522
+fold=0 epoch=7 train_loss=0.0198 minutes=3.5731
+fold=0 epoch=8 train_loss=0.0192 minutes=4.1259
+fold=0 epoch=9 train_loss=0.0189 minutes=4.6343
+fold=0 epoch=10 train_loss=0.0176 minutes=5.1275 test_iou_shield=0.3575 test_iou_wind34=0.2212 test_iou_wind50=0.0186 test_iou_wind64=0.0000
+fold=0 epoch=11 train_loss=0.0179 minutes=5.7056
+fold=0 epoch=12 train_loss=0.0171 minutes=6.1919
+fold=0 epoch=13 train_loss=0.0165 minutes=6.6894
+fold=0 epoch=14 train_loss=0.0168 minutes=7.2006
+fold=0 epoch=15 train_loss=0.0152 minutes=7.7371 test_iou_shield=0.4220 test_iou_wind34=0.2529 test_iou_wind50=0.0785 test_iou_wind64=0.0000
+fold=0 epoch=16 train_loss=0.0165 minutes=8.3435
+fold=0 epoch=17 train_loss=0.0153 minutes=8.8684
+fold=0 epoch=18 train_loss=0.0151 minutes=10.6955
+fold=0 epoch=19 train_loss=0.0147 minutes=25.9384
+fold=0 epoch=20 train_loss=0.0152 minutes=33.0997 test_iou_shield=0.4243 test_iou_wind34=0.2870 test_iou_wind50=0.1190 test_iou_wind64=0.0000
+fold=1 epoch=1 train_loss=0.1199 minutes=10.3590
+fold=1 epoch=2 train_loss=0.0448 minutes=26.7179
+fold=1 epoch=3 train_loss=0.0253 minutes=39.0425
+fold=1 epoch=4 train_loss=0.0214 minutes=49.3234
+fold=1 epoch=5 train_loss=0.0198 minutes=62.7071 test_iou_shield=0.2937 test_iou_wind34=0.1708 test_iou_wind50=0.0716 test_iou_wind64=0.0232
+fold=1 epoch=6 train_loss=0.0192 minutes=70.6372
+fold=1 epoch=7 train_loss=0.0180 minutes=96.8370
+fold=1 epoch=8 train_loss=0.0180 minutes=111.9302
+fold=1 epoch=9 train_loss=0.0177 minutes=131.1804
+fold=1 epoch=10 train_loss=0.0171 minutes=152.0710 test_iou_shield=0.3402 test_iou_wind34=0.2700 test_iou_wind50=0.0649 test_iou_wind64=0.0000
+fold=1 epoch=11 train_loss=0.0162 minutes=204.4482
+fold=1 epoch=12 train_loss=0.0165 minutes=207.0995
+fold=1 epoch=13 train_loss=0.0157 minutes=213.3770
+fold=1 epoch=14 train_loss=0.0148 minutes=236.2924
+fold=1 epoch=15 train_loss=0.0147 minutes=253.1783 test_iou_shield=0.4327 test_iou_wind34=0.3012 test_iou_wind50=0.1033 test_iou_wind64=0.0107
+fold=1 epoch=16 train_loss=0.0149 minutes=266.6768
+fold=1 epoch=17 train_loss=0.0134 minutes=272.5744
+fold=1 epoch=18 train_loss=0.0134 minutes=277.4062
+fold=1 epoch=19 train_loss=0.0130 minutes=287.4705
+fold=1 epoch=20 train_loss=0.0140 minutes=321.1068 test_iou_shield=0.4510 test_iou_wind34=0.3565 test_iou_wind50=0.1629 test_iou_wind64=0.0302
+fold=2 epoch=1 train_loss=0.0986 minutes=19.1274
+fold=2 epoch=2 train_loss=0.0412 minutes=29.8670
+fold=2 epoch=3 train_loss=0.0282 minutes=40.5033
+fold=2 epoch=4 train_loss=0.0243 minutes=75.4549
+fold=2 epoch=5 train_loss=0.0228 minutes=89.4195 test_iou_shield=0.3239 test_iou_wind34=0.1546 test_iou_wind50=0.0042 test_iou_wind64=0.0000
+fold=2 epoch=6 train_loss=0.0206 minutes=121.3121
+fold=2 epoch=7 train_loss=0.0195 minutes=129.5501
+fold=2 epoch=8 train_loss=0.0208 minutes=155.1046
+fold=2 epoch=9 train_loss=0.0196 minutes=175.3375
+fold=2 epoch=10 train_loss=0.0203 minutes=195.8426 test_iou_shield=0.2486 test_iou_wind34=0.1322 test_iou_wind50=0.0072 test_iou_wind64=0.0000
+fold=2 epoch=11 train_loss=0.0183 minutes=223.3112
+fold=2 epoch=12 train_loss=0.0180 minutes=226.7609
+fold=2 epoch=13 train_loss=0.0183 minutes=261.0458
+fold=2 epoch=14 train_loss=0.0180 minutes=275.8368
+fold=2 epoch=15 train_loss=0.0175 minutes=284.8945 test_iou_shield=0.3566 test_iou_wind34=0.1844 test_iou_wind50=0.0807 test_iou_wind64=0.0041
+fold=2 epoch=16 train_loss=0.0167 minutes=320.0918
+fold=2 epoch=17 train_loss=0.0167 minutes=325.9056
+fold=2 epoch=18 train_loss=0.0158 minutes=334.8061
+fold=2 epoch=19 train_loss=0.0157 minutes=338.8524
+fold=2 epoch=20 train_loss=0.0153 minutes=341.4024 test_iou_shield=0.4319 test_iou_wind34=0.1966 test_iou_wind50=0.0840 test_iou_wind64=0.0265
+fold=3 epoch=1 train_loss=0.1215 minutes=27.5374
+fold=3 epoch=2 train_loss=0.0456 minutes=45.9079
+fold=3 epoch=3 train_loss=0.0253 minutes=52.7019
+fold=3 epoch=4 train_loss=0.0214 minutes=106.8791
+fold=3 epoch=5 train_loss=0.0193 minutes=117.4589 test_iou_shield=0.3124 test_iou_wind34=0.1010 test_iou_wind50=0.0193 test_iou_wind64=0.0000
+fold=3 epoch=6 train_loss=0.0203 minutes=123.1015
+fold=3 epoch=7 train_loss=0.0181 minutes=160.5082
+fold=3 epoch=8 train_loss=0.0191 minutes=174.2080
+fold=3 epoch=9 train_loss=0.0188 minutes=205.3569
+fold=3 epoch=10 train_loss=0.0176 minutes=218.9907 test_iou_shield=0.2267 test_iou_wind34=0.1220 test_iou_wind50=0.0695 test_iou_wind64=0.0002
+fold=3 epoch=11 train_loss=0.0164 minutes=227.3581
+fold=3 epoch=12 train_loss=0.0172 minutes=230.4305
+fold=3 epoch=13 train_loss=0.0163 minutes=249.4698
+fold=3 epoch=14 train_loss=0.0158 minutes=274.3565
+fold=3 epoch=15 train_loss=0.0158 minutes=300.9646 test_iou_shield=0.2994 test_iou_wind34=0.1541 test_iou_wind50=0.0711 test_iou_wind64=0.0025
+fold=3 epoch=16 train_loss=0.0139 minutes=315.1334
+fold=3 epoch=17 train_loss=0.0146 minutes=322.3874
+fold=3 epoch=18 train_loss=0.0146 minutes=340.5577
+fold=3 epoch=19 train_loss=0.0148 minutes=364.1449
+fold=3 epoch=20 train_loss=0.0142 minutes=365.0042 test_iou_shield=0.3023 test_iou_wind34=0.1829 test_iou_wind50=0.0955 test_iou_wind64=0.0302
+fold=4 epoch=1 train_loss=0.1206 minutes=18.1806
+fold=4 epoch=2 train_loss=0.0402 minutes=40.2347
+fold=4 epoch=3 train_loss=0.0268 minutes=45.9401
+fold=4 epoch=4 train_loss=0.0223 minutes=67.9870
+fold=4 epoch=5 train_loss=0.0221 minutes=80.5454 test_iou_shield=0.2587 test_iou_wind34=0.0255 test_iou_wind50=0.0021 test_iou_wind64=0.0000
+fold=4 epoch=6 train_loss=0.0209 minutes=101.0230
+fold=4 epoch=7 train_loss=0.0212 minutes=109.6772
+fold=4 epoch=8 train_loss=0.0189 minutes=131.1835
+fold=4 epoch=9 train_loss=0.0180 minutes=151.2081
+fold=4 epoch=10 train_loss=0.0193 minutes=176.3480 test_iou_shield=0.3145 test_iou_wind34=0.1917 test_iou_wind50=0.0345 test_iou_wind64=0.0000
+fold=4 epoch=11 train_loss=0.0192 minutes=191.4037
+fold=4 epoch=12 train_loss=0.0181 minutes=202.7703
+fold=4 epoch=13 train_loss=0.0165 minutes=226.8800
+fold=4 epoch=14 train_loss=0.0178 minutes=234.4001
+fold=4 epoch=15 train_loss=0.0164 minutes=242.8374 test_iou_shield=0.3691 test_iou_wind34=0.1817 test_iou_wind50=0.0827 test_iou_wind64=0.0000
+fold=4 epoch=16 train_loss=0.0161 minutes=253.3087
+fold=4 epoch=17 train_loss=0.0155 minutes=259.1827
+fold=4 epoch=18 train_loss=0.0151 minutes=262.5467
+fold=4 epoch=19 train_loss=0.0150 minutes=264.8617
+fold=4 epoch=20 train_loss=0.0150 minutes=273.2931 test_iou_shield=0.3991 test_iou_wind34=0.1910 test_iou_wind50=0.1061 test_iou_wind64=0.0052

@@ -1,5 +1,63 @@
 # STAT 4243 — Hurricane power-outage prediction
 
+## Start here: what to download after cloning
+
+The repository holds the code, the reports, the small result tables and the five trained boundary-tracker
+models. The large data (about 25 GB on the original machine) is not in git. Everything below is public and
+needs no login except Earth Engine.
+
+**1. Set up Python** (once):
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+On a PC with an Nvidia card, install PyTorch first from https://pytorch.org/get-started/locally/ (choose the
+CUDA build), then run the line above. On Windows the commands are `.venv\Scripts\python` and `.venv\Scripts\pip`.
+
+**2. Boundary tracker (`boundary/`): nothing to download by hand.**
+
+| What | Source | How it arrives |
+|---|---|---|
+| Trained models (5 files, 31 MB each) | in this repository, `data/processed/boundary/model_v4_fold*.pt` | already there |
+| Viewer data for all 46 storms | in this repository, `boundary/viewer/data/` | already there |
+| Storm records (HURDAT2) | https://www.nhc.noaa.gov/data/hurdat/ | downloaded by the scripts on first use |
+| Coastlines and borders (Natural Earth 1:50m) | https://github.com/nvkelso/natural-earth-vector/tree/master/geojson | downloaded by the scripts on first use |
+| Satellite pictures (GridSat-B1, 1.6 GB after cropping) | public NOAA bucket on Amazon S3, https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/index.html (described at https://www.ncei.noaa.gov/products/gridded-geostationary-brightness-temperature) | run the two fetch commands below |
+
+Works straight after cloning, with no data download:
+
+```bash
+cd boundary/viewer && python3 -m http.server 8765      # then open http://localhost:8765
+.venv/bin/python boundary/draw.py --tag v4 2025-10-28T12   # outline any date; fetches the three pictures it needs
+```
+
+To retrain or rescore, fetch the pictures and rebuild the answer keys first (about 20 minutes), then train
+(about 2 hours 40 minutes on an Apple M4 Pro):
+
+```bash
+.venv/bin/python boundary/fetch_gridsat.py        # pictures of the 46 storms
+.venv/bin/python boundary/fetch_extra.py          # pictures of the 69 extra training hurricanes
+.venv/bin/python boundary/labels.py               # answer keys
+.venv/bin/python boundary/train.py --tag v4 --extra
+cd boundary && ../.venv/bin/python evaluate.py pred_v4 && ../.venv/bin/python export_viewer.py pred_v4
+```
+
+What was done and every score: `boundary/IMPROVEMENTS_LOG.md` and `boundary/report/StormSight_boundary_tracker.pdf`.
+
+**3. Outage models (notebooks and `cnn/`): one manual download.**
+
+| What | Source | Where to put it |
+|---|---|---|
+| EAGLE-I outage records, `eaglei_outages_2014.csv` to `eaglei_outages_2025.csv` and `coverage_history.csv` | https://doi.org/10.6084/m9.figshare.24237376 | `data/raw/eaglei/` |
+| Earth Engine access for Sentinel-2 imagery | https://earthengine.google.com/ (sign up, then `.venv/bin/earthengine authenticate`) | no files; an account |
+
+HURDAT2, Census boundaries and population, and the TIGER roads are downloaded by the notebooks themselves.
+The intermediate files of the CNN and transformer experiments (image tiles, weather caches, embeddings, about
+18 GB) are not hosted anywhere; they are rebuilt by the scripts in `cnn/` (see `cnn/REPORT.md` and
+`cnn/EXPERIMENTS_LOG.md`). Their result tables are in `data/processed/cnn/`.
+
 Predict county-level power-outage severity (peak share of customers out, from EAGLE-I) for US-landfalling Atlantic tropical cyclones, using pre-storm data: HURDAT2 storm features and Sentinel-2 imagery.
 
 ## Setup

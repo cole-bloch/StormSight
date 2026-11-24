@@ -1,0 +1,276 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{totalnumber}{5}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\makeatletter
+\renewcommand{\@noticestring}{STAT 4243, StormSight project, Milestone 2 (technical approach and prototype).}
+\makeatother
+\newcommand{\yes}{\textcolor[HTML]{2A6FBF}{yes}}
+\newcommand{\no}{\textcolor[HTML]{9A9A9A}{no}}
+
+\title{Forecasting Hurricane Power Outages\\with Computer Vision and Transformers}
+\author{Anthony Ginzburg \\ STAT 4243}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We predict, for every county in the path of an approaching hurricane, the share of customers who will lose power, using only what was published about 36 hours before landfall. Over 46 storms evaluated one held-out storm at a time, a gradient-boosted tree model with each county's ordinary-day outage history ranks counties with a Spearman correlation of 0.535. Three computer-vision approaches, which read satellite images of the ground, maps of the forecast and night-light images of blackouts, did not improve on it. A transformer that lets the counties of one storm attend to each other, averaged with the tree model, raises the correlation to 0.552, and control experiments show that this gain is larger than what averaging two tree models achieves.
+\end{abstract}
+
+\section{The question}
+
+When a hurricane is approaching, power companies have to decide where to stage repair crews and equipment before the storm arrives, and our project supports that decision by predicting, for every county near the storm, the share of its customers that will lose power. My part of the project asks whether computer vision, meaning models that learn directly from images, can make that prediction better than a strong model built from tabular data. Every result below follows one rule, which is that a model may only use information that was published about 36 hours before landfall, when utilities make their staging decisions. In particular, it may not use the best track, which is the official reconstruction of the storm's path made after the season, or the weather model's reanalysis of the real winds, because using them would amount to target leakage. Figure~\ref{fig:honest} shows what this means in practice, since for Hurricane Ian the official forecast pointed at Tampa, well north of where the storm came ashore.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.82\linewidth]{06b_forecast_vs_actual.png}
+  \caption{The official NHC forecast track about 36 hours before landfall, the best track, and the forecast probability of 34-knot winds.}
+  \label{fig:honest}
+\end{figure}
+
+\section{Problem formulation}
+
+We study $S = 46$ Atlantic hurricanes and tropical storms that made landfall in the United States between 2016 and 2025. For storm $s$, the set $\mathcal{C}_s$ contains every county within 300 km of the storm's path, giving 10,567 county--storm pairs over 1,677 counties. Using EAGLE-I, a Department of Energy dataset that reports every fifteen minutes how many customers are without power in each county, the target is the peak outage share
+\begin{equation}
+  y_{c,s} \;=\; \frac{1}{M_c}\,\max_{t \,\in\, [\,L_s - 1\text{ day},\; L_s + 7\text{ days}\,]} O_c(t),
+\end{equation}
+where $O_c(t)$ is the number of customers out in county $c$ at time $t$, $M_c$ is the number of customers in the county and $L_s$ is the landfall time. Because $y$ is heavily skewed toward zero (half of the pairs have less than 2.7\% out), models are trained on $z_{c,s} = \log_{10}(y_{c,s} + 0.001)$. Every input $x_{c,s}$ must be computable from the information published by the forecast time $\tau_s = L_s - 36$ hours, which includes the NHC forecast track and intensity, the NHC probabilities of 34-, 50- and 64-knot winds, county covariates known in advance (utilities and their reliability, social vulnerability, transmission lines, coast distance, elevation), soil moisture, pre-storm satellite images and pre-storm outage records.
+
+The counties of one storm are strongly dependent, since a storm that turns out stronger than forecast raises outages along its whole path at once, so the effective sample size is closer to 46 storms than to 10,567 pairs. Every model is therefore evaluated by leave-one-storm-out cross-validation, in which for each storm $s$ the model is fitted on the other 45 storms,
+\begin{equation}
+  \theta^{(-s)} \;=\; \arg\min_{\theta} \sum_{s' \neq s} \;\sum_{c \in \mathcal{C}_{s'}} \ell\big(z_{c,s'},\, f_\theta(x_{c,s'})\big),
+\end{equation}
+and then predicts the held-out storm, which is exactly the position a utility is in when a new hurricane approaches. Anything else estimated from data, such as standardization constants or principal components, is also fitted on the training storms only.
+
+\section{Metrics and the definition of success}
+
+The primary metric is the within-storm Spearman rank correlation between observed and predicted outages, averaged over storms,
+\begin{equation}
+  \bar\rho \;=\; \frac{1}{S}\sum_{s=1}^{S} \rho_s, \qquad \rho_s \;=\; \operatorname{corr}\Big(\operatorname{rank}(y_{\cdot,s}),\; \operatorname{rank}(\hat y_{\cdot,s})\Big),
+\end{equation}
+which measures whether the model orders the counties of a storm correctly from hardest hit to least affected, because that ordering is what a utility needs when deciding where to send crews first. Computing $\rho_s$ inside each storm and then averaging gives every storm the same weight, so a single enormous storm such as Helene cannot dominate the score, and it also removes the easy part of the problem, which is telling a strong storm from a weak one. The secondary metric is the mean absolute error of the outage share, $\text{MAE} = \frac{1}{N}\sum_{s}\sum_{c \in \mathcal{C}_s} |\hat y_{c,s} - y_{c,s}|$, which checks that the predicted numbers have the right size and not only the right order.
+
+To compare a new model with a reference model we use the per-storm differences $\delta_s = \rho^{\text{new}}_s - \rho^{\text{ref}}_s$. Their mean $\bar\delta$ is the gain, and its 95\% confidence interval $[\delta_{\text{lo}}, \delta_{\text{hi}}]$ comes from a bootstrap that draws 46 storms with replacement 4,000 times, which respects the dependence between counties of the same storm. Before running the experiments we fixed the rule that an approach is a \emph{success} when
+\begin{equation}
+  \delta_{\text{lo}} > 0 \qquad\text{and}\qquad \text{MAE}^{\text{new}} \le \text{MAE}^{\text{ref}},
+  \label{eq:success}
+\end{equation}
+where the reference is the best honest model available at the time, so a success must rank the counties better with a margin that is unlikely to be luck and must not do so at the cost of larger errors. Two numbers frame the scale. A model that only knows the forecast track and county size reaches $\bar\rho = 0.379$, and a model that is given the best track and the real weather after the fact reaches 0.562, which is a ceiling that no honest model should be expected to reach.
+
+\section{Four approaches}
+
+We designed four approaches that differ in what they treat as the input. Approach A treats every county--storm pair as one row of a table, Approach B adds features learned from satellite images of the ground, Approach C turns the storm forecast itself into an image, and Approach D treats a whole storm as one set of counties that are read together. This section describes each model and the loss it minimizes, Table~\ref{tab:train} lists how each one was trained, and Section~\ref{sec:proto} reports what each one achieved.
+
+\subsection{Approach A: gradient-boosted trees on tabular features}
+
+XGBoost \citep{chen2016xgboost} builds an ensemble of $K$ regression trees, $\hat z_{c,s} = \sum_{k=1}^{K} \eta\, g_k(x_{c,s})$, in which each new tree $g_k$ is fitted to what the earlier trees still get wrong and the learning rate $\eta$ shrinks each tree's contribution. It minimizes the squared error on the log scale, so that the loss in Equation~(2) is
+\begin{equation}
+  \ell_{\text{A}}(z, \hat z) \;=\; (z - \hat z)^2,
+\end{equation}
+which on the original scale penalizes a forecast of 1\% when the truth is 10\% as heavily as a forecast of 10\% when the truth is 100\%. The features are the forecast track and wind probabilities, the county covariates and soil moisture, and, in the strongest version, each county's outage record on ordinary days. For each storm and county we took the 730 days before the storm, removed the days inside any of our hurricane windows, and summarized the daily peak outage share $o_{c,d}$ over the remaining set $D_s$ with statistics such as its mean $h^{\text{mean}}_{c,s} = |D_s|^{-1}\sum_{d \in D_s} o_{c,d}$ and the fraction of days with more than 1\% of customers out. The idea is that a county whose lines run through dense woods or whose equipment is old loses power more often in everyday weather, and is likely to lose more of it in a hurricane.
+
+\subsection{Approach B: features learned from satellite images of the ground}
+
+A county's landscape, such as how much forest its roads run through and how tall its trees are, might say something about its power lines that the table does not. A CNN trained directly on outages would simply memorize the 46 storms, so we first trained a U-Net \citep{ronneberger2015unet}, an encoder--decoder CNN, on a pretext task with a free label for every pixel. Using 13,416 pre-storm Sentinel-2 tiles (eight per county, 2.56 km across, 12 spectral bands), the U-Net learned to predict the land-cover class $k_p$ of each pixel $p$ from ESA WorldCover \citep{zanaga2022worldcover} and the canopy height $h_p$ from Meta's global canopy height map \citep{tolan2024canopy}, by minimizing
+\begin{equation}
+  \ell_{\text{B}} \;=\; -\frac{1}{|P|}\sum_{p \in P} \log \pi_p(k_p) \;+\; \frac{1}{|P|}\sum_{p \in P} \operatorname{SmoothL1}_{1}\!\Big(\frac{\hat h_p - h_p}{10\text{ m}}\Big),
+  \label{eq:lb}
+\end{equation}
+where $\pi_p(k)$ is the predicted probability of class $k$, so the first term is the usual cross-entropy. The second term uses the Smooth L1 function $\operatorname{SmoothL1}_{\beta}(u)$, which equals $u^2/(2\beta)$ when $|u| < \beta$ and $|u| - \beta/2$ otherwise, so the height error grows only linearly for large mistakes and is not dominated by a few unusually tall trees. The encoder's 512-dimensional tile embeddings were averaged per county, reduced to 16 principal components fitted on the training storms only, and given to XGBoost as extra features. We compared them with embeddings from two models pretrained by other researchers on millions of Sentinel-2 images, the SSL4EO CNN \citep{wang2023ssl4eo} and a vision transformer \citep{dosovitskiy2021vit} trained with DINO \citep{caron2021dino} or MAE \citep{he2022mae}.
+
+\subsection{Approach C: CNNs that read the forecast as an image}
+
+The forecast can itself be drawn as a multi-channel image of wind probabilities, distance to the forecast track and forecast peak wind, and a CNN might read the shape of the threat around a county better than a single distance number does. The \emph{storm-map CNN} takes a $48 \times 48$ window of these maps (144 km across) around each county, joins its convolutional features with the county's tabular features, and predicts $z_{c,s}$ under the absolute error $\ell_{\text{C}} = |z - \hat z|$. The \emph{night-light CNN} attacks the shortage of labels instead. Using NASA's Black Marble daily night-light product \citep{roman2018blackmarble}, we compared the brightness $B$ of each 3 km cell before the storm with its brightness $A$ after it, which defines a light-loss label $\lambda = \operatorname{clip}(1 - A/B,\, 0,\, 1)$ for 283,950 cells, about 27 times as many labels as the county table. A U-Net then maps the 13-channel forecast and land image of a storm to a light-loss map by minimizing the brightness-weighted squared error $\ell_{\text{C}'} = \sum_p w_p(\lambda_p - \hat\lambda_p)^2 / \sum_p w_p$, in which brighter cells count more because their light loss is measured more reliably. The predicted light loss, averaged over each county, becomes one more feature for XGBoost.
+
+\subsection{Approach D: a storm transformer}
+
+Every model so far predicts each county as if it were alone, but a storm is one connected event, and whether a county lies next to the strongest forecast winds or among many fragile counties may matter. A transformer \citep{vaswani2017attention} handles this through self-attention, which lets every element of the input draw on every other element. In our storm transformer the elements, or tokens, are the counties of one storm (Figure~\ref{fig:diagram}). Each county token carries the same features as XGBoost together with a Fourier encoding of its position relative to the center of the forecast threat, a two-layer MLP embeds it into 64 dimensions, and three self-attention layers with four heads each update every county with a weighted sum over all counties in the storm,
+\begin{equation}
+  h^{(\ell+1)}_c \;=\; h^{(\ell)}_c + \sum_{c' \in \mathcal{C}_s} a_{c,c'}\, v_{c'}, \qquad a_{c,c'} \;=\; \frac{\exp\!\big(q_c^{\top} k_{c'} / \sqrt{d}\big)}{\sum_{c''} \exp\!\big(q_c^{\top} k_{c''} / \sqrt{d}\big)},
+\end{equation}
+where $q_c$, $k_{c'}$ and $v_{c'}$ are learned linear projections of the tokens (queries, keys and values) and $d$ is the head dimension, so the network learns from the training storms which counties are worth attending to. A final linear layer predicts $\hat z_{c,s}$, and the network minimizes the same Smooth L1 function as Equation~\eqref{eq:lb} with a smaller threshold,
+\begin{equation}
+  \ell_{\text{D}}(z, \hat z) \;=\; \operatorname{SmoothL1}_{0.5}(z - \hat z),
+\end{equation}
+which behaves like the squared error of Approach A for small mistakes but stops a handful of badly predicted counties from controlling the training. Before seeing any results we also decided to report the equal-weight blend with XGBoost on the log scale, $\hat z^{\text{blend}} = \tfrac12(\hat z^{\text{A}} + \hat z^{\text{D}})$, because two models that make different kinds of mistakes are often better on average than either one. As an ablation, we trained the same network with attention switched off, so that each county sees only itself, which isolates what looking at the other counties adds.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{m2_transformer_diagram.png}
+  \caption{Architecture of the storm transformer. The panel on the left is an illustration of attention from one county to the others in its storm.}
+  \label{fig:diagram}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\caption{How each model was trained. Every model was refitted inside each of the 46 leave-one-storm-out folds, and all of them ran on a laptop.}
+\label{tab:train}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+Model & Loss & Optimizer and settings & Stopping, seeds \\
+\midrule
+XGBoost (A) & $\ell_{\text{A}}$, squared error on $z$ & 300 trees of depth $\le 4$, $\eta = 0.05$, 80\% row and column subsampling & fixed size, 1 \\
+U-Net pretext (B) & $\ell_{\text{B}}$ & AdamW, one-cycle schedule peaking at $2\times10^{-3}$, batch 16, width 32 & best of 20 epochs, 1 \\
+Storm-map CNN (C) & $\ell_{\text{C}}$, absolute error on $z$ & AdamW at $2\times10^{-3}$ with one-cycle schedule, weight decay $10^{-3}$, batch 128 & 20 epochs, 2 \\
+Night-light U-Net (C) & $\ell_{\text{C}'}$, weighted squared error & AdamW at $2\times10^{-3}$ with one-cycle schedule, weight decay $10^{-4}$, batch 16 & 12 epochs, 1 \\
+Storm transformer (D) & $\ell_{\text{D}}$, Smooth L1 on $z$ & AdamW at $10^{-3}$, weight decay $10^{-3}$, 15\% of county tokens dropped and noise of 0.05 added to the features & patience 10 on 5 inner storms ($\le 60$ epochs), 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Prototype experiment and results}
+\label{sec:proto}
+
+The prototype is the full leave-one-storm-out experiment of Equation~(2), run for every approach on the same 46 storms and the same 10,567 county--storm pairs, so that every row of Table~\ref{tab:main} is directly comparable. For each held-out storm, each model was refitted from scratch on the other 45 storms, including the principal components of the image embeddings and the inner storms used for early stopping, and then predicted the held-out storm once. The transformer, the most expensive model, takes about 30 minutes for all 46 folds and three seeds on a laptop. The last column of Table~\ref{tab:main} applies the success rule of Equation~\eqref{eq:success}, and Figure~\ref{fig:progress} shows the same attempts as a picture.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\caption{The important honest attempts. Each change $\Delta\bar\rho$ is measured against the reference in its row, ``better'' counts the storms in which the model ranked counties better than that reference, and ``success'' applies Equation~\eqref{eq:success}.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c c c c l c@{}}
+\toprule
+Model & $\bar\rho$ & MAE & $\Delta\bar\rho$ (95\% CI) & Better & Reference & Success \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{A: gradient-boosted trees on tabular features}} \\
+Forecast track and county size only & 0.379 & 0.0879 & & & & \\
++ county covariates and soil moisture & 0.456 & 0.0860 & +0.076 (+0.048, +0.107) & 38 & track only & \yes \\
++ ordinary-day outage history & \textbf{0.535} & 0.0849 & \textbf{+0.079 (+0.054, +0.108)} & 38 & covariates & \yes \\
+\multicolumn{7}{@{}l}{\textit{B: satellite images of the ground}} \\
++ U-Net embeddings & 0.455 & 0.0860 & $-$0.000 ($-$0.013, +0.011) & 22 & covariates & \no \\
++ SSL4EO embeddings & 0.464 & 0.0866 & +0.008 ($-$0.003, +0.019) & 25 & covariates & \no \\
++ ViT embeddings & 0.536 & 0.0839 & +0.002 ($-$0.004, +0.007) & & history & \no \\
+\multicolumn{7}{@{}l}{\textit{C: CNNs on forecast maps}} \\
+Storm-map CNN in place of XGBoost & 0.396 & 0.0885 & $-$0.059 ($-$0.084, $-$0.035) & 11 & covariates & \no \\
++ night-light CNN predictions & 0.537 & 0.0855 & +0.002 ($-$0.006, +0.011) & 23 & history & \no \\
+\multicolumn{7}{@{}l}{\textit{D: storm transformer}} \\
+Storm transformer alone & 0.537 & 0.0818 & +0.002 ($-$0.018, +0.022) & 23 & history & \no \\
+Blend without attention (ablation) & 0.549 & 0.0814 & +0.014 (+0.003, +0.025) & 32 & history & \yes \\
+\textbf{Storm transformer + XGBoost blend} & \textbf{0.552} & \textbf{0.0814} & \textbf{+0.018 (+0.008, +0.028)} & \textbf{34} & history & \yes \\
+\midrule
+Best-track ceiling (not honest) & 0.562 & 0.0698 & & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{m2_progress.png}
+  \caption{Each attempt's $\bar\rho$ before and after the change (left) and the change with its 95\% interval (right). Blue changes satisfy the success rule.}
+  \label{fig:progress}
+\end{figure}
+
+\paragraph{Approach A.} The tree model with only the forecast track reaches $\bar\rho = 0.379$, the county covariates and soil moisture raise it to 0.456, and the ordinary-day outage history raises it to 0.535, the largest single gain of the project, with 38 of the 46 storms improved (Figure~\ref{fig:history}). Because EAGLE-I does not cover every utility, we checked that this gain is not an artifact of coverage, and it remains between +0.05 and +0.06 in the states where EAGLE-I tracks at least 90\% or 95\% of customers.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.78\linewidth]{18_history.png}
+  \caption{Per-storm $\rho$ without and with the outage history (left), and the gain by EAGLE-I coverage (right).}
+  \label{fig:history}
+\end{figure}
+
+\paragraph{Approach B.} The pretext task itself worked well, since on held-out counties the U-Net classifies 88\% of pixels correctly and estimates canopy height to within 2.5 m on average, against 6.6 m for a constant guess (Figure~\ref{fig:unet}). None of the embeddings, whether our own, SSL4EO or ViT, improved the forecast. The U-Net's maps did reveal one real effect in the residuals of the honest model, because among the windiest quarter of counties those with taller trees lost about 1.28 times as much power as predicted (interval 1.02 to 1.62), which matches how outages happen when tall trees fall on lines (Figure~\ref{fig:land}). The effect is confined to the windiest counties and is too small to move the overall forecast with 46 storms, and most of what the images show about a county's fragility is already captured by its outage history.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{minipage}[b]{0.43\linewidth}
+    \includegraphics[width=\linewidth]{11_unet_examples.png}
+    \caption{U-Net predictions on held-out tiles next to the WorldCover and Meta reference maps.}
+    \label{fig:unet}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.54\linewidth}
+    \includegraphics[width=\linewidth]{17_land_residuals.png}
+    \caption{Correlation of the U-Net's land measures with the model's residuals (left), and the taller-tree to shorter-tree residual ratio in the windiest quartile, per storm (right).}
+    \label{fig:land}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Approach C.} The storm-map CNN reached only $\bar\rho = 0.396$, well below XGBoost, and its saliency maps show why (Figure~\ref{fig:saliency}), since for Burke County, North Carolina, which lost power almost entirely during Helene, the forecast simply showed no chance of hurricane-force winds that far inland, so there was nothing in the image for the network to find. The night-light CNN learned something real, with a cell-level correlation of 0.20 on unseen storms, but it added nothing to the county model (Figure~\ref{fig:nightlights}). The forecast, with track errors of 75 to 125 km, is too coarse to say which neighborhood will go dark, and cells from the same storm share the same forecast error, so the 27-fold increase in labels does not increase the number of independent examples beyond 46.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{13_cnn_saliency.png}
+    \caption{Inputs and saliency of the storm-map CNN for three counties during Hurricane Helene, which was held out of training.}
+    \label{fig:saliency}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{19_nightlights.png}
+    \caption{Observed light loss, light loss predicted by the night-light CNN from the 36-hour forecast, and the EAGLE-I outage share.}
+    \label{fig:nightlights}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Approach D.} On its own the transformer ties XGBoost ($\bar\rho = 0.537$ against 0.535) with a lower MAE, which already makes it the only neural network in the project that matches the tree model. The pre-declared blend gives the best honest model, $\bar\rho = 0.552$, a gain of +0.018 (interval +0.008 to +0.028) with a 4\% lower MAE and 34 of 46 storms improved, so it meets the success rule. Because a blend of any two models can help a little by itself, we blended XGBoost in exactly the same way with three other tree models (XGBoost with other seeds, deeper XGBoost and extremely randomized trees \citep{geurts2006extratrees}), which gained only +0.003, $-$0.001 and +0.006, and the transformer blend beats the best of them by +0.013 (interval +0.002 to +0.026). Retraining the transformer from new random seeds gives the same +0.019. The ablation without attention still gains +0.014, so much of the benefit comes from adding a neural network to the trees at all, while attention itself adds a further +0.004 to +0.006 that 46 storms cannot yet separate from noise (Figure~\ref{fig:transformer}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.82\linewidth]{20_transformer.png}
+  \caption{Gain over XGBoost from blending it with a second model (left), and per-storm $\rho$ for XGBoost against the transformer blend (right).}
+  \label{fig:transformer}
+\end{figure}
+
+\section{Where the remaining error comes from}
+
+Figure~\ref{fig:maps} shows the final model on four storms it never saw. It finds the area of severe outages for Ida and Michael, but it places Ian's outages too far north, where the forecast track went, and it underestimates Helene's damage far inland, where the forecast expected the storm to weaken. Across all storms, the skill lost by using the forecast instead of the best track grows with the forecast's track error (Figure~\ref{fig:track}), so the main limit on honest prediction is the accuracy of the storm forecast rather than the detail of our information about the ground, which is also why the satellite and night-light approaches could add so little.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{minipage}[b]{0.56\linewidth}
+    \includegraphics[width=\linewidth]{m2_final_maps.png}
+    \caption{Predicted and observed peak outage share for four held-out storms.}
+    \label{fig:maps}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.42\linewidth}
+    \includegraphics[width=\linewidth]{09_track_error.png}
+    \caption{Track error at landfall against the loss in $\rho$ from using the forecast instead of the best track, one point per storm.}
+    \label{fig:track}
+  \end{minipage}
+\end{figure}
+
+\section{Limitations and next steps}
+
+The most important limitation is the number of independent events. Although the table has 10,567 rows, the counties of one storm share the same forecast error, so the experiment really contains 46 examples, and this is why the confidence intervals stay wide, why the tree effect of Approach B and the attention effect of Approach D cannot be confirmed, and why every neural network had to be kept small. The labels have limits of their own, because EAGLE-I \citep{brelsford2024eaglei} does not track every utility, its coverage grows over the decade, and in 250 county--storm pairs the reported outages reach or exceed the customer count and are capped at a share of 1. The whole study also sits at a single forecast time of 36 hours, so we do not yet know whether the ranking of the four approaches holds earlier, when the forecast is worse, or later, when it is better. Finally, the 50/50 blend weight was fixed in advance to avoid tuning on the test storms, which is honest but probably not optimal.
+
+These limits point directly to the next steps for the final project. First, we will add other storm-like events from EAGLE-I, such as derechos, nor'easters and ice storms, which would raise the number of independent events well beyond 46 and give the tree and attention effects a fair chance to show themselves. Second, we will repeat the experiment at several forecast times, using the advisory pipeline the team has already built, to see how the value of each approach changes as landfall approaches. Third, we will choose the blend weight with an inner leave-one-storm-out loop instead of fixing it, and we will use the night-light maps as a second training target for the transformer rather than as an input to XGBoost, which may let the abundant cell-level labels help the county model. The recommended model for now is the combination of Approaches A and D, meaning XGBoost with the forecast, the county covariates and the outage history, blended with the storm transformer.
+
+\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem[Brelsford et~al.(2024)]{brelsford2024eaglei} C.~Brelsford, S.~Tennille, A.~Myers, et~al. A dataset of recorded electricity outages by United States county 2014--2022. \emph{Scientific Data}, 11:271, 2024.
+\bibitem[Caron et~al.(2021)]{caron2021dino} M.~Caron, H.~Touvron, I.~Misra, et~al. Emerging properties in self-supervised vision transformers. In \emph{ICCV}, 2021.
+\bibitem[Chen and Guestrin(2016)]{chen2016xgboost} T.~Chen and C.~Guestrin. XGBoost: A scalable tree boosting system. In \emph{KDD}, 2016.
+\bibitem[Dosovitskiy et~al.(2021)]{dosovitskiy2021vit} A.~Dosovitskiy, L.~Beyer, A.~Kolesnikov, et~al. An image is worth 16x16 words: Transformers for image recognition at scale. In \emph{ICLR}, 2021.
+\bibitem[Geurts et~al.(2006)]{geurts2006extratrees} P.~Geurts, D.~Ernst, and L.~Wehenkel. Extremely randomized trees. \emph{Machine Learning}, 63(1):3--42, 2006.
+\bibitem[He et~al.(2022)]{he2022mae} K.~He, X.~Chen, S.~Xie, et~al. Masked autoencoders are scalable vision learners. In \emph{CVPR}, 2022.
+\bibitem[Rom\'an et~al.(2018)]{roman2018blackmarble} M.~O.~Rom\'an, Z.~Wang, Q.~Sun, et~al. NASA's Black Marble nighttime lights product suite. \emph{Remote Sensing of Environment}, 210:113--143, 2018.
+\bibitem[Ronneberger et~al.(2015)]{ronneberger2015unet} O.~Ronneberger, P.~Fischer, and T.~Brox. U-Net: Convolutional networks for biomedical image segmentation. In \emph{MICCAI}, 2015.
+\bibitem[Tolan et~al.(2024)]{tolan2024canopy} J.~Tolan, H.-I.~Yang, B.~Nosarzewski, et~al. Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar. \emph{Remote Sensing of Environment}, 300:113888, 2024.
+\bibitem[Vaswani et~al.(2017)]{vaswani2017attention} A.~Vaswani, N.~Shazeer, N.~Parmar, et~al. Attention is all you need. In \emph{NeurIPS}, 2017.
+\bibitem[Wang et~al.(2023)]{wang2023ssl4eo} Y.~Wang, N.~A.~A.~Braham, Z.~Xiong, et~al. SSL4EO-S12: A large-scale multimodal, multitemporal dataset for self-supervised learning in Earth observation. \emph{IEEE Geoscience and Remote Sensing Magazine}, 11(3):98--106, 2023.
+\bibitem[Zanaga et~al.(2022)]{zanaga2022worldcover} D.~Zanaga, R.~Van~De~Kerchove, D.~Daems, et~al. ESA WorldCover 10 m 2021 v200. Zenodo, 2022.
+\end{thebibliography}
+
+\end{document}

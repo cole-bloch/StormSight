@@ -3,6 +3,8 @@
     --model ssl4eo   SSL4EO-S12 ResNet-50 (MoCo), pretrained on 13-band Sentinel-2 L1C. Our tiles
                      are L2A, which has no B10 (cirrus) band, so B10 is filled with zeros. Inputs
                      are reflectance / 10000, as in torchgeo's transforms for these weights.
+    --model vit_dino / vit_moco / vit_mae   SSL4EO-S12 ViT-Small/16 vision transformers, pretrained on
+                     the same Sentinel-2 data with three different self-supervised methods
     --model pretext  our own U-Net encoder trained from scratch on free map labels
                      (cnn/train_pretext.py); reads data/processed/cnn/pretext/best.pt.
 
@@ -39,6 +41,23 @@ def ssl4eo_encoder():
     return m, prep
 
 
+VIT = {"vit_dino": "SENTINEL2_ALL_DINO", "vit_moco": "SENTINEL2_ALL_MOCO", "vit_mae": "SENTINEL2_ALL_MAE"}
+
+
+def vit_encoder(model):
+    """SSL4EO-S12 ViT-Small/16 (a vision transformer), pretrained on 13-band Sentinel-2. Tiles are
+    resized from 256 to 224 pixels; the output is the pooled class-token description (384 numbers)."""
+    import torch.nn.functional as F
+    from torchgeo.models import ViTSmall16_Weights, vit_small_patch16_224
+    m = vit_small_patch16_224(weights=getattr(ViTSmall16_Weights, VIT[model]), num_classes=0)
+
+    def prep(x):
+        b10 = torch.zeros_like(x[:, :1])
+        x = torch.cat([x[:, :10], b10, x[:, 10:]], 1) / 10000.0
+        return F.interpolate(x, size=224, mode="bilinear", align_corners=False)
+    return m, prep
+
+
 def pretext_encoder():
     from train_pretext import UNet, normalise
     ck = torch.load(op.PROC / "cnn/pretext/best.pt", map_location="cpu")
@@ -57,7 +76,8 @@ def pretext_encoder():
 
 def main(model, batch):
     idx = pd.read_parquet(TILES / "index.parquet").sort_values(["fips", "k"]).reset_index(drop=True)
-    net, prep = ssl4eo_encoder() if model == "ssl4eo" else pretext_encoder()
+    net, prep = (ssl4eo_encoder() if model == "ssl4eo" else vit_encoder(model) if model in VIT
+                 else pretext_encoder())
     net = net.eval().to(DEV)
     embs = []
     with torch.no_grad():
@@ -76,7 +96,7 @@ def main(model, batch):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["ssl4eo", "pretext"], default="ssl4eo")
+    ap.add_argument("--model", choices=["ssl4eo", "pretext", "vit_dino", "vit_moco", "vit_mae"], default="ssl4eo")
     ap.add_argument("--batch", type=int, default=32)
     a = ap.parse_args()
     sys.path.insert(0, str(Path(__file__).resolve().parent))
