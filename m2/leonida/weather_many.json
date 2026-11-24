@@ -1,0 +1,73 @@
+{
+ "n_videos": 28,
+ "n_players": 16,
+ "hours": 227.4638888888889,
+ "n_frames": 81887,
+ "n_daylight": 34221,
+ "clear_share_pooled": 0.781099324975892,
+ "clear_share_ci95_players": [
+  0.7218498809284868,
+  0.8271464862152103
+ ],
+ "clear_share_mean_of_players": 0.7716733338957599,
+ "clear_share_player_range": [
+  0.44621513944223107,
+  0.9036144578313253
+ ],
+ "by_kind": {
+  "free roam": {
+   "hours": 11.51388888888889,
+   "n_daylight": 2578,
+   "clear": 0.6982156710628394,
+   "night": 0.25186972255729795,
+   "indoor": 0.12617611580217128
+  },
+  "story": {
+   "hours": 215.95,
+   "n_daylight": 31643,
+   "clear": 0.7878519735802547,
+   "night": 0.17160608165470403,
+   "indoor": 0.42136811504720745
+  }
+ },
+ "class_share": {
+  "I": 0.4064,
+  "C": 0.3264,
+  "N": 0.1757,
+  "X": 0.0915
+ },
+ "hour_blocks": {
+  "n": 210,
+  "share_ge90_clear": 0.15714285714285714,
+  "share_le10_clear": 0.0,
+  "share_mixed_25_75": 0.32857142857142857,
+  "sd_between_blocks": 0.13685304834778822
+ },
+ "storm_candidates_margin_gt0": 29194,
+ "storm_candidates_by_prompt": {
+  " hurricane with palm trees bending in violent wind": 379,
+  " thunderstorm with lightning in a dark sky": 190,
+  "eavy rain pouring on a street": 5796,
+  "ark storm clouds over the ocean": 1969,
+  " flooded street": 20441,
+  "hick fog outdoors": 419
+ },
+ "hand_check_free_roam": {
+  "videos": 11,
+  "players": 9,
+  "hours": 11.5,
+  "frames_viewed": 275,
+  "spacing_s": 150,
+  "rain_or_storm_frames": 0,
+  "overcast_frames": 0,
+  "note": "every daylight outdoor frame clear or partly cloudy; the probe's 70% clear share for free roam is an undercount (it reads street-level frames without sky as not clear)",
+  "p_all_clear_miami_5h_window": 0.39,
+  "p_nine_players_all_clear": 0.00020968841263378923
+ },
+ "hand_check_rain_search": {
+  "candidates_viewed": 60,
+  "confirmed_rain_or_storm_about": 37,
+  "from_free_roam": 0,
+  "note": "candidates are the top CLIP matches to a heavy-rain prompt, one per 10 minutes of a video; the same hazy swamp mission with a red pickup appears in at least four players' walkthroughs"
+ }
+}

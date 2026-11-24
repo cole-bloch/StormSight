@@ -1,0 +1,157 @@
+{
+ "steps_per_window": 141,
+ "window_in_game_days": 5.9,
+ "k": 400,
+ "type_share": {
+  "Story playthrough 1 (hand-labelled)": {
+   "C": 0.7050359712230215,
+   "O": 0.26618705035971224,
+   "R": 0.02877697841726619,
+   "F": 0.0
+  },
+  "Story playthrough 2 (hand-labelled)": {
+   "C": 0.8181818181818182,
+   "O": 0.11188811188811189,
+   "R": 0.02097902097902098,
+   "F": 0.04895104895104895
+  },
+  "Free roam before the patch (always clear)": {
+   "C": 1.0,
+   "O": 0.0,
+   "R": 0.0,
+   "F": 0.0
+  }
+ },
+ "miami_type_share": {
+  "C": 0.6142782188155853,
+  "O": 0.34374714846245097,
+  "R": 0.04197463272196368,
+  "F": 0.0
+ },
+ "miami_wind_kt_by_type": {
+  "C": {
+   "median": 6.8,
+   "p95": 13.5
+  },
+  "O": {
+   "median": 6.7,
+   "p95": 14.7
+  },
+  "R": {
+   "median": 7.4,
+   "p95": 17.304999999999975
+  }
+ },
+ "training_wind_peak_kt_min": 11.235230602003073,
+ "training_wind_peak_kt_p05": 15.224918107532257,
+ "scenarios": {
+  "Story playthrough 1 (hand-labelled)": {
+   "wind_peak_kt": {
+    "median": 16.4,
+    "p90": 20.71,
+    "max": 48.9
+   },
+   "rain_mm": {
+    "median": 18.2,
+    "p90": 32.010000000000005
+   },
+   "p_any_hour_ge34kt": 0.005,
+   "share_below_training_min_wind": 0.0125,
+   "outage_state_mean": {
+    "median": 0.01444791336339938,
+    "lo": 0.00516756329136239,
+    "hi": 0.03560086174514956
+   },
+   "p_state_ge20": 0.0,
+   "outage_by_region_median": {
+    "Vice City": 0.0046,
+    "Leonida Keys": 0.0086,
+    "Grassrivers": 0.0074,
+    "Ambrosia": 0.0069,
+    "Port Gellhorn": 0.0085,
+    "Mount Kalaga": 0.023
+   }
+  },
+  "Story playthrough 2 (hand-labelled)": {
+   "wind_peak_kt": {
+    "median": 15.6,
+    "p90": 19.51,
+    "max": 38.8
+   },
+   "rain_mm": {
+    "median": 13.8,
+    "p90": 24.11
+   },
+   "p_any_hour_ge34kt": 0.005,
+   "share_below_training_min_wind": 0.03,
+   "outage_state_mean": {
+    "median": 0.015212186082719936,
+    "lo": 0.005970126084942686,
+    "hi": 0.032987369518700155
+   },
+   "p_state_ge20": 0.0,
+   "outage_by_region_median": {
+    "Vice City": 0.0046,
+    "Leonida Keys": 0.0102,
+    "Grassrivers": 0.0071,
+    "Ambrosia": 0.0081,
+    "Port Gellhorn": 0.0102,
+    "Mount Kalaga": 0.0223
+   }
+  },
+  "Free roam before the patch (always clear)": {
+   "wind_peak_kt": {
+    "median": 13.5,
+    "p90": 16.800000000000022,
+    "max": 17.7
+   },
+   "rain_mm": {
+    "median": 2.7,
+    "p90": 8.900000000000002
+   },
+   "p_any_hour_ge34kt": 0.0,
+   "share_below_training_min_wind": 0.0425,
+   "outage_state_mean": {
+    "median": 0.011705712871480659,
+    "lo": 0.004090141827806609,
+    "hi": 0.02690632527403712
+   },
+   "p_state_ge20": 0.0,
+   "outage_by_region_median": {
+    "Vice City": 0.0043,
+    "Leonida Keys": 0.0092,
+    "Grassrivers": 0.0072,
+    "Ambrosia": 0.0042,
+    "Port Gellhorn": 0.0076,
+    "Mount Kalaga": 0.008
+   }
+  },
+  "Real Miami, random windows": {
+   "wind_peak_kt": {
+    "median": 13.8,
+    "p90": 18.7,
+    "max": 25.8
+   },
+   "rain_mm": {
+    "median": 12.850000000000001,
+    "p90": 51.71000000000003
+   },
+   "p_any_hour_ge34kt": 0.0,
+   "share_below_training_min_wind": 0.255,
+   "outage_state_mean": {
+    "median": 0.011678876614091269,
+    "lo": 0.004389738558287546,
+    "hi": 0.030900050928500636
+   },
+   "p_state_ge20": 0.0,
+   "outage_by_region_median": {
+    "Vice City": 0.0042,
+    "Leonida Keys": 0.0098,
+    "Grassrivers": 0.0065,
+    "Ambrosia": 0.0059,
+    "Port Gellhorn": 0.0077,
+    "Mount Kalaga": 0.0135
+   }
+  }
+ }
+}
