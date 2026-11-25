@@ -37,7 +37,7 @@ Counterpart counties: Vice City = Miami-Dade, Leonida Keys = Monroe, Grassrivers
 Port Gellhorn = Bay, Mount Kalaga = Liberty.
 
 The game itself supplies only the geography: the size of the state and where the six regions sit.
-The footage and the game map are not used in this step.
+The footage is not used in this step; the game map is used in section 4.
 
 ## 2. Running the model
 
@@ -99,16 +99,49 @@ The two that do not adjust for them miss it. Intervals are from 500 bootstrap re
 reliability inputs are not the same thing as the invented hardening, so this is a loose comparison. It shows only
 that a predictive model's response to an input should not be read as a causal effect.
 
-## 4. Limits
+## 4. Reading place features from the game map
+
+Added after the sections above. `map_features.py` classifies every land pixel of the state map by colour
+(built-up = grey, forest = dark green, open = light green, wetland and inland water = pale teal, sand = tan) and
+assigns it to the nearest of a few hand-placed region seeds. Result: `map_features.csv` and
+`figures/leonida/map_classes.png`.
+
+![Map classes](../../figures/leonida/map_classes.png)
+
+The map measures 12.2 x 18.0 km by its own scale bar, with 94 km2 of land.
+
+| Region | Built-up %, borrowed | Built-up %, map | Tree cover %, borrowed | Tree cover %, map | Wetland %, borrowed | Wetland %, map |
+|---|---|---|---|---|---|---|
+| Vice City | 23 | 67 | 8 | 6 | 72 | 10 |
+| Leonida Keys | 4 | 51 | 28 | 8 | 96 | 14 |
+| Grassrivers | 11 | 33 | 35 | 16 | 76 | 12 |
+| Ambrosia | 6 | 32 | 21 | 18 | 34 | 13 |
+| Port Gellhorn | 18 | 30 | 38 | 19 | 43 | 9 |
+| Mount Kalaga | 4 | 18 | 69 | 36 | 56 | 4 |
+
+The game world is far more built-up and far less wet than the real counties it imitates. Real Miami-Dade is
+72% wetland because it includes the Everglades; in-game Vice City is mostly city.
+
+Swapping these five map-read columns into the model (`map_vs_borrowed.py`) changes the state forecast little:
+Ian direct hit 73% to 72%, Ian at 100 km 67% to 69%, Michael 71% to 70%, Irma 59% to 55%. Regions move more:
+Vice City under Ian at 100 km goes from 57% to 77%, and Mount Kalaga under Irma from 90% to 76%.
+
+Known flaws of the map reading:
+- Forest is detected only where the map is shaded dark, so tree cover is probably too low outside Mount Kalaga.
+- Printed place names count as built-up, and part of the southern marsh is read as sea.
+- Region borders are our own, drawn from seed points. The map's own five counties (Lummox, Kelly, Leonard, Vice-Dale, Mariana) are not used.
+- The map file was downloaded from a fan site that presents it as Rockstar's official poster, upscaled. It is kept out of the repo.
+
+## 5. Limits
 
 - **Nothing is validated.** Leonida has no outage records.
-- **The game contributes little data.** Storm tracks, storm strength, rain and all 21 place columns are real-world values. Reading place features from the game map was planned but not built.
+- **The game contributes little data.** Storm tracks, storm strength, rain and all 21 place columns are real-world values. Five place columns can now be read from the game map (section 4); the default rows still use the borrowed values.
 - **Some cases are outside the training range.** Peak winds above 109 kt (for example Ian's direct hit at 112 kt) are stronger than anything the model was trained on.
 - **Two forecasts look too pessimistic.** Ian at 100 km still gives 66%, and Mount Kalaga gets a 37% chance of a severe outage even at 300 km. Its counterpart, Liberty County, is heavily wooded and was devastated by Michael.
 - **The storm rate of 0.8 per year is a rough count** from ten years of data.
 - **The causal world is invented.** The diagram and the 30% effect are our choices, so section 3 tests the methods and says nothing about real grid hardening. The effect also works only through features we measure; with an unmeasured confounder, all four methods would be biased.
 
-## 5. Files
+## 6. Files
 
 | File | Contents |
 |---|---|
