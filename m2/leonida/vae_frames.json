@@ -1,0 +1,11 @@
+{
+ "latent_dim": 32,
+ "epochs": 60,
+ "n_train": 7656,
+ "val_recon_nll": 5878.2998046875,
+ "val_kl_nats": 185.2758026123047,
+ "val_rmse_pixel": 0.09781382956936728,
+ "active_dims": 32,
+ "probe_lovo_accuracy": 0.4574468085106383,
+ "probe_lovo_kappa": 0.2579202641807987
+}

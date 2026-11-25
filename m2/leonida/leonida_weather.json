@@ -1,0 +1,33 @@
+{
+ "n_frames": 282,
+ "n_daylight_outdoor": 122,
+ "hours_of_play": 23.5,
+ "game_counts": {
+  "C": 96,
+  "O": 20,
+  "R": 2,
+  "F": 4
+ },
+ "game_share": {
+  "C": 0.787,
+  "O": 0.164,
+  "R": 0.016,
+  "F": 0.033
+ },
+ "miami_all_year_share": {
+  "C": 0.599,
+  "O": 0.348,
+  "R": 0.053,
+  "F": 0.0
+ },
+ "miami_november_share": {
+  "C": 0.641,
+  "O": 0.328,
+  "R": 0.031,
+  "F": 0.0
+ },
+ "n_miami_daylight_hours": 44425,
+ "p_rain_le_obs_if_miami": 0.04138973164533501,
+ "p_rain_le_obs_if_miami_november": 0.2752503818312975,
+ "p_conservative_blocks": 0.9145115689797564
+}
