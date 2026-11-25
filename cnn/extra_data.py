@@ -191,7 +191,11 @@ def wsp_archive():
 
 def wsp_probs(zpath, tt, res, kt, centroids):
     """Forecast probability (%) of >= kt winds within 120 h at each centroid (EPSG:4326 points)."""
-    g = gpd.read_file(f"zip://{zpath}!{tt}_wsp{kt}knt120hr_{res}.shp")
+    layer = f"{tt}_wsp{kt}knt120hr_{res}.shp"
+    with zipfile.ZipFile(zpath) as zf:
+        if layer not in zf.namelist():                 # no storm reached this probability anywhere
+            return np.zeros(len(centroids))
+    g = gpd.read_file(f"zip://{zpath}!{layer}")
     g = g.set_crs(4326, allow_override=True)
     pw = g.PWIND120.astype(float).to_numpy()
     if (g.geom_type == "Point").all():                  # grid points: nearest within one cell

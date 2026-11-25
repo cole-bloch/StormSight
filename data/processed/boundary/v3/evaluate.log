@@ -1,0 +1,75 @@
+1420 frames, 46 storms. Mean over storms (each storm counts once):
+shield_iou            0.614
+shield_precision      0.700
+shield_recall         0.848
+shield_edge_km       75.527
+shield_max_km       439.575
+wind34_iou            0.315
+wind34_precision      0.440
+wind34_recall         0.659
+wind34_edge_km       88.611
+wind34_max_km       214.197
+wind50_iou            0.175
+wind50_precision      0.429
+wind50_recall         0.332
+wind50_edge_km       48.514
+wind50_max_km        89.019
+wind64_iou            0.134
+wind64_precision      0.267
+wind64_recall         0.347
+wind64_edge_km       31.073
+wind64_max_km        62.969
+cold_iou              0.537
+cold_precision        0.561
+cold_recall           0.934
+cold_edge_km        119.690
+
+storm path: mean error 109 km, median 72 km, fix found in 85% of frames
+                 frames  track_err_km  track_found
+storm_id name                                     
+AL072018 Gordon      18        156.53         0.06
+AL032017 Cindy       33        178.39         0.85
+AL282020 Zeta        34        186.73         0.91
+AL032016 Colin       25        252.32         0.52
+AL162017 Nate        37        365.84         0.62
+AL172022 Nicole      36        984.88         0.25
+
+median over storms:
+shield_iou            0.665
+shield_precision      0.744
+shield_recall         0.906
+shield_edge_km       59.175
+shield_max_km       401.527
+wind34_iou            0.327
+wind34_precision      0.477
+wind34_recall         0.716
+wind34_edge_km       82.239
+wind34_max_km       200.703
+wind50_iou            0.110
+wind50_precision      0.437
+wind50_recall         0.250
+wind50_edge_km       40.245
+wind50_max_km        88.445
+wind64_iou            0.062
+wind64_precision      0.212
+wind64_recall         0.465
+wind64_edge_km       26.959
+wind64_max_km        61.159
+cold_iou              0.563
+cold_precision        0.591
+cold_recall           0.938
+cold_edge_km        105.846
+
+worst and best storms by shield IoU:
+                   frames  shield_iou  shield_edge_km  wind34_iou  wind50_iou  wind64_iou
+storm_id name                                                                            
+AL042021 Danny         11        0.15          170.26        0.00         NaN         NaN
+AL062017 Emily         19        0.23          193.14        0.05        0.00         NaN
+AL062020 Fay           32        0.26          168.87        0.26        0.00         NaN
+AL032017 Cindy         33        0.26          154.37        0.31        0.00        0.00
+AL012018 Alberto       37        0.33          212.79        0.11        0.00        0.00
+AL052021 Elsa          36        0.80           43.64        0.22        0.03        0.00
+AL062018 Florence      36        0.83           26.63        0.71        0.52        0.51
+AL092021 Ida           36        0.83           34.88        0.44        0.40        0.27
+AL192020 Sally         36        0.83           45.90        0.44        0.29        0.18
+AL142018 Michael       36        0.83           38.09        0.56        0.33        0.22

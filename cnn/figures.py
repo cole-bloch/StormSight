@@ -11,6 +11,7 @@ from pathlib import Path
 
 import geopandas as gpd
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -358,13 +359,13 @@ def fig_forecast_vs_actual():
         for sp in ax.spines.values():
             sp.set_visible(False)
         lead = fc[fc.storm_id == sid].fc_lead_h.iloc[0]
-        ax.set_title(f"{title}: forecast {lead:.0f} h ahead", loc="left", fontsize=10)
+        ax.set_title(title, loc="left", fontsize=10)
     clean_map_axes(fig)
-    fig.colorbar(im, ax=axes, shrink=0.8, pad=0.01, label="NHC chance of ≥ 34 kt winds (%)")
-    fig.legend(handles=[plt.Line2D([], [], color=ORANGE, lw=2, label="forecast track (what forecasters expected)"),
-                        plt.Line2D([], [], color=INK, lw=1.6, ls="--", label="best track (what really happened)")],
+    fig.colorbar(im, ax=axes, shrink=0.8, pad=0.01, label="34 kt wind probability (%)")
+    fig.legend(handles=[plt.Line2D([], [], color=ORANGE, lw=2, label="forecast track"),
+                        plt.Line2D([], [], color=INK, lw=1.6, ls="--", label="best track")],
                loc="lower center", ncol=2, bbox_to_anchor=(0.45, -0.04))
-    fig.suptitle("What an honest model is allowed to know: the official forecast about 36 hours before landfall",
+    fig.suptitle("Official ~36-hour forecast vs. realized hurricane path",
                  x=0.01, ha="left", fontweight="bold")
     save(fig, "06b_forecast_vs_actual")
 
@@ -519,9 +520,9 @@ def fig_track_error():
             ax.annotate(r["name"], (r.track_error_km, r.gap_best), xytext=(5, 3), textcoords="offset points",
                         fontsize=8, color=INK2)
     rho = spearmanr(t.track_error_km, t.gap_best).statistic
-    ax.set_xlabel("how far the forecast track was from the real landfall point (km)")
-    ax.set_ylabel("skill lost by being honest\n(Spearman ρ after the fact − honest)")
-    ax.set_title(f"Storms with worse track forecasts lose more skill (rank correlation {rho:.2f})", loc="left")
+    ax.set_xlabel("track error at landfall (km)")
+    ax.set_ylabel("Spearman ρ lost (best track − forecast)")
+    ax.set_title(f"Track error vs. lost ranking skill (Spearman ρ = {rho:.2f})", loc="left")
     save(fig, "09_track_error")
 
 
@@ -610,15 +611,15 @@ def fig_unet_training():
     h = pd.read_csv(p)
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.6))
     axes[0].plot(h.epoch, h.train_lc_loss + h.train_chm_loss, color=ORANGE, lw=2, label="training")
-    axes[0].plot(h.epoch, h.val_lc_loss + h.val_chm_loss, color=BLUE, lw=2, label="validation (unseen counties)")
+    axes[0].plot(h.epoch, h.val_lc_loss + h.val_chm_loss, color=BLUE, lw=2, label="validation")
     axes[0].set_title("Loss", loc="left"); axes[0].legend(); axes[0].set_xlabel("epoch")
     axes[1].plot(h.epoch, h.val_acc, color=BLUE, lw=2, label="pixel accuracy")
     axes[1].plot(h.epoch, h.val_miou, color=AQUA, lw=2, label="mean IoU")
-    axes[1].set_title("Land cover (validation)", loc="left"); axes[1].legend(); axes[1].set_xlabel("epoch")
+    axes[1].set_title("Land-cover accuracy", loc="left"); axes[1].legend(); axes[1].set_xlabel("epoch")
     axes[1].set_ylim(0, 1)
     axes[2].plot(h.epoch, h.val_chm_mae_m, color=VIOLET, lw=2)
-    axes[2].set_title("Tree height error (validation, m)", loc="left"); axes[2].set_xlabel("epoch")
-    fig.suptitle("Training the U-Net from scratch on free map labels", x=0.01, y=1.06, ha="left",
+    axes[2].set_title("Canopy-height MAE (m)", loc="left"); axes[2].set_xlabel("epoch")
+    fig.suptitle("U-Net pretext training", x=0.01, y=1.06, ha="left",
                  fontweight="bold")
     save(fig, "10_unet_training")
 
@@ -653,11 +654,11 @@ def fig_unet_examples(n=5):
             logit, h = net(normalise(torch.from_numpy(x[None].astype(np.float32))))
         lc_true = LUT[lab["lc"]].astype(float); lc_true[lc_true == 255] = np.nan
         chm_true = lab["chm"].astype(float); chm_true[lab["chm"] == 255] = np.nan
-        panels = [(rgb(x), None, "Sentinel-2 image\n(the input)"),
-                  (lc_true, (cmap, norm), "land cover:\nWorldCover answer"),
-                  (logit.argmax(1)[0].numpy(), (cmap, norm), "land cover:\nU-Net drawing"),
-                  (chm_true, ("Greens", None), "tree height:\nMeta answer (0-30 m)"),
-                  ((h[0].numpy() * 10).clip(0, 40), ("Greens", None), "tree height:\nU-Net drawing")]
+        panels = [(rgb(x), None, "Sentinel-2 RGB"),
+                  (lc_true, (cmap, norm), "WorldCover"),
+                  (logit.argmax(1)[0].numpy(), (cmap, norm), "U-Net land cover"),
+                  (chm_true, ("Greens", None), "Meta canopy height"),
+                  ((h[0].numpy() * 10).clip(0, 40), ("Greens", None), "U-Net canopy height")]
         for j, (img, cm, title) in enumerate(panels):
             ax = axes[i, j]
             if cm is None:
@@ -674,8 +675,7 @@ def fig_unet_examples(n=5):
                                                     for f, k in keys]))) - {255})
     fig.legend(handles=[Patch(color=LC_COLORS[c], label=LC_NAMES[c]) for c in present], loc="lower center",
                ncol=len(present), bbox_to_anchor=(0.5, -0.01))
-    fig.suptitle("The U-Net learned to draw land cover and tree height from the image alone "
-                 "(tiles from counties it never trained on)", x=0.01, ha="left", fontweight="bold")
+    fig.suptitle("U-Net predictions on held-out tiles", x=0.01, ha="left", fontweight="bold")
     save(fig, "11_unet_examples")
 
 
@@ -722,7 +722,7 @@ def fig_cnn_saliency():
     train, test = d[d.storm_id != sid], d[d.storm_id == sid]
     _, xt = tab_matrix(train, test, state["cols"])
     pick = test.sort_values("y").iloc[[-1, len(test) // 2, len(test) // 5]]
-    names = ["chance of ≥ 34 kt winds", "chance of ≥ 50 kt", "chance of ≥ 64 kt", "near the forecast track",
+    names = ["34 kt probability", "50 kt probability", "64 kt probability", "forecast track",
              "forecast peak wind", "county mask"]
     fig, axes = plt.subplots(len(pick), 5, figsize=(13, 2.8 * len(pick)))
     for r, (i, row) in enumerate(pick.iterrows()):
@@ -734,7 +734,7 @@ def fig_cnn_saliency():
         pred = 10 ** out.item() - 1e-3
         for j, (arr, title, cm) in enumerate([(x[i][0], names[0], WARM), (x[i][2], names[2], WARM),
                                               (x[i][3], names[3], SEQ), (x[i][4], names[4], WARM),
-                                              (sal, "where the CNN looks (saliency)", "magma")]):
+                                              (sal, "saliency", "magma")]):
             ax = axes[r, j]
             ax.imshow(arr.astype(np.float32), cmap=cm)
             ax.contour(x[i][5].astype(np.float32), levels=[0.5], colors=[AQUA], linewidths=1)
@@ -743,17 +743,212 @@ def fig_cnn_saliency():
                 ax.set_title(title, fontsize=9, loc="left")
         axes[r, 0].set_ylabel(f"{row.county}, {row.state}\nactual {row.y:.0%}\npredicted {pred:.0%}",
                               rotation=0, ha="right", va="center", fontsize=8.5, color=INK2)
-    fig.suptitle("Honest storm-map CNN, Helene (held out): the forecast maps it saw 36 h before landfall around three\n"
-                 "counties (green outline), and which pixels change its prediction most", x=0.01, ha="left",
+    fig.suptitle("Storm-map CNN inputs and saliency, Hurricane Helene (held out)", x=0.01, ha="left",
                  fontweight="bold")
     save(fig, "13_cnn_saliency")
+
+
+def fig_land_residuals():
+    """Do U-Net land measures explain what the honest model F gets wrong? (cnn/land_features.py)"""
+    p = CNN / "land_residuals.csv"
+    if not p.exists():
+        return
+    r = pd.read_csv(p).query("source == 'U-Net'")
+    names = {"tree_frac": "share of trees", "tree_h": "average tree height", "tall_frac": "share of tall trees (≥10 m)",
+             "built_frac": "share of buildings", "built_near_tree": "buildings within 30 m of trees",
+             "built_near_tall": "buildings within 30 m of tall trees", "trees_near_built": "trees within 30 m of buildings",
+             "water_frac": "share of water", "crop_frac": "share of cropland"}
+    order = list(names)[::-1]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    for off, (sub, col, lab) in zip((-0.17, 0.17), [("all counties", ORANGE, "all counties"),
+                                                     ("windiest quarter (forecast p50)", BLUE, "windiest quartile")]):
+        g = r[r.subset == sub].set_index("measure").loc[order]
+        y = np.arange(len(order)) + off
+        a1.errorbar(g.rho_mean, y, xerr=[g.rho_mean - g.ci_lo, g.ci_hi - g.rho_mean], fmt="o", color=col,
+                    ms=6, lw=1.6, capsize=0, label=lab)
+    a1.axvline(0, color="#888", lw=1)
+    a1.set_yticks(np.arange(len(order)), [names[m] for m in order])
+    a1.set_xlabel("within-storm correlation with residual")
+    a1.legend(loc="lower right", fontsize=9)
+    a1.set_title("Land measures vs. model residuals", loc="left")
+
+    rows = pd.read_parquet(CNN / "land_residual_rows.parquet")
+    w = rows[rows.fc_p50 >= rows.fc_p50.quantile(0.75)]
+    diffs = []
+    for sid, g in w.groupby("storm_id"):
+        if len(g) < 10 or g.u_tree_h.nunique() < 2:
+            continue
+        tall = g.u_tree_h > g.u_tree_h.median()
+        diffs.append(g.resid[tall].mean() - g.resid[~tall].mean())
+    diffs = np.sort(np.array(diffs))
+    bs = np.random.default_rng(0).choice(diffs, (4000, len(diffs))).mean(1)
+    lo, hi = np.percentile(bs, [2.5, 97.5])
+    ratio = 10 ** diffs
+    a2.scatter(ratio, np.arange(len(ratio)), s=26, color=np.where(ratio > 1, BLUE, ORANGE), zorder=3)
+    a2.axvline(1, color="#888", lw=1)
+    a2.axvspan(10 ** lo, 10 ** hi, color=BLUE, alpha=0.15, lw=0)
+    a2.axvline(10 ** diffs.mean(), color=BLUE, lw=2)
+    a2.set_xscale("log")
+    a2.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    a2.set_xticks([0.25, 0.5, 1, 2, 4, 8], ["¼×", "½×", "1×", "2×", "4×", "8×"])
+    a2.set_yticks([])
+    a2.set_ylabel(f"storms ({len(ratio)})")
+    a2.set_xlabel("residual ratio, taller-tree vs. shorter-tree half")
+    a2.text(0.02, 0.97, f"ratio > 1 in {(ratio > 1).sum()} of {len(ratio)} storms\n"
+            f"mean {10 ** diffs.mean():.2f}× (95% CI {10 ** lo:.2f}–{10 ** hi:.2f}×)",
+            transform=a2.transAxes, va="top", fontsize=9)
+    a2.set_title("Windiest quartile, per storm", loc="left")
+    fig.tight_layout()
+    save(fig, "17_land_residuals")
+
+
+def fig_history():
+    """Each county's ordinary-day outage history (cnn/history_features.py): storm by storm, and by coverage."""
+    p = CNN / "history_eval_predictions.parquet"
+    if not p.exists():
+        return
+    from scipy.stats import spearmanr
+    pr = pd.read_parquet(p).query("features in ['F', 'F+ORDINARY']")
+    d = pd.read_parquet(op.PROC / "modeling_table.parquet")[["storm_id", "fips", "state", "year"]]
+    cov = pd.read_csv(op.RAW / "eaglei_figshare/coverage_history.csv")
+    cov["year"] = pd.to_datetime(cov.year, format="%m/%d/%y").dt.year
+    pr = pr.merge(d, on=["storm_id", "fips"]).merge(cov[["year", "state", "min_pct_covered"]], on=["year", "state"], how="left")
+
+    def per_storm(sub):
+        w = sub.pivot_table(index=["storm_id", "fips"], columns="features", values="pred").join(
+            sub.groupby(["storm_id", "fips"]).y.first())
+        r = {s: (spearmanr(g.y, g["F"]).statistic, spearmanr(g.y, g["F+ORDINARY"]).statistic)
+             for s, g in w.groupby(level=0) if len(g) >= 10 and g.y.nunique() > 1}
+        return pd.DataFrame(r, index=["F", "H"]).T
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5.2), gridspec_kw={"width_ratios": [1, 1.1]})
+    ps = per_storm(pr)
+    up = ps.H > ps.F
+    a1.plot([0, 1], [0, 1], color="#888", lw=1)
+    a1.set_xlim(0, 0.85)
+    a1.set_ylim(0, 0.85)
+    a1.scatter(ps.F[up], ps.H[up], color=BLUE, s=34, label=f"improved ({up.sum()})", zorder=3)
+    a1.scatter(ps.F[~up], ps.H[~up], color=ORANGE, s=34, label=f"worse ({(~up).sum()})", zorder=3)
+    for sid, nm in STORMS.items():
+        if sid in ps.index:
+            a1.annotate(nm.split(" ")[0], (ps.F[sid], ps.H[sid]), xytext=(5, -10), textcoords="offset points", fontsize=8.5)
+    a1.set_xlabel("Spearman ρ, without history")
+    a1.set_ylabel("Spearman ρ, with history")
+    a1.legend(loc="upper left", fontsize=9)
+    a1.set_title("Per-storm Spearman ρ", loc="left")
+
+    groups = [("all storms", pr), ("2018 onward", pr[pr.year >= 2018]),
+              ("≥90% coverage", pr[pr.min_pct_covered >= 0.9]), ("≥95% coverage", pr[pr.min_pct_covered >= 0.95])]
+    rng = np.random.default_rng(0)
+    for i, (lab, sub) in enumerate(groups):
+        s = per_storm(sub)
+        diff = (s.H - s.F).to_numpy()
+        bs = rng.choice(diff, (4000, len(diff))).mean(1)
+        lo, hi = np.percentile(bs, [2.5, 97.5])
+        a2.errorbar(diff.mean(), i, xerr=[[diff.mean() - lo], [hi - diff.mean()]], fmt="o", color=BLUE, ms=7, lw=2, capsize=0)
+        a2.text(hi + 0.004, i, f"+{diff.mean():.3f}  ({len(diff)} storms)", va="center", fontsize=9)
+    a2.axvline(0, color="#888", lw=1)
+    a2.set_yticks(range(len(groups)), [g[0] for g in groups])
+    a2.invert_yaxis()
+    a2.set_xlim(-0.02, 0.19)
+    a2.set_xlabel("Δ Spearman ρ (95% CI)")
+    a2.set_title("Gain by EAGLE-I coverage", loc="left")
+    fig.tight_layout()
+    save(fig, "18_history")
+
+
+def fig_nightlights(storms=("AL142018", "AL022024")):
+    """Night-light outage maps (cnn/nightlights.py) next to the honest CNN's prediction and EAGLE-I."""
+    nl = CNN / "nightlights"
+    if not (nl / "cell_pred_cnn.parquet").exists():
+        return
+    g = np.load(CNN / "hrrr/grid.npz")
+    glat, glon = g["lat"].ravel(), g["lon"].ravel()
+    glon = np.where(glon > 180, glon - 360, glon)
+    pred = pd.read_parquet(nl / "cell_pred_cnn.parquet")
+    d = pd.read_parquet(op.PROC / "modeling_table.parquet")[["storm_id", "fips", "y", "name", "year"]]
+    c = counties().to_crs(4326)
+    cmap = WARM
+    fig, axes = plt.subplots(len(storms), 3, figsize=(13.5, 4.6 * len(storms)))
+    for row, sid in zip(np.atleast_2d(axes), storms):
+        p = pred[pred.storm_id == sid]
+        lat, lon = glat[p.cell.values], glon[p.cell.values]
+        sub = c[c.fips.isin(p.fips.unique())]
+        x0, y0, x1, y1 = sub.total_bounds
+        nm = d[d.storm_id == sid].name.iloc[0]
+        yr = d[d.storm_id == sid].year.iloc[0]
+        for ax, val, title in ((row[0], p.loss.values, f"{nm} ({yr})\nobserved light loss"),
+                               (row[1], p.pred.values, "\npredicted light loss (CNN)")):
+            sub.plot(ax=ax, color="#f3f3f3", edgecolor="#cccccc", lw=0.3)
+            ax.scatter(lon, lat, c=np.clip(val, 0, 0.8), s=2.2, marker="s", cmap=cmap, vmin=0, vmax=0.8, lw=0)
+            ax.set_title(title, loc="left", fontsize=10)
+        e = sub.merge(d[d.storm_id == sid], on="fips")
+        e.plot(ax=row[2], column=e.y.clip(0, 0.8), cmap=cmap, vmin=0, vmax=0.8, edgecolor="#cccccc", lw=0.3)
+        row[2].set_title("\nEAGLE-I outage share", loc="left", fontsize=10)
+        for ax in row:
+            ax.set_xlabel(""); ax.set_ylabel("")
+            ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_xticks([]); ax.set_yticks([])
+            for s in ax.spines.values():
+                s.set_visible(False)
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(0, 0.8))
+    fig.colorbar(sm, ax=axes, shrink=0.5, label="share lost", pad=0.01)
+    save(fig, "19_nightlights")
+
+
+def fig_transformer():
+    """The storm transformer averaged with XGBoost, against XGBoost averaged with other models
+    (cnn/storm_transformer.py, cnn/blend_controls.py)."""
+    f = CNN / "transformer/controls_summary.csv"
+    if not f.exists():
+        return
+    from scipy.stats import spearmanr
+    s = pd.read_csv(f).set_index("model")
+    rows = [("ctrl_xgb_seeds", "XGBoost, other seeds", ORANGE), ("ctrl_xgb_deep", "XGBoost, deeper trees", ORANGE),
+            ("ctrl_extratrees", "extra trees", ORANGE), ("noattn", "no-attention network", "#888"),
+            ("attn", "transformer", BLUE), ("attn_rep500", "transformer, new seeds", BLUE),
+            ("attn+map", "transformer + wind-map CNN", BLUE), ("attn+map_rep500", "transformer + wind-map CNN, new seeds", BLUE),
+            ("attn+vit_vit_dino", "transformer + ViT (DINO)", BLUE), ("attn+vit_vit_mae", "transformer + ViT (MAE)", BLUE)]
+    rows = [r for r in rows if f"{r[0]} + XGBoost average" in s.index]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 5.2), gridspec_kw={"width_ratios": [1.25, 1]})
+    for i, (tag, lab, col) in enumerate(rows):
+        r = s.loc[f"{tag} + XGBoost average"]
+        a1.errorbar(r.d_rho, i, xerr=[[r.d_rho - r.d_rho_lo], [r.d_rho_hi - r.d_rho]], fmt="o", color=col, ms=7, lw=2, capsize=0)
+        a1.text(r.d_rho_hi + 0.002, i, f"{r.d_rho:+.3f}", va="center", fontsize=9)
+    a1.axvline(0, color="#888", lw=1)
+    a1.set_yticks(range(len(rows)), [r[1] for r in rows])
+    a1.invert_yaxis()
+    a1.set_xlim(-0.012, 0.045)
+    a1.set_xlabel("Δ Spearman ρ vs. XGBoost (95% CI)")
+    a1.set_title("XGBoost blended with a second model", loc="left")
+
+    xgb_ = pd.read_parquet(CNN / "history_eval_predictions.parquet").query("features == 'F+ORDINARY'")
+    p = pd.read_parquet(CNN / "transformer/pred_attn+map.parquet").merge(
+        xgb_[["storm_id", "fips", "pred"]].rename(columns={"pred": "xgb"}), on=["storm_id", "fips"])
+    p["blend"] = 10 ** ((np.log10(p.pred + 1e-3) + np.log10(p.xgb + 1e-3)) / 2) - 1e-3
+    ps = pd.DataFrame({sid: (spearmanr(g.y, g.xgb).statistic, spearmanr(g.y, g.blend).statistic)
+                       for sid, g in p.groupby("storm_id")}, index=["X", "B"]).T
+    up = ps.B > ps.X
+    a2.plot([0, 1], [0, 1], color="#888", lw=1)
+    a2.set_xlim(0, 0.9)
+    a2.set_ylim(0, 0.9)
+    a2.scatter(ps.X[up], ps.B[up], color=BLUE, s=34, label=f"improved ({up.sum()})", zorder=3)
+    a2.scatter(ps.X[~up], ps.B[~up], color=ORANGE, s=34, label=f"worse ({(~up).sum()})", zorder=3)
+    for sid, nm in STORMS.items():
+        if sid in ps.index:
+            a2.annotate(nm.split(" ")[0], (ps.X[sid], ps.B[sid]), xytext=(5, -10), textcoords="offset points", fontsize=8.5)
+    a2.set_xlabel("Spearman ρ, XGBoost")
+    a2.set_ylabel("Spearman ρ, XGBoost + transformer")
+    a2.legend(loc="upper left", fontsize=9)
+    a2.set_title("Per-storm Spearman ρ", loc="left")
+    fig.tight_layout()
+    save(fig, "20_transformer")
 
 
 FIGS = {"pipeline": fig_pipeline, "comparison": fig_comparison, "scoreboard": fig_scoreboard,
         "honesty_gap": fig_honesty_gap,
         "per_storm": fig_per_storm, "calibration": fig_calibration, "storm_maps": fig_storm_maps,
         "forecast_vs_actual": fig_forecast_vs_actual, "hrrr_fc": fig_hrrr_forecast_vs_real, "track_error": fig_track_error, "risk": fig_risk, "risk_maps": fig_risk_maps, "lead_time": fig_lead_time, "pred_maps": fig_pred_maps, "importance": fig_importance, "unet_training": fig_unet_training,
-        "unet_examples": fig_unet_examples, "embedding": fig_embedding_extremes, "saliency": fig_cnn_saliency}
+        "unet_examples": fig_unet_examples, "embedding": fig_embedding_extremes, "saliency": fig_cnn_saliency, "land": fig_land_residuals, "history": fig_history, "nightlights": fig_nightlights, "transformer": fig_transformer}
 
 # PyTorch and XGBoost crash on macOS when loaded into the same process, so the figures that need
 # PyTorch run in a separate process of their own.

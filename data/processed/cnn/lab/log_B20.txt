@@ -1,0 +1,140 @@
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+1/46 AL012018: 46 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+2/46 AL022019: 182 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+3/46 AL022020: 355 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+4/46 AL022024: 986 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+5/46 AL032016: 1006 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+6/46 AL032017: 1027 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+7/46 AL032020: 1354 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+8/46 AL032021: 1382 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+9/46 AL032022: 1414 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+10/46 AL032025: 1435 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+11/46 AL042021: 1457 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+12/46 AL042024: 1480 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+13/46 AL052019: 1506 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+14/46 AL052021: 1534 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+15/46 AL062017: 1584 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+16/46 AL062018: 1613 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+17/46 AL062020: 1638 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+18/46 AL062021: 1675 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+19/46 AL062024: 1697 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+20/46 AL072018: 1719 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+21/46 AL082020: 1751 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+22/46 AL082021: 1774 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+23/46 AL092016: 1799 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+24/46 AL092017: 1837 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+25/46 AL092020: 1858 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+26/46 AL092021: 1885 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+27/46 AL092022: 1914 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+28/46 AL092023: 1948 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+29/46 AL092024: 1972 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+30/46 AL102023: 1997 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+31/46 AL112017: 2020 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+32/46 AL112019: 2067 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+33/46 AL132020: 2127 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+34/46 AL132021: 2163 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+35/46 AL142016: 2210 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+36/46 AL142018: 2235 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+37/46 AL142021: 2263 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+38/46 AL142024: 2293 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+39/46 AL162017: 2326 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+40/46 AL162023: 2364 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+41/46 AL172022: 2399 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+42/46 AL192020: 2441 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+43/46 AL222020: 2482 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+44/46 AL262020: 2506 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+45/46 AL282020: 2528 s
+/Users/anthony/StormSight/cnn/storm_transformer.py:117: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(layer, layers)
+46/46 AL292020: 2569 s

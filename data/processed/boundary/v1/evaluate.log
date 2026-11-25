@@ -1,0 +1,65 @@
+1420 frames, 46 storms. Mean over storms (each storm counts once):
+shield_iou            0.615
+shield_precision      0.698
+shield_recall         0.863
+shield_edge_km       74.957
+shield_max_km       426.873
+wind34_iou            0.247
+wind34_precision      0.384
+wind34_recall         0.560
+wind34_edge_km      115.028
+wind34_max_km       268.655
+wind50_iou            0.121
+wind50_precision      0.298
+wind50_recall         0.296
+wind50_edge_km       79.677
+wind50_max_km       133.501
+wind64_iou            0.022
+wind64_precision      0.274
+wind64_recall         0.053
+wind64_edge_km       40.333
+wind64_max_km        87.367
+cold_iou              0.537
+cold_precision        0.561
+cold_recall           0.934
+cold_edge_km        119.690
+
+median over storms:
+shield_iou            0.663
+shield_precision      0.740
+shield_recall         0.918
+shield_edge_km       57.442
+shield_max_km       387.542
+wind34_iou            0.236
+wind34_precision      0.374
+wind34_recall         0.622
+wind34_edge_km      101.195
+wind34_max_km       238.588
+wind50_iou            0.096
+wind50_precision      0.255
+wind50_recall         0.272
+wind50_edge_km       61.085
+wind50_max_km       121.493
+wind64_iou            0.000
+wind64_precision      0.231
+wind64_recall         0.000
+wind64_edge_km       41.697
+wind64_max_km        97.563
+cold_iou              0.563
+cold_precision        0.591
+cold_recall           0.938
+cold_edge_km        105.846
+
+worst and best storms by shield IoU:
+                    frames  shield_iou  shield_edge_km  wind34_iou  wind50_iou  wind64_iou
+storm_id name                                                                             
+AL032017 Cindy          33        0.23          161.50        0.18        0.00        0.00
+AL062017 Emily          19        0.28          110.53        0.02        0.00         NaN
+AL012018 Alberto        37        0.32          212.82        0.08        0.02        0.00
+AL062020 Fay            32        0.32          225.25        0.16        0.00         NaN
+AL032021 Claudette      24        0.36          129.99        0.08        0.00         NaN
+AL052021 Elsa           36        0.81           41.27        0.13        0.00        0.00
+AL092023 Harold         17        0.81           28.05        0.11        0.00         NaN
+AL062018 Florence       36        0.82           28.20        0.53        0.23        0.00
+AL092021 Ida            36        0.82           33.87        0.41        0.23        0.00
+AL142018 Michael        36        0.82           33.73        0.48        0.30        0.02

@@ -107,13 +107,15 @@ def forecast_track(pts, issued):
     return np.c_[x, y], pts.MAXWIND.astype(float).to_numpy(), t, synoptic
 
 
-def main(lead_h=36):
+def main(lead_h=36, table=None, suffix=""):
+    """table: the storm-county table to use (default: the 46-storm modeling table); suffix is added
+    to the output file name, so the extra storms of cnn/expand_storms.py get their own file."""
     global LEAD
     LEAD = pd.Timedelta(hours=lead_h)
     tag = "" if lead_h == 36 else f"_L{lead_h}"
     RAW.mkdir(parents=True, exist_ok=True)
     (CNN / "fcmaps").mkdir(parents=True, exist_ok=True)
-    d = pd.read_parquet(op.PROC / "modeling_table.parquet")
+    d = pd.read_parquet(table or op.PROC / "modeling_table.parquet")
     counties = op.load_counties().set_index("fips")
     grid = np.load(CNN / "hrrr/grid.npz")
     glat, glon = grid["lat"], grid["lon"]
@@ -201,7 +203,7 @@ def main(lead_h=36):
               f"landfall; forecast peak {vmax.max():.0f} kt; max p34 {pr[34].max():.0f}%", flush=True)
 
     out = pd.DataFrame(rows)
-    out.to_parquet(CNN / f"forecast_storm_county{tag}.parquet", index=False)
+    out.to_parquet(CNN / f"forecast_storm_county{tag}{suffix}.parquet", index=False)
     print(f"{len(out):,} pairs; lead time (h) by storm:\n"
           f"{out.groupby('storm_id').fc_lead_h.first().describe().round(1).to_string()}")
 
