@@ -1,0 +1,11 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+9713 samples in memory: 6551 train (303 storms), 3162 test (156 storms), device mps
+epoch=1 offset=0.2453 wind=0.3684 pressure=0.4048 radii=0.3258 minutes=0.3002
+epoch=2 offset=0.1711 wind=0.2493 pressure=0.2897 radii=0.1998 minutes=0.5632
+epoch=3 offset=0.1642 wind=0.2301 pressure=0.2551 radii=0.1835 minutes=0.8266
+epoch=4 offset=0.1427 wind=0.2133 pressure=0.2356 radii=0.1676 minutes=1.0946
+epoch=5 offset=0.1247 wind=0.1934 pressure=0.2181 radii=0.1564 minutes=1.3658 test_wind_mae_kt=16.4283
+epoch=6 offset=0.1105 wind=0.1854 pressure=0.2044 radii=0.1512 minutes=1.6561
+epoch=7 offset=0.0950 wind=0.1650 pressure=0.1855 radii=0.1480 minutes=1.9457
+epoch=8 offset=0.0901 wind=0.1622 pressure=0.1802 radii=0.1466 minutes=2.2293

@@ -1,0 +1,522 @@
+<meta charset="utf-8">
+<title>StormSight Boundary Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an operations console. Storm list on the left, the satellite map in the middle, readouts on the right; stacks to one column on a phone. Single dark look by choice: the page is built around infrared imagery. */
+:root {
+  color-scheme: dark;
+  --bg: #0b1016;
+  --panel: #121a23;
+  --panel-2: #18222d;
+  --line: #263341;
+  --fg: #e6edf3;
+  --fg-2: #a9b6c3;
+  --fg-3: #7a8896;
+  --shield: #35d0ff;
+  --shield-soft: #c4f0ff;
+  --w34: #ffd24a;
+  --w34-soft: #fff0c2;
+  --w50: #ff8a3c;
+  --w50-soft: #ffd9bf;
+  --w64: #ff4d5e;
+  --w64-soft: #ffc9cf;
+  --path: #8dff7a;
+  --label-ink: #a9b6c3;
+  --coast: #8fa3b5;
+  --good: #0ca30c;
+  --focus: #ffffff;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--sans); font-size: 14px; line-height: 1.45; padding-block: 16px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--fg-2); max-width: 78ch; }
+.grid { display: grid; grid-template-columns: 250px minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+.eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); font-weight: 500; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* storm list */
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.list-head select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; font-size: 12px; }
+#storms { list-style: none; margin: 0; padding: 4px; max-height: 720px; overflow-y: auto; }
+#storms button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; background: none; border: 0; border-radius: 4px; padding: 6px 8px; cursor: pointer; }
+#storms button:hover { background: var(--panel-2); }
+#storms button[aria-current="true"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--shield); }
+#storms .nm { font-weight: 500; }
+#storms .yr { color: var(--fg-3); font-size: 12px; margin-left: 4px; }
+#storms .cat { font-size: 11px; color: var(--fg-2); font-family: var(--mono); }
+#storms .bar { grid-column: 1 / -1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; }
+#storms .bar i { display: block; height: 100%; background: var(--shield); border-radius: 2px; }
+#storms .iou { font-size: 11px; color: var(--fg-3); font-family: var(--mono); }
+
+/* map */
+.map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.map-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.map-head .when { color: var(--fg-2); font-family: var(--mono); font-size: 13px; }
+.stage { position: relative; background: #000; line-height: 0; }
+#map { width: 100%; height: auto; display: block; cursor: crosshair; }
+#probe { position: absolute; left: 8px; bottom: 8px; background: rgba(11,16,22,.82); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; font-family: var(--mono); font-size: 12px; line-height: 1.4; color: var(--fg); pointer-events: none; }
+#busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(11,16,22,.7); line-height: 1.4; color: var(--fg-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--fg-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { flex: none; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; }
+.transport button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; cursor: pointer; min-width: 40px; }
+.transport button:hover { border-color: var(--fg-3); }
+#play { min-width: 72px; font-weight: 500; }
+#scrub { flex: 1 1 220px; min-width: 0; accent-color: var(--shield); }
+.transport label { color: var(--fg-2); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.transport select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+
+/* readouts */
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.block { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { background: var(--panel-2); border-radius: 4px; padding: 8px 10px; min-width: 0; }
+.tile .k { font-size: 11px; color: var(--fg-3); display: flex; align-items: center; gap: 6px; }
+.tile .v { font-family: var(--mono); font-size: 20px; font-weight: 500; }
+.tile .s { font-size: 11px; color: var(--fg-3); font-family: var(--mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.chart-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; font-size: 12px; color: var(--fg-2); }
+.chart-title select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+#head-layers { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: 120px; cursor: pointer; }
+.chart text { font-family: var(--mono); font-size: 10px; fill: var(--fg-3); }
+.tip { position: absolute; top: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; font-family: var(--mono); font-size: 11px; white-space: nowrap; pointer-events: none; transform: translateX(-50%); }
+.key { display: flex; gap: 12px; font-size: 11px; color: var(--fg-2); }
+.key span { display: inline-flex; align-items: center; gap: 5px; }
+.layers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.layers label, .row label { display: flex; align-items: center; gap: 7px; font-size: 13px; cursor: pointer; }
+.layers input { accent-color: var(--shield); }
+.row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.row input[type=range] { flex: 1; min-width: 0; accent-color: var(--shield); }
+.row select { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+.notes { color: var(--fg-2); font-size: 13px; }
+.notes p { margin: 0 0 8px; max-width: 70ch; }
+.notes dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+.notes dt { color: var(--fg-3); }
+.notes dd { margin: 0; font-family: var(--mono); color: var(--fg); }
+@media (max-width: 1100px) { .grid { grid-template-columns: 220px minmax(0, 1fr); } .side { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+@media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } #storms { max-height: 190px; } .side { display: flex; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>StormSight Boundary Tracker</h1>
+    <p>A U-Net reads three consecutive infrared satellite frames and outlines each hurricane four ways: its cloud shield and the areas of 34, 50 and 64 kt winds. Every outline shown was drawn by a model that never saw that storm in training.</p>
+  </header>
+
+  <div class="grid">
+    <nav class="panel" aria-label="Storms">
+      <div class="list-head">
+        <span class="eyebrow" id="count">Storms</span>
+        <select id="sort" aria-label="Sort storms">
+          <option value="date">By date</option>
+          <option value="name">By name</option>
+          <option value="wind">By peak wind</option>
+          <option value="iou">By model score</option>
+        </select>
+      </div>
+      <ul id="storms"></ul>
+    </nav>
+
+    <main class="panel">
+      <div class="map-head">
+        <h2 id="title">Loading storms</h2>
+        <span class="when" id="when"></span>
+      </div>
+      <div class="legend" id="legend" aria-label="Map legend"></div>
+      <div class="stage">
+        <canvas id="map" width="800" height="600" aria-label="Infrared satellite image with storm outlines"></canvas>
+        <div id="probe" hidden></div>
+        <div id="busy">Loading</div>
+      </div>
+      <div class="transport">
+        <button id="prev" aria-label="Previous frame">◀</button>
+        <button id="play">Play</button>
+        <button id="next" aria-label="Next frame">▶</button>
+        <input type="range" id="scrub" min="0" max="0" value="0" step="1" aria-label="Frame">
+        <label>Speed <select id="speed"><option value="3">Slow</option><option value="6" selected>Normal</option><option value="12">Fast</option></select></label>
+      </div>
+    </main>
+
+    <aside class="side">
+      <section class="panel block">
+        <span class="eyebrow">This frame</span>
+        <div class="tiles">
+          <div class="tile"><div class="k">Storm</div><div class="v" id="t-cat">–</div><div class="s" id="t-kt">&nbsp;</div></div>
+          <div class="tile"><div class="k">Landfall clock</div><div class="v" id="t-h">–</div><div class="s" id="t-pos">&nbsp;</div></div>
+          </div>
+        <span class="eyebrow">Overlap with the label (IoU, 1 = identical)</span>
+        <div class="tiles" id="head-tiles"></div>
+        <div class="tile"><div class="k"><i class="dot" style="background:var(--path)"></i>Model's storm centre vs best track</div><div class="v" id="v-path">–</div><div class="s" id="s-path">&nbsp;</div></div>
+      </section>
+
+      <section class="panel block">
+        <div class="chart-title"><span class="eyebrow">Area inside the boundary, thousand km²</span>
+          <select id="area-of" aria-label="Boundary to chart"></select></div>
+        <div class="chart" id="c-area"></div>
+        <div class="key">
+          <span><svg width="18" height="6"><line x1="0" y1="3" x2="18" y2="3" stroke="var(--fg)" stroke-width="2"/></svg>Model</span>
+          <span><svg width="18" height="6"><line x1="0" y1="3" x2="18" y2="3" stroke="var(--label-ink)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Label</span>
+          <span>Hours from landfall. Click to jump.</span>
+        </div>
+      </section>
+
+      <section class="panel block">
+        <span class="eyebrow">Layers</span>
+        <div class="layers" id="head-layers"></div>
+        <div class="layers">
+          <label><input type="checkbox" id="l-model" checked>Model outlines</label>
+          <label><input type="checkbox" id="l-label" checked>Label outlines</label>
+          <label><input type="checkbox" id="l-fill">Probability shading</label>
+          <label><input type="checkbox" id="l-trail" checked>Last 12 h trail</label>
+          <label><input type="checkbox" id="l-path" checked>Model path</label>
+          <label><input type="checkbox" id="l-track" checked>Best track</label>
+          <label><input type="checkbox" id="l-coast" checked>Coastlines</label>
+        </div>
+        <div class="row"><label for="thr">Outline at probability</label><input type="range" id="thr" min="10" max="90" value="50" step="5"><span class="num" id="thr-v">0.50</span></div>
+        <div class="row"><label for="pal">Infrared colours</label><select id="pal"><option value="gray">Greyscale</option><option value="enh">Enhanced cold tops</option></select></div>
+      </section>
+
+      <section class="panel block notes">
+        <span class="eyebrow">How to read it</span>
+        <p>Solid lines are the model. The green path is where the model places the storm's centre, next to NOAA's best track in white. Each position uses only the frames up to that moment. The tracker is told the storm's position once, at the first frame, to know which cyclone to follow. Dashed lines are the labels it is scored against: the shield label comes from edge detection on the cloud-top temperature around the best-track centre, and the wind labels from the HURDAT2 radii of 34, 50 and 64 kt winds (tropical-storm, strong tropical-storm and hurricane force). The model gets neither; it sees only the images. Cloud that the model does not tie to a storm centre is left out of the shield.</p>
+        <dl id="summary"></dl>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const DATA = 'data/';
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { coast: css('--coast'), fg: css('--fg'), label: css('--label-ink'), line: css('--line') };
+const HEADS = [
+  { k: 'shield', name: 'Cloud shield', c: css('--shield'), soft: css('--shield-soft'), rgb: [53, 208, 255] },
+  { k: 'wind34', name: '34 kt wind', c: css('--w34'), soft: css('--w34-soft'), rgb: [255, 210, 74] },
+  { k: 'wind50', name: '50 kt wind', c: css('--w50'), soft: css('--w50-soft'), rgb: [255, 138, 60] },
+  { k: 'wind64', name: '64 kt wind', c: css('--w64'), soft: css('--w64-soft'), rgb: [255, 77, 94] },
+];
+const SCALE = 2;
+let index = null, storm = null, fi = 0, timer = null, loadToken = 0;
+const map = $('map'), ctx = map.getContext('2d');
+const base = document.createElement('canvas'), shade = document.createElement('canvas');
+
+function category(kt, status) {
+  if (status === 'EX') return 'Post-tropical';
+  if (status === 'LO' || status === 'DB' || status === 'WV') return 'Remnant low';
+  if (kt < 34) return 'Depression';
+  if (kt < 64) return 'Tropical storm';
+  return 'Category ' + (kt < 83 ? 1 : kt < 96 ? 2 : kt < 113 ? 3 : kt < 137 ? 4 : 5);
+}
+const shortCat = kt => kt < 34 ? 'TD' : kt < 64 ? 'TS' : 'Cat ' + (kt < 83 ? 1 : kt < 96 ? 2 : kt < 113 ? 3 : kt < 137 ? 4 : 5);
+const fmt = (v, d = 2) => v == null ? '–' : v.toFixed(d);
+
+/* ---------- infrared palettes: grey level code -> kelvin = 180 + code / 2 ---------- */
+function palette(kind) {
+  const lut = new Uint8ClampedArray(256 * 3);
+  const stops = [[183, [255, 255, 255]], [193, [60, 0, 60]], [203, [230, 40, 30]], [213, [250, 220, 40]], [223, [40, 190, 70]], [233, [30, 90, 220]], [243, [120, 200, 235]]];
+  for (let c = 0; c < 256; c++) {
+    const k = 180 + c / 2;
+    const g = Math.pow(Math.min(1, Math.max(0, (305 - k) / 115)), 1.25) * 255;
+    let rgb = [g, g, g];
+    if (kind === 'enh' && k < 243) {
+      let i = 0;
+      while (i < stops.length - 2 && k > stops[i + 1][0]) i++;
+      const [k0, a] = stops[i], [k1, b] = stops[i + 1], f = Math.min(1, Math.max(0, (k - k0) / (k1 - k0)));
+      rgb = a.map((v, j) => v + (b[j] - v) * f);
+    }
+    lut.set(rgb, c * 3);
+  }
+  return lut;
+}
+let lut = palette('gray');
+
+/* ---------- contours: marching squares with joined polylines ---------- */
+function contours(f, w, h, T) {
+  const pts = new Map(), segs = [], adj = new Map();
+  const P = (id, x, y) => { if (!pts.has(id)) pts.set(id, [x, y]); return id; };
+  const add = (a, b) => { const i = segs.length; segs.push([a, b]); (adj.get(a) || adj.set(a, []).get(a)).push(i); (adj.get(b) || adj.set(b, []).get(b)).push(i); };
+  for (let y = 0; y < h - 1; y++) {
+    for (let x = 0, o = y * w; x < w - 1; x++, o++) {
+      const a = f[o], b = f[o + 1], c = f[o + w + 1], d = f[o + w];
+      const m = (a >= T ? 8 : 0) | (b >= T ? 4 : 0) | (c >= T ? 2 : 0) | (d >= T ? 1 : 0);
+      if (m === 0 || m === 15) continue;
+      const top = () => P(2 * o, x + (T - a) / (b - a), y), bot = () => P(2 * (o + w), x + (T - d) / (c - d), y + 1);
+      const lef = () => P(2 * o + 1, x, y + (T - a) / (d - a)), rig = () => P(2 * (o + 1) + 1, x + 1, y + (T - b) / (c - b));
+      switch (m) {
+        case 1: case 14: add(lef(), bot()); break;
+        case 2: case 13: add(bot(), rig()); break;
+        case 3: case 12: add(lef(), rig()); break;
+        case 4: case 11: add(top(), rig()); break;
+        case 6: case 9: add(top(), bot()); break;
+        case 7: case 8: add(top(), lef()); break;
+        case 5: add(top(), lef()); add(bot(), rig()); break;
+        case 10: add(top(), rig()); add(lef(), bot()); break;
+      }
+    }
+  }
+  const used = new Uint8Array(segs.length), lines = [];
+  const walk = (start, out) => {
+    let cur = start;
+    for (;;) {
+      const nx = (adj.get(cur) || []).find(i => !used[i]);
+      if (nx === undefined) break;
+      used[nx] = 1;
+      cur = segs[nx][0] === cur ? segs[nx][1] : segs[nx][0];
+      out.push(cur);
+    }
+  };
+  for (let i = 0; i < segs.length; i++) {
+    if (used[i]) continue;
+    used[i] = 1;
+    const fwd = [segs[i][1]], back = [segs[i][0]];
+    walk(segs[i][1], fwd); walk(segs[i][0], back);
+    const ids = back.reverse().concat(fwd);
+    if (ids.length > 3) lines.push(ids.map(id => pts.get(id)));
+  }
+  return lines;
+}
+
+/* ---------- storm loading ---------- */
+const loadImage = src => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => bad(new Error('Could not load ' + src)); im.src = src; });
+function sheet(im) { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x; }
+
+async function openStorm(id, keepFrame) {
+  const token = ++loadToken;
+  stop();
+  const row = index.storms.find(s => s.id === id) || index.storms[0];
+  $('busy').hidden = false; $('busy').textContent = 'Loading ' + row.name + ' ' + row.year;
+  document.querySelectorAll('#storms button').forEach(b => b.setAttribute('aria-current', b.dataset.id === row.id));
+  try {
+    const [doc, ir, ov, lb] = await Promise.all([fetch(DATA + row.id + '.json').then(r => { if (!r.ok) throw new Error('Storm file missing'); return r.json(); }), loadImage(DATA + row.id + '_ir.jpg'), loadImage(DATA + row.id + '_ov.png'), loadImage(DATA + row.id + '_lb.png')]);
+    if (token !== loadToken) return;
+    storm = Object.assign(doc, { row, ir: sheet(ir), ov: sheet(ov), lb: sheet(lb), cache: new Map(), cont: new Map() });
+  } catch (e) { $('busy').textContent = e.message + '. Reload the page to try again.'; return; }
+  const { w, h } = storm.box;
+  map.width = w * SCALE; map.height = h * SCALE;
+  base.width = shade.width = w; base.height = shade.height = h;
+  $('scrub').max = storm.frames.length - 1;
+  if (!keepFrame) { let best = 0; storm.frames.forEach((f, i) => { if (Math.abs(f.h) < Math.abs(storm.frames[best].h)) best = i; }); fi = best; }
+  fi = Math.min(fi, storm.frames.length - 1);
+  if (location.hash.slice(1) !== row.id) history.replaceState(null, '', '#' + row.id);
+  $('busy').hidden = true;
+  charts(); draw();
+}
+
+function frame(i) {
+  let f = storm.cache.get(i);
+  if (f) return f;
+  const { w, h } = storm.box, x = (i % storm.cols) * w, y = Math.floor(i / storm.cols) * h, n = w * h;
+  const a = storm.ir.getImageData(x, y, w, h).data, b = storm.ov.getImageData(x, y, w, h).data, c = storm.lb.getImageData(x, y, w, h).data;
+  f = { ir: new Uint8Array(n) };
+  for (const hd of HEADS) { f['p_' + hd.k] = new Uint8Array(n); f['l_' + hd.k] = new Uint8Array(n); }
+  for (let p = 0, q = 0; p < n; p++, q += 4) {
+    f.ir[p] = a[q]; f.p_shield[p] = b[q]; f.p_wind34[p] = b[q + 1]; f.p_wind50[p] = b[q + 2]; f.p_wind64[p] = c[q];
+    const bits = c[q + 1];
+    f.l_shield[p] = (bits & 16) ? 255 : 0; f.l_wind34[p] = (bits & 32) ? 255 : 0; f.l_wind50[p] = (bits & 64) ? 255 : 0; f.l_wind64[p] = (bits & 128) ? 255 : 0;
+  }
+  storm.cache.set(i, f);
+  return f;
+}
+function lines(i, field, T) {
+  const key = i + field + T;
+  let l = storm.cont.get(key);
+  if (!l) { l = contours(frame(i)[field], storm.box.w, storm.box.h, T); storm.cont.set(key, l); }
+  return l;
+}
+
+/* ---------- drawing ---------- */
+const opts = () => ({ on: HEADS.filter(hd => $('h-' + hd.k).checked), model: $('l-model').checked, label: $('l-label').checked, fill: $('l-fill').checked, trail: $('l-trail').checked, track: $('l-track').checked, path: $('l-path').checked, coast: $('l-coast').checked, T: +$('thr').value / 100 * 255 });
+const xy = (lat, lon) => [(lon - storm.box.lon) / storm.box.step, (storm.box.lat - lat) / storm.box.step];
+
+function stroke(polys, color, width, dash, alpha = 1, halo = true) {
+  ctx.beginPath();
+  for (const p of polys) { ctx.moveTo(p[0][0] + .5, p[0][1] + .5); for (let k = 1; k < p.length; k++) ctx.lineTo(p[k][0] + .5, p[k][1] + .5); }
+  ctx.lineJoin = 'round'; ctx.setLineDash(dash || []);
+  if (halo) { ctx.globalAlpha = alpha * .55; ctx.strokeStyle = '#000'; ctx.lineWidth = width + 1.4; ctx.stroke(); }
+  ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke();
+  ctx.globalAlpha = 1; ctx.setLineDash([]);
+}
+function flat(arr, color, width, alpha) {
+  ctx.beginPath();
+  for (const p of arr) { ctx.moveTo(p[0], p[1]); for (let k = 2; k < p.length; k += 2) ctx.lineTo(p[k], p[k + 1]); }
+  ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke(); ctx.globalAlpha = 1;
+}
+
+function draw() {
+  if (!storm) return;
+  const o = opts(), { w, h } = storm.box, f = frame(fi), meta = storm.frames[fi], n = w * h;
+  const bx = base.getContext('2d'), img = bx.createImageData(w, h), d = img.data;
+  for (let p = 0, q = 0; p < n; p++, q += 4) { const c = f.ir[p] * 3; d[q] = lut[c]; d[q + 1] = lut[c + 1]; d[q + 2] = lut[c + 2]; d[q + 3] = 255; }
+  bx.putImageData(img, 0, 0);
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(base, 0, 0);
+  if (o.fill) {
+    const sx = shade.getContext('2d'), si = sx.createImageData(w, h), s = si.data;
+    for (const hd of o.on) {
+      const pr = f['p_' + hd.k], soft = hd.k === 'shield';
+      for (let p = 0, q = 0; p < n; p++, q += 4) {
+        const v = pr[p];
+        if (soft ? v > 8 : v >= o.T) { s[q] = hd.rgb[0]; s[q + 1] = hd.rgb[1]; s[q + 2] = hd.rgb[2]; s[q + 3] = soft ? v * .3 : 70 + v * .25; }
+      }
+    }
+    sx.putImageData(si, 0, 0); ctx.drawImage(shade, 0, 0);
+  }
+  if (o.coast) { flat(storm.borders, C.coast, .5, .45); flat(storm.land, C.coast, .7, .85); }
+  if (o.trail && o.model && o.on.some(hd => hd.k === 'shield')) for (let k = 4; k >= 1; k--) if (fi - k >= 0) stroke(lines(fi - k, 'p_shield', o.T), HEADS[0].c, .7, null, .5 - k * .09, false);
+  for (const hd of o.on) {
+    if (o.label) stroke(lines(fi, 'l_' + hd.k, 128), hd.soft, .9, [4, 3]);
+    if (o.model) stroke(lines(fi, 'p_' + hd.k, o.T), hd.c, 1.5);
+  }
+  if (o.track) {
+    const now = meta.t, pts = storm.track.map(t => [...xy(t[0], t[1]), t[3] <= now]);
+    ctx.lineWidth = .8; ctx.strokeStyle = '#fff';
+    ctx.globalAlpha = .45; ctx.beginPath(); pts.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.beginPath(); pts.filter(p => p[2]).forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    ctx.fillStyle = '#fff'; pts.forEach(p => { ctx.globalAlpha = p[2] ? .9 : .4; ctx.beginPath(); ctx.arc(p[0], p[1], 1.3, 0, 7); ctx.fill(); });
+    ctx.globalAlpha = 1;
+    const [cx, cy] = xy(meta.lat, meta.lon);
+    ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 7); ctx.lineWidth = 2.6; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.lineWidth = 1.3; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.font = '500 9px ' + css('--sans'); ctx.textBaseline = 'middle';
+    for (const [name, la, lo] of meta.others) {
+      const [ox, oy] = xy(la, lo);
+      if (ox < 4 || oy < 6 || ox > w - 30 || oy > h - 6) continue;
+      ctx.beginPath(); ctx.arc(ox, oy, 2.2, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(name, ox + 5, oy); ctx.fillText(name, ox + 5, oy);
+    }
+  }
+  if (o.path) {
+    const pc = css('--path'), fixes = storm.frames.slice(0, fi + 1).map(fr => fr.c && fr.c[0] != null ? xy(fr.c[0], fr.c[1]) : null);
+    ctx.lineJoin = 'round';
+    for (const [col, wd] of [['rgba(0,0,0,.6)', 3], [pc, 1.5]]) {
+      ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.beginPath();
+      let pen = false;
+      for (const p of fixes) { if (!p) continue; pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; }
+      ctx.stroke();
+    }
+    ctx.fillStyle = pc; fixes.forEach(p => { if (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 1.4, 0, 7); ctx.fill(); } });
+    const cur = fixes[fi];
+    if (cur) { ctx.beginPath(); ctx.moveTo(cur[0] - 6, cur[1]); ctx.lineTo(cur[0] + 6, cur[1]); ctx.moveTo(cur[0], cur[1] - 6); ctx.lineTo(cur[0], cur[1] + 6); ctx.strokeStyle = '#000'; ctx.lineWidth = 3.2; ctx.stroke(); ctx.strokeStyle = pc; ctx.lineWidth = 1.6; ctx.stroke(); }
+  }
+  readouts(meta);
+}
+
+function readouts(m) {
+  $('title').textContent = storm.name + ' ' + storm.year;
+  $('when').textContent = m.t.replace('T', ' ').replace('Z', ' UTC') + '  ·  frame ' + (fi + 1) + ' of ' + storm.frames.length;
+  $('scrub').value = fi;
+  $('t-cat').textContent = category(m.kt, m.status);
+  $('t-kt').textContent = m.kt + ' kt sustained wind';
+  $('t-h').textContent = (m.h === 0 ? 'Landfall' : (m.h < 0 ? 'T−' : 'T+') + Math.abs(m.h) + ' h');
+  $('t-pos').textContent = Math.abs(m.lat).toFixed(1) + '°N ' + Math.abs(m.lon).toFixed(1) + '°W';
+  const pe = m.c ? m.c[2] : null, found = storm.row.track_found;
+  $('v-path').textContent = pe == null ? 'No fix' : pe + ' km';
+  $('s-path').textContent = 'storm mean ' + (storm.row.track_err_km == null ? '–' : storm.row.track_err_km + ' km') + (found != null ? ' · found in ' + Math.round(found * 100) + '% of frames' : '');
+  for (const hd of HEADS) {
+    const v = m.m[hd.k], none = v[0] == null;
+    $('v-' + hd.k).textContent = none ? '–' : fmt(v[0]);
+    $('s-' + hd.k).textContent = (none ? 'no ' + hd.name.toLowerCase() + ' here' : v[1] == null ? (v[3] ? 'model drew none' : 'false alarm') : 'edge off by ' + v[1] + ' km') + ' · storm mean ' + fmt(storm.row[hd.k + '_iou']);
+  }
+  document.querySelectorAll('.cursor').forEach(c => { const x = c.dataset.x0 * 1 + (c.dataset.dx * fi); c.setAttribute('x1', x); c.setAttribute('x2', x); });
+}
+
+/* ---------- area charts ---------- */
+function chart(host, key, color) {
+  const W = Math.max(220, host.clientWidth), H = 120, L = 34, R = 8, T = 8, B = 18, fr = storm.frames, n = fr.length;
+  const max = Math.max(1, ...fr.map(f => Math.max(f.m[key][2] || 0, f.m[key][3] || 0)));
+  const step = Math.pow(10, Math.floor(Math.log10(max))), nice = [1, 2, 5, 10].map(k => k * step / 2).find(s => max / s <= 4) || step * 5;
+  const top = Math.ceil(max / nice) * nice, dx = n > 1 ? (W - L - R) / (n - 1) : 0;
+  const X = i => L + i * dx, Y = v => T + (H - T - B) * (1 - v / top);
+  const path = j => fr.map((f, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(f.m[key][j] || 0).toFixed(1)).join('');
+  let g = '';
+  for (let v = 0; v <= top + 1e-9; v += nice) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.line}" stroke-width="1"/><text x="${L - 5}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`;
+  const ticks = fr.map((f, i) => [f.h, i]).filter(([hh]) => hh % 24 === 0);
+  for (const [hh, i] of ticks) g += `<text x="${X(i)}" y="${H - 4}" text-anchor="middle">${hh > 0 ? '+' : ''}${hh}</text>`;
+  const z = fr.findIndex(f => f.h >= 0);
+  if (z >= 0) g += `<line x1="${X(z)}" x2="${X(z)}" y1="${T}" y2="${H - B}" stroke="${C.label}" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>`;
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Model and label area over time">${g}
+    <path d="${path(3)}" fill="none" stroke="${C.label}" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="${path(2)}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>
+    <line class="cursor" data-x0="${L}" data-dx="${dx}" y1="${T}" y2="${H - B}" stroke="${C.fg}" stroke-width="1"/>
+    <line class="hover" y1="${T}" y2="${H - B}" stroke="${C.fg}" stroke-width="1" opacity="0"/></svg><div class="tip" hidden></div>`;
+  const svg = host.firstElementChild, tip = host.lastElementChild, hov = svg.querySelector('.hover');
+  const at = e => { const r = svg.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width * W - L) / (dx || 1)))); };
+  svg.onpointermove = e => { const i = at(e), f = fr[i]; hov.setAttribute('x1', X(i)); hov.setAttribute('x2', X(i)); hov.setAttribute('opacity', .35); tip.hidden = false; tip.style.left = Math.min(Math.max(X(i) / W * 100, 24), 76) + '%'; tip.textContent = `${f.h > 0 ? '+' : ''}${f.h} h · model ${f.m[key][2] ?? 0} · label ${f.m[key][3] ?? 0}`; };
+  svg.onpointerleave = () => { hov.setAttribute('opacity', 0); tip.hidden = true; };
+  svg.onclick = e => { fi = at(e); draw(); };
+}
+function charts() { if (!storm) return; const hd = HEADS.find(x => x.k === $('area-of').value) || HEADS[0]; chart($('c-area'), hd.k, hd.c); }
+
+/* ---------- storm list ---------- */
+function list() {
+  const key = $('sort').value, rows = [...index.storms];
+  rows.sort({ date: (a, b) => a.landfall.localeCompare(b.landfall), name: (a, b) => a.name.localeCompare(b.name) || a.year - b.year, wind: (a, b) => b.peak_kt - a.peak_kt, iou: (a, b) => (b.shield_iou || 0) - (a.shield_iou || 0) }[key]);
+  $('storms').innerHTML = rows.map(s => `<li><button data-id="${s.id}" aria-current="${storm && storm.id === s.id}">
+    <span><span class="nm">${s.name}</span><span class="yr">${s.year}</span></span><span class="cat">${shortCat(s.peak_kt)} · ${s.peak_kt} kt</span>
+    <span class="bar" title="Mean shield overlap ${fmt(s.shield_iou)}"><i style="width:${Math.round((s.shield_iou || 0) * 100)}%"></i></span></button></li>`).join('');
+}
+
+/* ---------- controls ---------- */
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+function play() { if (timer) return stop(); if (!storm) return; if (fi >= storm.frames.length - 1) fi = 0; $('play').textContent = 'Pause'; timer = setInterval(() => { if (fi >= storm.frames.length - 1) return stop(); fi++; draw(); }, 1000 / +$('speed').value); }
+function stepBy(k) { if (!storm) return; stop(); fi = Math.max(0, Math.min(storm.frames.length - 1, fi + k)); draw(); }
+$('play').onclick = play; $('prev').onclick = () => stepBy(-1); $('next').onclick = () => stepBy(1);
+$('scrub').oninput = e => { stop(); fi = +e.target.value; draw(); };
+$('speed').onchange = () => { if (timer) { stop(); play(); } };
+$('sort').onchange = list;
+$('storms').onclick = e => { const b = e.target.closest('button'); if (b) openStorm(b.dataset.id); };
+$('legend').innerHTML = HEADS.map(hd => `<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="${hd.c}" stroke-width="2.5"/></svg>${hd.name}</span>`).join('') +
+  '<span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#fff" stroke-width="2.5"/></svg>solid = model</span><span><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 3"/></svg>dashed = label</span><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#fff" stroke-width="1.2"/><circle cx="11" cy="5" r="3" fill="#fff"/></svg>best track</span><span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="' + css('--path') + '" stroke-width="2"/><circle cx="11" cy="5" r="3" fill="' + css('--path') + '"/></svg>model path</span>';
+$('head-tiles').innerHTML = HEADS.map(hd => `<div class="tile"><div class="k"><i class="dot" style="background:${hd.c}"></i>${hd.name}</div><div class="v" id="v-${hd.k}">–</div><div class="s" id="s-${hd.k}">&nbsp;</div></div>`).join('');
+$('head-layers').innerHTML = HEADS.map(hd => `<label><input type="checkbox" id="h-${hd.k}" checked style="accent-color:${hd.c}">${hd.name}</label>`).join('');
+$('area-of').innerHTML = HEADS.map(hd => `<option value="${hd.k}">${hd.name}</option>`).join('');
+$('area-of').onchange = () => { charts(); if (storm) readouts(storm.frames[fi]); };
+[...HEADS.map(hd => 'h-' + hd.k), 'l-model', 'l-label', 'l-fill', 'l-trail', 'l-path', 'l-track', 'l-coast'].forEach(id => $(id).onchange = draw);
+$('thr').oninput = e => { $('thr-v').textContent = (e.target.value / 100).toFixed(2); draw(); };
+$('pal').onchange = e => { lut = palette(e.target.value); draw(); };
+addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') { stepBy(1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { stepBy(-1); e.preventDefault(); } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { play(); e.preventDefault(); } });
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (index && storm && id && id !== storm.id && index.storms.some(s => s.id === id)) openStorm(id); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { charts(); if (storm) readouts(storm.frames[fi]); }, 150); });
+map.onpointermove = e => {
+  if (!storm) return;
+  const r = map.getBoundingClientRect(), { w, h, lat, lon, step } = storm.box, x = Math.floor((e.clientX - r.left) / r.width * w), y = Math.floor((e.clientY - r.top) / r.height * h);
+  if (x < 0 || y < 0 || x >= w || y >= h) return;
+  const f = frame(fi), p = y * w + x, la = lat - y * step, lo = lon + x * step;
+  $('probe').hidden = false;
+  $('probe').innerHTML = `${la.toFixed(1)}°N ${Math.abs(lo).toFixed(1)}°W · cloud top ${(180 + f.ir[p] / 2 - 273.15).toFixed(0)} °C<br>${HEADS.map(hd => hd.name.replace(' wind', '').replace('Cloud ', '') + ' ' + (f['p_' + hd.k][p] / 255).toFixed(2)).join(' · ')}`;
+};
+map.onpointerleave = () => { $('probe').hidden = true; };
+
+/* ---------- start ---------- */
+fetch(DATA + 'index.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(ix => {
+  index = ix;
+  const s = ix.summary;
+  $('count').textContent = ix.storms.length + ' storms';
+  $('summary').innerHTML = [
+    ['Frames scored', s.frames + ' (' + s.storms + ' storms, every 3 h)'],
+    ...HEADS.map(hd => [hd.name, fmt(s[hd.k + '_iou']) + ' IoU, edge ±' + s[hd.k + '_edge_km'] + ' km']),
+    ['Storm path', 'mean ' + s.track_err_km + ' km from best track, found in ' + Math.round(s.track_found * 100) + '% of frames'],
+    ['All cold cloud, no model', fmt(s.cold_iou) + ' IoU vs shield'],
+    ['Pixel size', '0.07° ≈ 8 km'],
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  list();
+  const want = location.hash.slice(1);
+  openStorm(ix.storms.some(x => x.id === want) ? want : (ix.storms.find(x => x.id === 'AL092022') || ix.storms[0]).id);
+}).catch(() => { $('busy').textContent = 'The storm data did not load. If you opened this file directly, serve the folder instead: python -m http.server'; $('title').textContent = 'No data'; });
+</script>

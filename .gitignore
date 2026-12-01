@@ -4,3 +4,14 @@ __pycache__/
 # satellite pictures: about 1 GB, rebuilt by satellite/fetch.py
 data/satellite/crops/
 data/satellite/fetch.log
+data/raw/
+# U-Net tracker: satellite frames, answer keys and predictions are rebuilt by the boundary/ scripts
+data/processed/boundary/frames/
+data/processed/boundary/labels/
+data/processed/boundary/pred*/
+data/processed/boundary/draw/
+# county U-Net: Sentinel-2 tiles, labels, weights and embeddings are rebuilt by the cnn/ scripts
+data/processed/cnn/tiles/
+data/processed/cnn/labels/
+data/processed/cnn/**/*.pt
+data/processed/cnn/*.npz

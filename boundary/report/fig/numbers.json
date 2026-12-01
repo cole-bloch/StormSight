@@ -1,0 +1,142 @@
+{
+ "frames": 1420,
+ "storms": 46,
+ "shield": {
+  "iou": 0.686,
+  "edge_km": 49,
+  "precision": 0.8,
+  "recall": 0.83,
+  "max_km": 225,
+  "radius_noaa_km": 336,
+  "radius_model_km": 340,
+  "radius_abs_diff_km": 18,
+  "area_ratio": 1.08,
+  "drew_nothing": 0.04,
+  "storms_with_label": 46,
+  "First model": 0.615,
+  "Second model": 0.614,
+  "Final model": 0.686
+ },
+ "wind34": {
+  "iou": 0.336,
+  "edge_km": 85,
+  "precision": 0.45,
+  "recall": 0.7,
+  "max_km": 213,
+  "radius_noaa_km": 179,
+  "radius_model_km": 211,
+  "radius_abs_diff_km": 49,
+  "area_ratio": 1.35,
+  "drew_nothing": 0.04,
+  "storms_with_label": 46,
+  "First model": 0.247,
+  "Second model": 0.315,
+  "Final model": 0.336
+ },
+ "wind50": {
+  "iou": 0.237,
+  "edge_km": 40,
+  "precision": 0.38,
+  "recall": 0.48,
+  "max_km": 82,
+  "radius_noaa_km": 81,
+  "radius_model_km": 81,
+  "radius_abs_diff_km": 24,
+  "area_ratio": 1.13,
+  "drew_nothing": 0.15,
+  "storms_with_label": 41,
+  "First model": 0.122,
+  "Second model": 0.175,
+  "Final model": 0.237
+ },
+ "wind64": {
+  "iou": 0.18,
+  "edge_km": 27,
+  "precision": 0.31,
+  "recall": 0.42,
+  "max_km": 49,
+  "radius_noaa_km": 52,
+  "radius_model_km": 49,
+  "radius_abs_diff_km": 16,
+  "area_ratio": 1.06,
+  "drew_nothing": 0.21,
+  "storms_with_label": 27,
+  "First model": 0.022,
+  "Second model": 0.134,
+  "Final model": 0.18
+ },
+ "cold_iou": 0.537,
+ "path": {
+  "found": 0.946,
+  "median_km": 43,
+  "storm_mean_km": 66,
+  "within100": 0.83,
+  "within200": 0.97
+ },
+ "path_by_strength": {
+  "ts": 57,
+  "c12": 27,
+  "c35": 16
+ },
+ "found_by_strength": {
+  "ts": 0.92,
+  "c12": 1.0,
+  "c35": 1.0
+ },
+ "strength": {
+  "Tropical storm": {
+   "shield": 0.68,
+   "wind34": 0.34,
+   "wind50": 0.18,
+   "wind64": 0.02
+  },
+  "Category 1 or 2": {
+   "shield": 0.83,
+   "wind34": 0.58,
+   "wind50": 0.49,
+   "wind64": 0.26
+  },
+  "Category 3 to 5": {
+   "shield": 0.86,
+   "wind34": 0.65,
+   "wind50": 0.65,
+   "wind64": 0.56
+  }
+ },
+ "worst": [
+  [
+   "Emily",
+   0.12
+  ],
+  [
+   "Danny",
+   0.38
+  ],
+  [
+   "Fay",
+   0.43
+  ],
+  [
+   "Cindy",
+   0.44
+  ]
+ ],
+ "best": [
+  [
+   "Harvey",
+   0.85
+  ],
+  [
+   "Michael",
+   0.85
+  ],
+  [
+   "Hanna",
+   0.86
+  ],
+  [
+   "Elsa",
+   0.87
+  ]
+ ]
+}
