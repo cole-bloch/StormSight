@@ -1,35 +1,6 @@
-# Environment
 .venv/
 __pycache__/
-.ipynb_checkpoints/
 .DS_Store
-
-# Raw data (~12 GB; download instructions in README.md)
-data/raw/
-
-# Large regenerable caches
-data/processed/eaglei_cache/
-data/processed/eaglei_filtered.parquet
-data/processed/ntl_proto/
-
-# CNN / transformer work: arrays, tiles, caches and model files stay local (about 18 GB).
-# Only the small result tables and notes are kept.
-data/processed/cnn/**
-!data/processed/cnn/**/
-!data/processed/cnn/**/*.csv
-!data/processed/cnn/**/*.txt
-!data/processed/cnn/**/*.json
-
-# Boundary tracker: satellite frames, labels, predictions and scratch files stay local.
-# Kept: the final models, the fold lists, the score tables and the training logs.
-data/processed/boundary/**
-!data/processed/boundary/**/
-!data/processed/boundary/*.csv
-!data/processed/boundary/*.parquet
-!data/processed/boundary/model_v4_fold*.pt
-!data/processed/boundary/v1/*
-!data/processed/boundary/v3/*
-!data/processed/boundary/v4raw/*
-data/processed/boundary_fetch.log
-boundary/report/deck.html
-*.pkl
+# satellite pictures: about 1 GB, rebuilt by satellite/fetch.py
+data/satellite/crops/
+data/satellite/fetch.log
