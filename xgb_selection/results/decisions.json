@@ -1,0 +1,1527 @@
+{
+ "72": {
+  "baseline": {
+   "loss": 0.057265114999908606,
+   "auc": 0.7803520779380935,
+   "spearman": 0.41589203283345555
+  },
+  "redundancy": {
+   "adopted": false,
+   "n_features": 44,
+   "dropped": [
+    "elev_mean_m",
+    "fc_34kt_never",
+    "fc_gust_peak_kt",
+    "fc_wind_peak_max_kt",
+    "n_substations",
+    "nlcd_forest_pct",
+    "pop_density_per_km2",
+    "psurge6_max_pct",
+    "qpf72_max_mm",
+    "saifi_noMED",
+    "saifi_noMED_missing",
+    "substations_per_1000km2",
+    "tree_canopy_pct",
+    "util_share_coop_missing",
+    "util_share_public_missing",
+    "wsp34_max_pct",
+    "wsp50_max_pct",
+    "wsp50_mean_pct",
+    "wsp64_max_pct"
+   ],
+   "diff": -0.0005367169505179793,
+   "se": 0.0013187400233927635,
+   "wins": 13,
+   "n_storms": 24,
+   "auc_a": 0.7699799456997342,
+   "auc_b": 0.7803520779380935
+  },
+  "physics_rules": {
+   "adopted": true,
+   "variant": "A",
+   "loss_A": 0.05691533850235062,
+   "loss_B": 0.05831013705521631,
+   "diff": -0.00034977649755798526,
+   "se": 0.0010236363603696886,
+   "wins": 13,
+   "n_storms": 24,
+   "auc_a": 0.7791803752745843,
+   "auc_b": 0.7803520779380935
+  },
+  "selection": {
+   "forward_path": [
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.06532238973903796,
+     "auc": 0.7710315434820886
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track"
+     ],
+     "loss": 0.057466051065602354,
+     "auc": 0.7967294542341875
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure"
+     ],
+     "loss": 0.05504240533829369,
+     "auc": 0.8022754640483308
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility"
+     ],
+     "loss": 0.054016646182070506,
+     "auc": 0.8119612591278061
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain"
+     ],
+     "loss": 0.05360854249042956,
+     "auc": 0.8154907928933521
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain",
+      "land/terrain"
+     ],
+     "loss": 0.0546733561900953,
+     "auc": 0.8178223278683552
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain",
+      "land/terrain",
+      "social vulnerability"
+     ],
+     "loss": 0.0541216507193799,
+     "auc": 0.815074506242816
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain",
+      "land/terrain",
+      "social vulnerability",
+      "surge"
+     ],
+     "loss": 0.05421508963646132,
+     "auc": 0.8188022913736174
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain",
+      "land/terrain",
+      "social vulnerability",
+      "surge",
+      "vegetation"
+     ],
+     "loss": 0.05407923759943798,
+     "auc": 0.8151625446869294
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain",
+      "land/terrain",
+      "social vulnerability",
+      "surge",
+      "vegetation",
+      "time"
+     ],
+     "loss": 0.05495646889316234,
+     "auc": 0.8129738661011103
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "track",
+      "exposure",
+      "utility",
+      "rain",
+      "land/terrain",
+      "social vulnerability",
+      "surge",
+      "vegetation",
+      "time",
+      "NHC wind probabilities"
+     ],
+     "loss": 0.05691533850235062,
+     "auc": 0.7791803752745843
+    }
+   ],
+   "backward_path": [
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.05691533850235062,
+     "auc": 0.7791803752745843
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.05495646889316234,
+     "auc": 0.8129738661011103
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "land/terrain",
+      "social vulnerability",
+      "utility"
+     ],
+     "loss": 0.05407923759943798,
+     "auc": 0.8151625446869294
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "social vulnerability",
+      "utility"
+     ],
+     "loss": 0.05421508963646132,
+     "auc": 0.8188022913736174
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "social vulnerability"
+     ],
+     "loss": 0.05408746888054048,
+     "auc": 0.8165159296826725
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain"
+     ],
+     "loss": 0.05362945943231338,
+     "auc": 0.8161709475772282
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "surge",
+      "exposure",
+      "land/terrain"
+     ],
+     "loss": 0.053745994158848176,
+     "auc": 0.8134226313536883
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "surge",
+      "exposure"
+     ],
+     "loss": 0.054313864617555725,
+     "auc": 0.8092774879433494
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "exposure"
+     ],
+     "loss": 0.05504240533829369,
+     "auc": 0.8022754640483308
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind"
+     ],
+     "loss": 0.057466051065602354,
+     "auc": 0.7967294542341875
+    },
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.06532238973903796,
+     "auc": 0.7710315434820886
+    }
+   ],
+   "forward_pick": [
+    "forecast wind",
+    "track",
+    "exposure",
+    "utility"
+   ],
+   "backward_pick": [
+    "track",
+    "forecast wind",
+    "surge",
+    "exposure"
+   ],
+   "chosen": "backward pick"
+  },
+  "final": {
+   "cols": [
+    "fc_dist_km",
+    "fc_signed_dist_km",
+    "fc_speed_kmh",
+    "fc_hrs_to_closest",
+    "fc_hrs_to_34kt",
+    "fc_34kt_never",
+    "fc_vmax_kt_near",
+    "fc_wind_peak_kt",
+    "fc_wind_peak_max_kt",
+    "fc_gust_peak_kt",
+    "fc_hrs_ge34kt",
+    "fc_hrs_ge50kt",
+    "fc_hrs_ge64kt",
+    "psurge3_mean_pct",
+    "psurge3_max_pct",
+    "psurge6_mean_pct",
+    "psurge6_max_pct",
+    "n_subst_psurge3_ge10pct",
+    "psurge_inland",
+    "psurge_no_product",
+    "population",
+    "pop_density_per_km2",
+    "n_substations",
+    "substations_per_1000km2",
+    "tx_line_km",
+    "tx_line_km_per_km2",
+    "tx_line_km_ge230kv",
+    "road_km",
+    "road_km_per_km2"
+   ],
+   "groups": [
+    "track",
+    "forecast wind",
+    "surge",
+    "exposure"
+   ],
+   "mono": "A",
+   "n_features": 29,
+   "key": "630910e48e49",
+   "loss": 0.054313864617555725,
+   "auc": 0.8092774879433494,
+   "spearman": 0.4189583524678141,
+   "vs_baseline": {
+    "diff": -0.0029512503823528827,
+    "se": 0.002546741477329652,
+    "wins": 11,
+    "n_storms": 24,
+    "auc_a": 0.8092774879433494,
+    "auc_b": 0.7803520779380935
+   }
+  }
+ },
+ "48": {
+  "baseline": {
+   "loss": 0.05267638330912667,
+   "auc": 0.8079362121692473,
+   "spearman": 0.4236708361109183
+  },
+  "redundancy": {
+   "adopted": true,
+   "n_features": 43,
+   "dropped": [
+    "elev_mean_m",
+    "fc_34kt_never",
+    "fc_gust_peak_kt",
+    "fc_wind_peak_max_kt",
+    "n_substations",
+    "nlcd_forest_pct",
+    "pop_density_per_km2",
+    "psurge6_max_pct",
+    "qpf72_max_mm",
+    "saifi_noMED",
+    "saifi_noMED_missing",
+    "substations_per_1000km2",
+    "tree_canopy_pct",
+    "util_share_coop_missing",
+    "util_share_public_missing",
+    "wsp34_max_pct",
+    "wsp34_mean_pct",
+    "wsp50_max_pct",
+    "wsp64_max_pct",
+    "wsp64_mean_pct"
+   ],
+   "diff": 0.0006447625507577028,
+   "se": 0.0009602187599998653,
+   "wins": 14,
+   "n_storms": 28,
+   "auc_a": 0.8186574459611137,
+   "auc_b": 0.8079362121692473
+  },
+  "physics_rules": {
+   "adopted": true,
+   "variant": "A",
+   "loss_A": 0.05282323207190618,
+   "loss_B": 0.05349389944950757,
+   "diff": -0.0004979137879781907,
+   "se": 0.000887284594366234,
+   "wins": 16,
+   "n_storms": 28,
+   "auc_a": 0.8202199381420296,
+   "auc_b": 0.8186574459611137
+  },
+  "selection": {
+   "forward_path": [
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.05742421591024756,
+     "auc": 0.7830601179758132
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure"
+     ],
+     "loss": 0.05489576664003311,
+     "auc": 0.7922356384214119
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain"
+     ],
+     "loss": 0.05318201362453597,
+     "auc": 0.819859046014335
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track"
+     ],
+     "loss": 0.05170926221548543,
+     "auc": 0.807778800207351
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability"
+     ],
+     "loss": 0.0519413623416347,
+     "auc": 0.8182902985661161
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability",
+      "land/terrain"
+     ],
+     "loss": 0.05102385592558511,
+     "auc": 0.8186458921144482
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability",
+      "land/terrain",
+      "vegetation"
+     ],
+     "loss": 0.052048314067004164,
+     "auc": 0.8185186526183665
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability",
+      "land/terrain",
+      "vegetation",
+      "utility"
+     ],
+     "loss": 0.05207447724771275,
+     "auc": 0.8267083429370085
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability",
+      "land/terrain",
+      "vegetation",
+      "utility",
+      "NHC wind probabilities"
+     ],
+     "loss": 0.052303417608378165,
+     "auc": 0.8200743008009391
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability",
+      "land/terrain",
+      "vegetation",
+      "utility",
+      "NHC wind probabilities",
+      "surge"
+     ],
+     "loss": 0.052528188229481694,
+     "auc": 0.8191073100672713
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure",
+      "rain",
+      "track",
+      "social vulnerability",
+      "land/terrain",
+      "vegetation",
+      "utility",
+      "NHC wind probabilities",
+      "surge",
+      "time"
+     ],
+     "loss": 0.05282323207190618,
+     "auc": 0.8202199381420296
+    }
+   ],
+   "backward_path": [
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.05282323207190618,
+     "auc": 0.8202199381420296
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.05143860489195308,
+     "auc": 0.8264668160277315
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "utility",
+      "time"
+     ],
+     "loss": 0.0513894477654795,
+     "auc": 0.8255790096189821
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "utility"
+     ],
+     "loss": 0.05059053532127624,
+     "auc": 0.8285903688900389
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "utility"
+     ],
+     "loss": 0.051269168838721284,
+     "auc": 0.8150845108690052
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "utility"
+     ],
+     "loss": 0.05118018225869529,
+     "auc": 0.8167568749803144
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility"
+     ],
+     "loss": 0.051968954430555325,
+     "auc": 0.8169462256011459
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "exposure"
+     ],
+     "loss": 0.05170926221548543,
+     "auc": 0.807778800207351
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure"
+     ],
+     "loss": 0.05318201362453597,
+     "auc": 0.819859046014335
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "exposure"
+     ],
+     "loss": 0.05489576664003311,
+     "auc": 0.7922356384214119
+    },
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.05742421591024756,
+     "auc": 0.7830601179758132
+    }
+   ],
+   "forward_pick": [
+    "forecast wind",
+    "exposure",
+    "rain",
+    "track",
+    "social vulnerability",
+    "land/terrain"
+   ],
+   "backward_pick": [
+    "track",
+    "forecast wind",
+    "rain",
+    "surge",
+    "exposure",
+    "utility"
+   ],
+   "chosen": "forward pick"
+  },
+  "final": {
+   "cols": [
+    "fc_vmax_kt_near",
+    "fc_wind_peak_kt",
+    "fc_hrs_ge34kt",
+    "fc_hrs_ge50kt",
+    "fc_hrs_ge64kt",
+    "population",
+    "tx_line_km",
+    "tx_line_km_per_km2",
+    "tx_line_km_ge230kv",
+    "road_km",
+    "road_km_per_km2",
+    "qpf72_mean_mm",
+    "fc_dist_km",
+    "fc_signed_dist_km",
+    "fc_speed_kmh",
+    "fc_hrs_to_closest",
+    "fc_hrs_to_34kt",
+    "pct_mobile_homes",
+    "median_year_built",
+    "pct_age65plus",
+    "median_hh_income",
+    "svi_overall",
+    "median_hh_income_missing",
+    "nlcd_developed_pct",
+    "nlcd_wetland_pct",
+    "pct_below_3m"
+   ],
+   "groups": [
+    "forecast wind",
+    "exposure",
+    "rain",
+    "track",
+    "social vulnerability",
+    "land/terrain"
+   ],
+   "mono": "A",
+   "n_features": 26,
+   "key": "4bab0f3c023e",
+   "loss": 0.05102385592558511,
+   "auc": 0.8186458921144482,
+   "spearman": 0.4279315907927587,
+   "vs_baseline": {
+    "diff": -0.0016525273835415557,
+    "se": 0.001722900876078388,
+    "wins": 11,
+    "n_storms": 28,
+    "auc_a": 0.8186458921144482,
+    "auc_b": 0.8079362121692473
+   }
+  }
+ },
+ "24": {
+  "baseline": {
+   "loss": 0.050783211137220244,
+   "auc": 0.8506752401644694,
+   "spearman": 0.46368029847266323
+  },
+  "redundancy": {
+   "adopted": true,
+   "n_features": 44,
+   "dropped": [
+    "elev_mean_m",
+    "fc_34kt_never",
+    "fc_gust_peak_kt",
+    "fc_wind_peak_max_kt",
+    "n_substations",
+    "nlcd_forest_pct",
+    "pop_density_per_km2",
+    "psurge6_max_pct",
+    "qpf72_max_mm",
+    "saifi_noMED",
+    "saifi_noMED_missing",
+    "substations_per_1000km2",
+    "tree_canopy_pct",
+    "util_share_coop_missing",
+    "util_share_public_missing",
+    "wsp34_max_pct",
+    "wsp50_max_pct",
+    "wsp50_mean_pct",
+    "wsp64_max_pct"
+   ],
+   "diff": -0.0006209240934483378,
+   "se": 0.0007498387468268873,
+   "wins": 16,
+   "n_storms": 29,
+   "auc_a": 0.851313216901348,
+   "auc_b": 0.8506752401644694
+  },
+  "physics_rules": {
+   "adopted": true,
+   "variant": "A",
+   "loss_A": 0.05003595925545269,
+   "loss_B": 0.05064056309877119,
+   "diff": -0.00012632778831920752,
+   "se": 0.0005118586593954757,
+   "wins": 12,
+   "n_storms": 29,
+   "auc_a": 0.8480455835788467,
+   "auc_b": 0.851313216901348
+  },
+  "selection": {
+   "forward_path": [
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.05789360306334169,
+     "auc": 0.8027642749141263
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility"
+     ],
+     "loss": 0.05289140807914176,
+     "auc": 0.8338942094647763
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain"
+     ],
+     "loss": 0.051660082227087026,
+     "auc": 0.8385169558666735
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure"
+     ],
+     "loss": 0.05048128530380737,
+     "auc": 0.8489494399071839
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge"
+     ],
+     "loss": 0.05034042021103544,
+     "auc": 0.8448625483081732
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge",
+      "NHC wind probabilities"
+     ],
+     "loss": 0.05045513653450214,
+     "auc": 0.8464259337342117
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge",
+      "NHC wind probabilities",
+      "time"
+     ],
+     "loss": 0.05047465090496379,
+     "auc": 0.8496495894980247
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge",
+      "NHC wind probabilities",
+      "time",
+      "track"
+     ],
+     "loss": 0.048469186137030947,
+     "auc": 0.8542569605397087
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge",
+      "NHC wind probabilities",
+      "time",
+      "track",
+      "social vulnerability"
+     ],
+     "loss": 0.048652072142234166,
+     "auc": 0.8539014472980994
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge",
+      "NHC wind probabilities",
+      "time",
+      "track",
+      "social vulnerability",
+      "vegetation"
+     ],
+     "loss": 0.04987350324017709,
+     "auc": 0.8515441830110998
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility",
+      "rain",
+      "exposure",
+      "surge",
+      "NHC wind probabilities",
+      "time",
+      "track",
+      "social vulnerability",
+      "vegetation",
+      "land/terrain"
+     ],
+     "loss": 0.05003595925545269,
+     "auc": 0.8480455835788467
+    }
+   ],
+   "backward_path": [
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.05003595925545269,
+     "auc": 0.8480455835788467
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04987350324017709,
+     "auc": 0.8515441830110998
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.048652072142234166,
+     "auc": 0.8539014472980994
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "utility",
+      "time"
+     ],
+     "loss": 0.048469186137030947,
+     "auc": 0.8542569605397087
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04842535519452319,
+     "auc": 0.8609852584537625
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "time"
+     ],
+     "loss": 0.049063406115244665,
+     "auc": 0.851672221491128
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "exposure",
+      "time"
+     ],
+     "loss": 0.049524987478251827,
+     "auc": 0.8456878493026704
+    },
+    {
+     "groups": [
+      "track",
+      "rain",
+      "exposure",
+      "time"
+     ],
+     "loss": 0.0499738445641489,
+     "auc": 0.8354040832659683
+    },
+    {
+     "groups": [
+      "track",
+      "rain",
+      "time"
+     ],
+     "loss": 0.0523730448013954,
+     "auc": 0.8179555336525679
+    },
+    {
+     "groups": [
+      "track",
+      "rain"
+     ],
+     "loss": 0.05826721589083225,
+     "auc": 0.7870826160403278
+    },
+    {
+     "groups": [
+      "rain"
+     ],
+     "loss": 0.06025199552118144,
+     "auc": 0.7592439485536419
+    }
+   ],
+   "forward_pick": [
+    "forecast wind",
+    "utility",
+    "rain",
+    "exposure",
+    "surge",
+    "NHC wind probabilities",
+    "time",
+    "track"
+   ],
+   "backward_pick": [
+    "track",
+    "forecast wind",
+    "rain",
+    "exposure",
+    "time"
+   ],
+   "chosen": "backward pick"
+  },
+  "final": {
+   "cols": [
+    "fc_dist_km",
+    "fc_signed_dist_km",
+    "fc_speed_kmh",
+    "fc_hrs_to_closest",
+    "fc_hrs_to_34kt",
+    "fc_vmax_kt_near",
+    "fc_wind_peak_kt",
+    "fc_hrs_ge34kt",
+    "fc_hrs_ge50kt",
+    "fc_hrs_ge64kt",
+    "qpf72_mean_mm",
+    "population",
+    "tx_line_km",
+    "tx_line_km_per_km2",
+    "tx_line_km_ge230kv",
+    "road_km",
+    "road_km_per_km2",
+    "landfall_month"
+   ],
+   "groups": [
+    "track",
+    "forecast wind",
+    "rain",
+    "exposure",
+    "time"
+   ],
+   "mono": "A",
+   "n_features": 18,
+   "key": "bf869271b36f",
+   "loss": 0.049524987478251827,
+   "auc": 0.8456878493026704,
+   "spearman": 0.4319137638224034,
+   "vs_baseline": {
+    "diff": -0.0012582236589684052,
+    "se": 0.0019216510597910314,
+    "wins": 15,
+    "n_storms": 29,
+    "auc_a": 0.8456878493026704,
+    "auc_b": 0.8506752401644694
+   }
+  }
+ },
+ "12": {
+  "baseline": {
+   "loss": 0.05061543320216982,
+   "auc": 0.853414132504814,
+   "spearman": 0.4747321329151262
+  },
+  "redundancy": {
+   "adopted": true,
+   "n_features": 44,
+   "dropped": [
+    "elev_mean_m",
+    "fc_34kt_never",
+    "fc_gust_peak_kt",
+    "fc_wind_peak_max_kt",
+    "n_substations",
+    "nlcd_forest_pct",
+    "pop_density_per_km2",
+    "psurge6_max_pct",
+    "qpf72_max_mm",
+    "saifi_noMED",
+    "saifi_noMED_missing",
+    "substations_per_1000km2",
+    "tree_canopy_pct",
+    "util_share_coop_missing",
+    "util_share_public_missing",
+    "wsp34_max_pct",
+    "wsp34_mean_pct",
+    "wsp50_max_pct",
+    "wsp64_max_pct"
+   ],
+   "diff": -0.0012332088289638509,
+   "se": 0.0006098883498070047,
+   "wins": 18,
+   "n_storms": 29,
+   "auc_a": 0.8600218916620976,
+   "auc_b": 0.853414132504814
+  },
+  "physics_rules": {
+   "adopted": true,
+   "variant": "A",
+   "loss_A": 0.04901738886377059,
+   "loss_B": 0.04926403483661783,
+   "diff": -0.0003648355094353709,
+   "se": 0.00088973855563201,
+   "wins": 13,
+   "n_storms": 29,
+   "auc_a": 0.8605186589006227,
+   "auc_b": 0.8600218916620976
+  },
+  "selection": {
+   "forward_path": [
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.05432001460503466,
+     "auc": 0.8076930055278765
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain"
+     ],
+     "loss": 0.05081862086017003,
+     "auc": 0.8367310437806754
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure"
+     ],
+     "loss": 0.048636263923885835,
+     "auc": 0.8506890642340832
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility"
+     ],
+     "loss": 0.04789831819066675,
+     "auc": 0.8538079307942713
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain"
+     ],
+     "loss": 0.04828152786612107,
+     "auc": 0.8544634225157003
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain",
+      "NHC wind probabilities"
+     ],
+     "loss": 0.0484965504922695,
+     "auc": 0.8557995687885555
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain",
+      "NHC wind probabilities",
+      "surge"
+     ],
+     "loss": 0.049173053938055385,
+     "auc": 0.8548379513748176
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain",
+      "NHC wind probabilities",
+      "surge",
+      "time"
+     ],
+     "loss": 0.04924843292525752,
+     "auc": 0.8531897197920226
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain",
+      "NHC wind probabilities",
+      "surge",
+      "time",
+      "track"
+     ],
+     "loss": 0.04835787114821146,
+     "auc": 0.8598242972286454
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain",
+      "NHC wind probabilities",
+      "surge",
+      "time",
+      "track",
+      "social vulnerability"
+     ],
+     "loss": 0.04781612128192731,
+     "auc": 0.8621819219634423
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "rain",
+      "exposure",
+      "utility",
+      "land/terrain",
+      "NHC wind probabilities",
+      "surge",
+      "time",
+      "track",
+      "social vulnerability",
+      "vegetation"
+     ],
+     "loss": 0.04901738886377059,
+     "auc": 0.8605186589006227
+    }
+   ],
+   "backward_path": [
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "vegetation",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04901738886377059,
+     "auc": 0.8605186589006227
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "land/terrain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04781612128192731,
+     "auc": 0.8621819219634423
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "NHC wind probabilities",
+      "rain",
+      "surge",
+      "exposure",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04784282733959861,
+     "auc": 0.8623381301633465
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "exposure",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.047808217835003865,
+     "auc": 0.8567582726114514
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "surge",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.047870792358699614,
+     "auc": 0.8552792279514013
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "social vulnerability",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04793789623253558,
+     "auc": 0.8596221999729831
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "rain",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04850088577598178,
+     "auc": 0.8566780164273549
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "utility",
+      "time"
+     ],
+     "loss": 0.04947615649477183,
+     "auc": 0.8409470097287447
+    },
+    {
+     "groups": [
+      "track",
+      "forecast wind",
+      "utility"
+     ],
+     "loss": 0.051202622593265586,
+     "auc": 0.8281055567474791
+    },
+    {
+     "groups": [
+      "forecast wind",
+      "utility"
+     ],
+     "loss": 0.05155355866213234,
+     "auc": 0.8272096937816025
+    },
+    {
+     "groups": [
+      "forecast wind"
+     ],
+     "loss": 0.05432001460503466,
+     "auc": 0.8076930055278765
+    }
+   ],
+   "forward_pick": [
+    "forecast wind",
+    "rain",
+    "exposure"
+   ],
+   "backward_pick": [
+    "track",
+    "forecast wind",
+    "rain",
+    "utility",
+    "time"
+   ],
+   "chosen": "forward pick"
+  },
+  "final": {
+   "cols": [
+    "fc_vmax_kt_near",
+    "fc_wind_peak_kt",
+    "fc_hrs_ge34kt",
+    "fc_hrs_ge50kt",
+    "fc_hrs_ge64kt",
+    "qpf72_mean_mm",
+    "population",
+    "tx_line_km",
+    "tx_line_km_per_km2",
+    "tx_line_km_ge230kv",
+    "road_km",
+    "road_km_per_km2"
+   ],
+   "groups": [
+    "forecast wind",
+    "rain",
+    "exposure"
+   ],
+   "mono": "A",
+   "n_features": 12,
+   "key": "dd51026bd122",
+   "loss": 0.048636263923885835,
+   "auc": 0.8506890642340832,
+   "spearman": 0.4550430977482991,
+   "vs_baseline": {
+    "diff": -0.0019791692782839755,
+    "se": 0.0021100835156193766,
+    "wins": 13,
+    "n_storms": 29,
+    "auc_a": 0.8506890642340832,
+    "auc_b": 0.853414132504814
+   }
+  }
+ }
+}
