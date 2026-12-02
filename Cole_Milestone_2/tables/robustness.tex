@@ -1,0 +1,15 @@
+\begin{tabular}{llcccccccc}
+\toprule
+& & \multicolumn{4}{c}{All test (9 storms, 2,076 pairs)} & \multicolumn{4}{c}{Without Helene (8 storms, 1,412 pairs)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Model & $\alpha$ & $\rho$ & MAE & AUC & Miss & $\rho$ & MAE & AUC & Miss \\
+\midrule
+XGBoost & 1 & 0.469 & 0.149 & 0.761 & 0.483 & 0.443 & 0.122 & 0.746 & 0.558 \\
+XGBoost & 2 & 0.474 & 0.158 & 0.764 & 0.374 & 0.446 & 0.135 & 0.752 & 0.431 \\
+GRU, loss stop & 1 & 0.360 & 0.172 & 0.693 & 0.434 & 0.292 & 0.147 & 0.642 & 0.507 \\
+GRU, loss stop & 2 & 0.367 & 0.188 & 0.696 & 0.347 & 0.307 & 0.166 & 0.652 & 0.406 \\
+GRU, $\rho$ stop & 1 & 0.398 & 0.164 & 0.715 & 0.440 & 0.324 & 0.138 & 0.660 & 0.551 \\
+GRU, $\rho$ stop & 2 & 0.413 & 0.180 & 0.723 & 0.356 & 0.358 & 0.156 & 0.681 & 0.439 \\
+GRU, last adv.\ only & 2 & 0.480 & 0.170 & 0.757 & 0.315 & 0.453 & 0.145 & 0.733 & 0.402 \\
+\bottomrule
+\end{tabular}

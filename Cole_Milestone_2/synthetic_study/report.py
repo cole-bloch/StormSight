@@ -102,25 +102,29 @@ def save(fig, name):
     print(f"  wrote figures/{name}.png/.pdf")
 
 
-def focus(ax, vals, off=("smote",), factor=2.5, unit="", ytop=0.97):
+def focus(ax, vals, off=("smote",), factor=2.5, unit="", ytop=0.97, include_zero=True):
     """Zoom the y-axis to every series except `off` (SMOTE) when including it would stretch the axis more than
     `factor`x, and print the off-scale series' range in the corner so it is never silently hidden.
-    vals: {cond: iterable of plotted y values (means and interval ends)}."""
+    vals: {cond: iterable of plotted y values (means and interval ends)}.
+    include_zero=False for absolute metrics (forcing 0 into the axis flattens every line)."""
     keep = np.array([v for c, xs in vals.items() if c not in off for v in np.ravel(xs)], float)
     offv = np.array([v for c, xs in vals.items() if c in off for v in np.ravel(xs)], float)
     keep, offv = keep[np.isfinite(keep)], offv[np.isfinite(offv)]
-    if not len(keep) or not len(offv):
+    if not len(keep):
         return
-    lo, hi = min(keep.min(), 0), max(keep.max(), 0)
+    lo, hi = (min(keep.min(), 0), max(keep.max(), 0)) if include_zero else (keep.min(), keep.max())
     span = (hi - lo) or abs(hi) or 1.0
     lo, hi = lo - 0.12 * span, hi + 0.18 * span
-    if max(offv.max(), hi) - min(offv.min(), lo) < factor * (hi - lo):
+    if not len(offv) or max(offv.max(), hi) - min(offv.min(), lo) < factor * (hi - lo):
+        if not include_zero and not len(offv):
+            ax.set_ylim(lo, hi)
         return
+    hi += 0.12 * span                                   # headroom for the note, which always sits at the top
     ax.set_ylim(lo, hi)
     up = np.median(offv) > hi
     names = ", ".join(lab(c) for c in off if c in vals)
     ax.annotate(f"{'↑' if up else '↓'} {names} off-scale: {offv.min():.3g} to {offv.max():.3g}{unit}",
-                xy=(0.98, ytop if up else 0.03), xycoords="axes fraction", ha="right", va="top" if up else "bottom",
+                xy=(0.98, ytop), xycoords="axes fraction", ha="right", va="top",
                 fontsize=6.5, color="#52514e",
                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#d5d5d0", lw=0.6, alpha=0.9))
 
@@ -249,7 +253,7 @@ def fig1(M):
                 ax.fill_between(S.ratio, S.lo, S.hi, color=s["c"], alpha=0.12, lw=0)
                 vals[c] = [S["mean"], S.lo, S.hi]
                 shown.add(c)
-            focus(ax, vals)
+            focus(ax, vals, factor=1.6, include_zero=False)
             log_ratio_axis(ax, ratios if e == "main_gru" else RATIOS)
             if i == 0:
                 ax.set_title(f"{mod}  ({e}, lead {LEAD} h, {nseed} seeds)")
@@ -587,8 +591,8 @@ def fig6(M, Fid, model="xgb"):
         rho_r = st.spearmanr(dd[m], dd.gain_pct).statistic if len(dd) >= 3 else np.nan
         ok2 = ok.drop(index="smote", errors="ignore")
         rho_x = st.spearmanr(ok2[m], ok2.gain_pct).statistic if len(ok2) >= 3 else np.nan
-        ax.set_title(f"Spearman ρ, method means: {rho_m:+.2f} (n={len(ok)}); without SMOTE: {rho_x:+.2f}\n"
-                     f"seed × method rows: {rho_r:+.2f} (n={len(dd)})", fontsize=7.5)
+        ax.set_title(f"Spearman ρ: means {rho_m:+.2f} (n={len(ok)}), w/o SMOTE {rho_x:+.2f}\n"
+                     f"seed×method rows {rho_r:+.2f} (n={len(dd)})", fontsize=7)
         ax.set_xlabel(title)
     axes[0, 0].set_ylabel(f"asym gain over M1 at ratio 1 (%)\n{model}, lead {LEAD} h")
     fig.suptitle("Is synthetic fidelity related to usefulness? Fidelity is measured on fold 0, ratio-1-sized synthetic "

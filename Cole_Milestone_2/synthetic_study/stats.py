@@ -483,7 +483,7 @@ def disagreements(P, Bt, DM, min_seeds=10):
             rows.append(dict(kind="t_vs_wilcoxon", **{k: r[k] for k in ["exp", "reference", "metric", "model", "lead", "method",
                                                                       "variant", "ratio", "cond"]},
                              mean=r["mean"], median=r["median"], t_p=r.t_p_holm, other_p=r.w_p_holm, t_sig=r.t_sig,
-                             other_sig=r.other_sig, skew=r.skew, exkurt=r.exkurt, pct_improved=r.pct_improved,
+                             other_sig=r.other_sig, skew=r["skew"], exkurt=r.exkurt, pct_improved=r.pct_improved,
                              reason=_reason(r, "t_vs_wilcoxon")))
     if len(P):
         pa = P[P.metric == "asym"]
@@ -498,7 +498,7 @@ def disagreements(P, Bt, DM, min_seeds=10):
             j = j[np.isfinite(j.t_p) & np.isfinite(j[pcol]) & (j.t_sig != j.other_sig)]
             for _, r in j.iterrows():
                 rows.append(dict(kind=kind, **{k: r[k] for k in keys}, metric="asym", mean=r["mean"], median=r["median"],
-                                 t_p=r.t_p, other_p=r[pcol], t_sig=r.t_sig, other_sig=r.other_sig, skew=r.skew,
+                                 t_p=r.t_p, other_p=r[pcol], t_sig=r.t_sig, other_sig=r.other_sig, skew=r["skew"],
                                  exkurt=r.exkurt, pct_improved=r.pct_improved, reason=_reason(r, kind)))
     return pd.DataFrame(rows)
 

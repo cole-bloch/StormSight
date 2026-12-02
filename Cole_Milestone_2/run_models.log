@@ -1,0 +1,175 @@
+Pairs with an early-enough advisory, per lead and split:
+
+  Lead 72 h
+        storms  pairs  severe
+split                       
+train      19   4965    1032
+val         5   1563      90
+test        8   1819     490
+
+  Lead 48 h
+        storms  pairs  severe
+split                       
+train      22   5377    1067
+val         6   1612     100
+test        9   2076     522
+
+  Lead 24 h
+        storms  pairs  severe
+split                       
+train      23   5713    1069
+val         6   1778     111
+test       11   2276     538
+
+  Lead 12 h
+        storms  pairs  severe
+split                       
+train      23   5797    1069
+val         6   1782     111
+test       11   2295     540
+
+XGBoost done (3 s).
+Training 84 GRUs on 8 processes...
+  [ 1/84] GRU (loss-based stopping), lead 72 h, alpha 1, seed 0: 25 epochs (best 5) (17 s elapsed)
+  [ 2/84] GRU (loss-based stopping), lead 72 h, alpha 1, seed 1: 27 epochs (best 7) (18 s elapsed)
+  [ 3/84] GRU (loss-based stopping), lead 72 h, alpha 1, seed 2: 29 epochs (best 9) (19 s elapsed)
+  [ 4/84] GRU (loss-based stopping), lead 72 h, alpha 2, seed 0: 25 epochs (best 5) (19 s elapsed)
+  [ 5/84] GRU (loss-based stopping), lead 72 h, alpha 2, seed 1: 26 epochs (best 6) (19 s elapsed)
+  [ 6/84] GRU (loss-based stopping), lead 72 h, alpha 2, seed 2: 27 epochs (best 7) (19 s elapsed)
+  [ 7/84] GRU (loss-based stopping), lead 72 h, alpha 3, seed 0: 25 epochs (best 5) (19 s elapsed)
+  [ 8/84] GRU (loss-based stopping), lead 72 h, alpha 3, seed 1: 26 epochs (best 6) (19 s elapsed)
+  [ 9/84] GRU (loss-based stopping), lead 72 h, alpha 3, seed 2: 27 epochs (best 7) (25 s elapsed)
+  [10/84] GRU (loss-based stopping), lead 72 h, alpha 5, seed 0: 25 epochs (best 5) (25 s elapsed)
+  [11/84] GRU (loss-based stopping), lead 72 h, alpha 5, seed 1: 32 epochs (best 12) (27 s elapsed)
+  [12/84] GRU (loss-based stopping), lead 72 h, alpha 5, seed 2: 29 epochs (best 9) (27 s elapsed)
+  [13/84] GRU (loss-based stopping), lead 48 h, alpha 1, seed 0: 26 epochs (best 6) (27 s elapsed)
+  [14/84] GRU (loss-based stopping), lead 48 h, alpha 1, seed 1: 27 epochs (best 7) (28 s elapsed)
+  [15/84] GRU (loss-based stopping), lead 48 h, alpha 1, seed 2: 26 epochs (best 6) (28 s elapsed)
+  [16/84] GRU (loss-based stopping), lead 48 h, alpha 2, seed 0: 26 epochs (best 6) (28 s elapsed)
+  [17/84] GRU (loss-based stopping), lead 48 h, alpha 2, seed 1: 26 epochs (best 6) (36 s elapsed)
+  [18/84] GRU (loss-based stopping), lead 48 h, alpha 2, seed 2: 25 epochs (best 5) (36 s elapsed)
+  [19/84] GRU (loss-based stopping), lead 48 h, alpha 3, seed 0: 31 epochs (best 11) (40 s elapsed)
+  [20/84] GRU (loss-based stopping), lead 48 h, alpha 3, seed 1: 24 epochs (best 4) (40 s elapsed)
+  [21/84] GRU (loss-based stopping), lead 48 h, alpha 3, seed 2: 26 epochs (best 6) (40 s elapsed)
+  [22/84] GRU (loss-based stopping), lead 48 h, alpha 5, seed 0: 31 epochs (best 11) (43 s elapsed)
+  [23/84] GRU (loss-based stopping), lead 48 h, alpha 5, seed 1: 24 epochs (best 4) (43 s elapsed)
+  [24/84] GRU (loss-based stopping), lead 48 h, alpha 5, seed 2: 26 epochs (best 6) (43 s elapsed)
+  [25/84] GRU (loss-based stopping), lead 24 h, alpha 1, seed 0: 25 epochs (best 5) (50 s elapsed)
+  [26/84] GRU (loss-based stopping), lead 24 h, alpha 1, seed 1: 26 epochs (best 6) (50 s elapsed)
+  [27/84] GRU (loss-based stopping), lead 24 h, alpha 1, seed 2: 25 epochs (best 5) (51 s elapsed)
+  [28/84] GRU (loss-based stopping), lead 24 h, alpha 2, seed 0: 24 epochs (best 4) (53 s elapsed)
+  [29/84] GRU (loss-based stopping), lead 24 h, alpha 2, seed 1: 24 epochs (best 4) (53 s elapsed)
+  [30/84] GRU (loss-based stopping), lead 24 h, alpha 2, seed 2: 24 epochs (best 4) (53 s elapsed)
+  [31/84] GRU (loss-based stopping), lead 24 h, alpha 3, seed 0: 23 epochs (best 3) (54 s elapsed)
+  [32/84] GRU (loss-based stopping), lead 24 h, alpha 3, seed 1: 24 epochs (best 4) (56 s elapsed)
+  [33/84] GRU (loss-based stopping), lead 24 h, alpha 3, seed 2: 24 epochs (best 4) (64 s elapsed)
+  [34/84] GRU (loss-based stopping), lead 24 h, alpha 5, seed 0: 23 epochs (best 3) (64 s elapsed)
+  [35/84] GRU (loss-based stopping), lead 24 h, alpha 5, seed 1: 23 epochs (best 3) (65 s elapsed)
+  [36/84] GRU (loss-based stopping), lead 24 h, alpha 5, seed 2: 23 epochs (best 3) (67 s elapsed)
+  [37/84] GRU (loss-based stopping), lead 12 h, alpha 1, seed 0: 24 epochs (best 4) (69 s elapsed)
+  [38/84] GRU (loss-based stopping), lead 12 h, alpha 1, seed 1: 25 epochs (best 5) (69 s elapsed)
+  [39/84] GRU (loss-based stopping), lead 12 h, alpha 1, seed 2: 26 epochs (best 6) (70 s elapsed)
+  [40/84] GRU (loss-based stopping), lead 12 h, alpha 2, seed 0: 24 epochs (best 4) (71 s elapsed)
+  [41/84] GRU (loss-based stopping), lead 12 h, alpha 2, seed 1: 24 epochs (best 4) (78 s elapsed)
+  [42/84] GRU (loss-based stopping), lead 12 h, alpha 2, seed 2: 24 epochs (best 4) (78 s elapsed)
+  [43/84] GRU (loss-based stopping), lead 12 h, alpha 3, seed 0: 24 epochs (best 4) (79 s elapsed)
+  [44/84] GRU (loss-based stopping), lead 12 h, alpha 3, seed 1: 23 epochs (best 3) (81 s elapsed)
+  [45/84] GRU (loss-based stopping), lead 12 h, alpha 3, seed 2: 23 epochs (best 3) (82 s elapsed)
+  [46/84] GRU (loss-based stopping), lead 12 h, alpha 5, seed 0: 24 epochs (best 4) (84 s elapsed)
+  [47/84] GRU (loss-based stopping), lead 12 h, alpha 5, seed 1: 23 epochs (best 3) (84 s elapsed)
+  [48/84] GRU (loss-based stopping), lead 12 h, alpha 5, seed 2: 23 epochs (best 3) (84 s elapsed)
+  [49/84] GRU (rho-based stopping), lead 72 h, alpha 1, seed 0: 50 epochs (best 6) (94 s elapsed)
+  [50/84] GRU (rho-based stopping), lead 72 h, alpha 1, seed 1: 50 epochs (best 7) (94 s elapsed)
+  [51/84] GRU (rho-based stopping), lead 72 h, alpha 1, seed 2: 50 epochs (best 6) (95 s elapsed)
+  [52/84] GRU (rho-based stopping), lead 72 h, alpha 2, seed 0: 50 epochs (best 4) (97 s elapsed)
+  [53/84] GRU (rho-based stopping), lead 72 h, alpha 2, seed 1: 50 epochs (best 5) (100 s elapsed)
+  [54/84] GRU (rho-based stopping), lead 72 h, alpha 2, seed 2: 50 epochs (best 4) (101 s elapsed)
+  [55/84] GRU (rho-based stopping), lead 48 h, alpha 1, seed 0: 69 epochs (best 29) (112 s elapsed)
+  [56/84] GRU (rho-based stopping), lead 48 h, alpha 1, seed 1: 55 epochs (best 15) (112 s elapsed)
+  [57/84] GRU (rho-based stopping), lead 48 h, alpha 1, seed 2: 58 epochs (best 18) (121 s elapsed)
+  [58/84] GRU (rho-based stopping), lead 48 h, alpha 2, seed 0: 65 epochs (best 25) (125 s elapsed)
+  [59/84] GRU (rho-based stopping), lead 48 h, alpha 2, seed 1: 53 epochs (best 13) (125 s elapsed)
+  [60/84] GRU (rho-based stopping), lead 48 h, alpha 2, seed 2: 53 epochs (best 13) (125 s elapsed)
+  [61/84] GRU (rho-based stopping), lead 24 h, alpha 1, seed 0: 50 epochs (best 5) (129 s elapsed)
+  [62/84] GRU (rho-based stopping), lead 24 h, alpha 1, seed 1: 50 epochs (best 6) (129 s elapsed)
+  [63/84] GRU (rho-based stopping), lead 24 h, alpha 1, seed 2: 50 epochs (best 7) (137 s elapsed)
+  [64/84] GRU (rho-based stopping), lead 24 h, alpha 2, seed 0: 50 epochs (best 5) (141 s elapsed)
+  [65/84] GRU (rho-based stopping), lead 24 h, alpha 2, seed 1: 50 epochs (best 6) (145 s elapsed)
+  [66/84] GRU (rho-based stopping), lead 24 h, alpha 2, seed 2: 50 epochs (best 4) (147 s elapsed)
+  [67/84] GRU (rho-based stopping), lead 12 h, alpha 1, seed 0: 50 epochs (best 8) (151 s elapsed)
+  [68/84] GRU (rho-based stopping), lead 12 h, alpha 1, seed 1: 50 epochs (best 6) (153 s elapsed)
+  [69/84] GRU (rho-based stopping), lead 12 h, alpha 1, seed 2: 50 epochs (best 6) (157 s elapsed)
+  [70/84] GRU (rho-based stopping), lead 12 h, alpha 2, seed 0: 50 epochs (best 7) (158 s elapsed)
+  [71/84] GRU (rho-based stopping), lead 12 h, alpha 2, seed 1: 50 epochs (best 4) (164 s elapsed)
+  [72/84] GRU (rho-based stopping), lead 12 h, alpha 2, seed 2: 50 epochs (best 4) (166 s elapsed)
+  [73/84] GRU, last advisory only, lead 72 h, alpha 2, seed 0: 68 epochs (best 28) (166 s elapsed)
+  [74/84] GRU, last advisory only, lead 72 h, alpha 2, seed 1: 73 epochs (best 33) (166 s elapsed)
+  [75/84] GRU, last advisory only, lead 72 h, alpha 2, seed 2: 60 epochs (best 20) (166 s elapsed)
+  [76/84] GRU, last advisory only, lead 48 h, alpha 2, seed 0: 50 epochs (best 7) (166 s elapsed)
+  [77/84] GRU, last advisory only, lead 48 h, alpha 2, seed 1: 50 epochs (best 5) (166 s elapsed)
+  [78/84] GRU, last advisory only, lead 48 h, alpha 2, seed 2: 55 epochs (best 15) (166 s elapsed)
+  [79/84] GRU, last advisory only, lead 24 h, alpha 2, seed 0: 50 epochs (best 7) (166 s elapsed)
+  [80/84] GRU, last advisory only, lead 24 h, alpha 2, seed 1: 50 epochs (best 6) (166 s elapsed)
+  [81/84] GRU, last advisory only, lead 24 h, alpha 2, seed 2: 50 epochs (best 4) (166 s elapsed)
+  [82/84] GRU, last advisory only, lead 12 h, alpha 2, seed 0: 69 epochs (best 29) (166 s elapsed)
+  [83/84] GRU, last advisory only, lead 12 h, alpha 2, seed 1: 53 epochs (best 13) (166 s elapsed)
+  [84/84] GRU, last advisory only, lead 12 h, alpha 2, seed 2: 62 epochs (best 22) (166 s elapsed)
+
+Validation, loss-based GRU, averaged over leads and seeds:
+        miss_rate     mae  spearman  mae_ok  selected
+alpha                                               
+1         0.6177  0.0509    0.2992    True     False
+2         0.5540  0.0605    0.3016    True      True
+3         0.5091  0.0698    0.3037   False     False
+5         0.4643  0.0853    0.2991   False     False 
+-> best alpha = 2
+
+Test results:
+                              label    subset  lead_h  n_storms  spearman_mean  spearman_std  mae_mean  auc_mean  miss_rate_mean  best_epoch_median
+                           XGBoost  all test      72         8          0.303           NaN     0.164     0.660           0.584                NaN
+                  XGBoost, alpha=2  all test      72         8          0.311           NaN     0.177     0.664           0.520                NaN
+GRU (loss-based stopping), alpha=1  all test      72         8          0.279         0.015     0.172     0.652           0.537                7.0
+GRU (loss-based stopping), alpha=2  all test      72         8          0.284         0.006     0.186     0.654           0.452                6.0
+GRU (loss-based stopping), alpha=3  all test      72         8          0.285         0.005     0.197     0.654           0.416                6.0
+GRU (loss-based stopping), alpha=5  all test      72         8          0.299         0.008     0.213     0.657           0.341                9.0
+ GRU (rho-based stopping), alpha=1  all test      72         8          0.284         0.010     0.173     0.653           0.520                6.0
+ GRU (rho-based stopping), alpha=2  all test      72         8          0.297         0.009     0.190     0.658           0.422                4.0
+  GRU, last advisory only, alpha=2  all test      72         8          0.238         0.009     0.181     0.619           0.568               28.0
+                           XGBoost  all test      48         9          0.469           NaN     0.149     0.761           0.483                NaN
+                  XGBoost, alpha=2  all test      48         9          0.474           NaN     0.158     0.764           0.374                NaN
+GRU (loss-based stopping), alpha=1  all test      48         9          0.360         0.003     0.172     0.693           0.434                6.0
+GRU (loss-based stopping), alpha=2  all test      48         9          0.367         0.007     0.188     0.696           0.347                6.0
+GRU (loss-based stopping), alpha=3  all test      48         9          0.375         0.017     0.204     0.699           0.303                6.0
+GRU (loss-based stopping), alpha=5  all test      48         9          0.389         0.028     0.227     0.706           0.249                6.0
+ GRU (rho-based stopping), alpha=1  all test      48         9          0.398         0.022     0.164     0.715           0.440               18.0
+ GRU (rho-based stopping), alpha=2  all test      48         9          0.413         0.010     0.180     0.723           0.356               13.0
+  GRU, last advisory only, alpha=2  all test      48         9          0.480         0.019     0.170     0.757           0.315                7.0
+                           XGBoost  all test      24        11          0.549           NaN     0.129     0.824           0.418                NaN
+                  XGBoost, alpha=2  all test      24        11          0.544           NaN     0.139     0.822           0.288                NaN
+GRU (loss-based stopping), alpha=1  all test      24        11          0.522         0.005     0.138     0.790           0.409                5.0
+GRU (loss-based stopping), alpha=2  all test      24        11          0.519         0.006     0.158     0.787           0.309                4.0
+GRU (loss-based stopping), alpha=3  all test      24        11          0.520         0.003     0.177     0.787           0.239                4.0
+GRU (loss-based stopping), alpha=5  all test      24        11          0.523         0.006     0.200     0.787           0.187                3.0
+ GRU (rho-based stopping), alpha=1  all test      24        11          0.521         0.005     0.139     0.791           0.395                6.0
+ GRU (rho-based stopping), alpha=2  all test      24        11          0.518         0.008     0.158     0.787           0.300                5.0
+  GRU, last advisory only, alpha=2  all test      24        11          0.558         0.001     0.152     0.806           0.268                6.0
+                           XGBoost  all test      12        11          0.560           NaN     0.126     0.822           0.459                NaN
+                  XGBoost, alpha=2  all test      12        11          0.544           NaN     0.136     0.816           0.398                NaN
+GRU (loss-based stopping), alpha=1  all test      12        11          0.554         0.009     0.132     0.804           0.439                5.0
+GRU (loss-based stopping), alpha=2  all test      12        11          0.555         0.010     0.147     0.805           0.324                4.0
+GRU (loss-based stopping), alpha=3  all test      12        11          0.558         0.013     0.157     0.806           0.273                3.0
+GRU (loss-based stopping), alpha=5  all test      12        11          0.559         0.012     0.180     0.807           0.201                3.0
+ GRU (rho-based stopping), alpha=1  all test      12        11          0.548         0.015     0.133     0.800           0.440                6.0
+ GRU (rho-based stopping), alpha=2  all test      12        11          0.551         0.016     0.151     0.803           0.310                4.0
+  GRU, last advisory only, alpha=2  all test      12        11          0.571         0.005     0.148     0.811           0.309               22.0
+                           XGBoost no Helene      48         8          0.443           NaN     0.122     0.746           0.558                NaN
+                  XGBoost, alpha=2 no Helene      48         8          0.446           NaN     0.135     0.752           0.431                NaN
+GRU (loss-based stopping), alpha=1 no Helene      48         8          0.292         0.006     0.147     0.642           0.507                6.0
+GRU (loss-based stopping), alpha=2 no Helene      48         8          0.307         0.009     0.166     0.652           0.406                6.0
+GRU (loss-based stopping), alpha=3 no Helene      48         8          0.324         0.024     0.185     0.660           0.366                6.0
+GRU (loss-based stopping), alpha=5 no Helene      48         8          0.345         0.034     0.212     0.670           0.323                6.0
+ GRU (rho-based stopping), alpha=1 no Helene      48         8          0.324         0.043     0.138     0.660           0.551               18.0
+ GRU (rho-based stopping), alpha=2 no Helene      48         8          0.358         0.046     0.156     0.681           0.439               13.0
+  GRU, last advisory only, alpha=2 no Helene      48         8          0.453         0.017     0.145     0.733           0.402                7.0
+
+Done in 180 s.

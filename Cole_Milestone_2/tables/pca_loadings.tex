@@ -1,0 +1,11 @@
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{0.62\linewidth}}
+\toprule
+PCA & Component & Top loadings \\
+\midrule
+forecast + static & PC1 & \texttt{wsp50\_mean\_pct} (+0.29), \texttt{wsp50\_max\_pct} (+0.29), \texttt{fc\_wind\_peak\_max\_kt} (+0.28), \texttt{wsp64\_max\_pct} (+0.28), \texttt{wsp64\_mean\_pct} (+0.27) \\
+ & PC2 & \texttt{nlcd\_developed\_pct} (+0.32), \texttt{population} (+0.29), \texttt{road\_km\_per\_km2} (+0.29), \texttt{tx\_line\_km\_per\_km2} (+0.29), \texttt{n\_substations} (+0.27) \\
+\midrule
+static only (unique counties) & PC1 & \texttt{nlcd\_developed\_pct} (+0.30), \texttt{population} (+0.29), \texttt{n\_substations} (+0.28), \texttt{tx\_line\_km\_per\_km2} (+0.27), \texttt{road\_km\_per\_km2} (+0.26) \\
+ & PC2 & \texttt{nlcd\_forest\_pct} (+0.41), \texttt{canopy\_height\_m} (+0.38), \texttt{tree\_canopy\_pct} (+0.35), \texttt{elev\_mean\_m} (+0.32), \texttt{nlcd\_wetland\_pct} (-0.31) \\
+\bottomrule
+\end{tabular}

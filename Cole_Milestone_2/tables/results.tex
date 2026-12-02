@@ -1,0 +1,37 @@
+\begin{tabular}{llccccccc}
+\toprule
+Lead (storms / pairs) & Model & $\alpha$ & Spearman $\rho$ $\uparrow$ & MAE $\downarrow$ & AUC (severe) $\uparrow$ & Miss rate $\downarrow$ & Best epoch \\
+\midrule
+72 h (8 / 1,819) & XGBoost & 1 & 0.303 & 0.164 & 0.660 & 0.584 & -- \\
+ & XGBoost & 2 & 0.311 & 0.177 & 0.664 & 0.520 & -- \\
+ & GRU, loss stop & 1 & 0.279 {\scriptsize $\pm$ 0.015} & 0.172 {\scriptsize $\pm$ 0.003} & 0.652 {\scriptsize $\pm$ 0.007} & 0.537 {\scriptsize $\pm$ 0.022} & 7 \\
+ & GRU, loss stop & 2 & 0.284 {\scriptsize $\pm$ 0.006} & 0.186 {\scriptsize $\pm$ 0.005} & 0.654 {\scriptsize $\pm$ 0.004} & 0.452 {\scriptsize $\pm$ 0.019} & 6 \\
+ & GRU, $\rho$ stop & 1 & 0.284 {\scriptsize $\pm$ 0.010} & 0.173 {\scriptsize $\pm$ 0.004} & 0.653 {\scriptsize $\pm$ 0.005} & 0.520 {\scriptsize $\pm$ 0.021} & 6 \\
+ & GRU, $\rho$ stop & 2 & 0.297 {\scriptsize $\pm$ 0.009} & 0.190 {\scriptsize $\pm$ 0.004} & 0.658 {\scriptsize $\pm$ 0.004} & 0.422 {\scriptsize $\pm$ 0.015} & 4 \\
+ & GRU, last adv.\ only & 2 & 0.238 {\scriptsize $\pm$ 0.009} & 0.181 {\scriptsize $\pm$ 0.003} & 0.619 {\scriptsize $\pm$ 0.002} & 0.568 {\scriptsize $\pm$ 0.021} & 28 \\
+\midrule
+48 h (9 / 2,076) & XGBoost & 1 & 0.469 & 0.149 & 0.761 & 0.483 & -- \\
+ & XGBoost & 2 & 0.474 & 0.158 & 0.764 & 0.374 & -- \\
+ & GRU, loss stop & 1 & 0.360 {\scriptsize $\pm$ 0.003} & 0.172 {\scriptsize $\pm$ 0.003} & 0.693 {\scriptsize $\pm$ 0.001} & 0.434 {\scriptsize $\pm$ 0.014} & 6 \\
+ & GRU, loss stop & 2 & 0.367 {\scriptsize $\pm$ 0.007} & 0.188 {\scriptsize $\pm$ 0.003} & 0.696 {\scriptsize $\pm$ 0.003} & 0.347 {\scriptsize $\pm$ 0.002} & 6 \\
+ & GRU, $\rho$ stop & 1 & 0.398 {\scriptsize $\pm$ 0.022} & 0.164 {\scriptsize $\pm$ 0.003} & 0.715 {\scriptsize $\pm$ 0.006} & 0.440 {\scriptsize $\pm$ 0.049} & 18 \\
+ & GRU, $\rho$ stop & 2 & 0.413 {\scriptsize $\pm$ 0.010} & 0.180 {\scriptsize $\pm$ 0.007} & 0.723 {\scriptsize $\pm$ 0.002} & 0.356 {\scriptsize $\pm$ 0.075} & 13 \\
+ & GRU, last adv.\ only & 2 & 0.480 {\scriptsize $\pm$ 0.019} & 0.170 {\scriptsize $\pm$ 0.005} & 0.757 {\scriptsize $\pm$ 0.014} & 0.315 {\scriptsize $\pm$ 0.006} & 7 \\
+\midrule
+24 h (11 / 2,276) & XGBoost & 1 & 0.549 & 0.129 & 0.824 & 0.418 & -- \\
+ & XGBoost & 2 & 0.544 & 0.139 & 0.822 & 0.288 & -- \\
+ & GRU, loss stop & 1 & 0.522 {\scriptsize $\pm$ 0.005} & 0.138 {\scriptsize $\pm$ 0.003} & 0.790 {\scriptsize $\pm$ 0.005} & 0.409 {\scriptsize $\pm$ 0.031} & 5 \\
+ & GRU, loss stop & 2 & 0.519 {\scriptsize $\pm$ 0.006} & 0.158 {\scriptsize $\pm$ 0.006} & 0.787 {\scriptsize $\pm$ 0.002} & 0.309 {\scriptsize $\pm$ 0.023} & 4 \\
+ & GRU, $\rho$ stop & 1 & 0.521 {\scriptsize $\pm$ 0.005} & 0.139 {\scriptsize $\pm$ 0.004} & 0.791 {\scriptsize $\pm$ 0.005} & 0.395 {\scriptsize $\pm$ 0.025} & 6 \\
+ & GRU, $\rho$ stop & 2 & 0.518 {\scriptsize $\pm$ 0.008} & 0.158 {\scriptsize $\pm$ 0.007} & 0.787 {\scriptsize $\pm$ 0.003} & 0.300 {\scriptsize $\pm$ 0.041} & 5 \\
+ & GRU, last adv.\ only & 2 & 0.558 {\scriptsize $\pm$ 0.001} & 0.152 {\scriptsize $\pm$ 0.001} & 0.806 {\scriptsize $\pm$ 0.003} & 0.268 {\scriptsize $\pm$ 0.010} & 6 \\
+\midrule
+12 h (11 / 2,295) & XGBoost & 1 & 0.560 & 0.126 & 0.822 & 0.459 & -- \\
+ & XGBoost & 2 & 0.544 & 0.136 & 0.816 & 0.398 & -- \\
+ & GRU, loss stop & 1 & 0.554 {\scriptsize $\pm$ 0.009} & 0.132 {\scriptsize $\pm$ 0.002} & 0.804 {\scriptsize $\pm$ 0.001} & 0.439 {\scriptsize $\pm$ 0.023} & 5 \\
+ & GRU, loss stop & 2 & 0.555 {\scriptsize $\pm$ 0.010} & 0.147 {\scriptsize $\pm$ 0.006} & 0.805 {\scriptsize $\pm$ 0.002} & 0.324 {\scriptsize $\pm$ 0.031} & 4 \\
+ & GRU, $\rho$ stop & 1 & 0.548 {\scriptsize $\pm$ 0.015} & 0.133 {\scriptsize $\pm$ 0.002} & 0.800 {\scriptsize $\pm$ 0.005} & 0.440 {\scriptsize $\pm$ 0.013} & 6 \\
+ & GRU, $\rho$ stop & 2 & 0.551 {\scriptsize $\pm$ 0.016} & 0.151 {\scriptsize $\pm$ 0.004} & 0.803 {\scriptsize $\pm$ 0.007} & 0.310 {\scriptsize $\pm$ 0.012} & 4 \\
+ & GRU, last adv.\ only & 2 & 0.571 {\scriptsize $\pm$ 0.005} & 0.148 {\scriptsize $\pm$ 0.004} & 0.811 {\scriptsize $\pm$ 0.003} & 0.309 {\scriptsize $\pm$ 0.006} & 22 \\
+\bottomrule
+\end{tabular}
