@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering\small
+\caption{Without Helene 2024: the main metrics on the remaining storms, with the all-storm value in parentheses. Helene holds 29--37\% of pairs and 47--52\% of severe pairs.}
+\label{tab:nohelene}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Lead & Method & Cov.\ (0.80) & CRPS $\downarrow$ & AUC $\uparrow$ & State (0.80) \\
+\midrule
+72 h & (b) Quantile XGBoost & 0.728 (0.671) & 0.090 (0.125) & 0.643 (0.656) & -- \\
+1,155 pairs & (c) Mark simulation & 0.798 (0.740) & 0.090 (0.122) & 0.609 (0.651) & 0.714 (0.610) \\
+ & (d) Joint, median & 0.785 (0.768) & 0.105 (0.125) & 0.639 (0.664) & 0.321 (0.341) \\
+ & (d$'$) Joint, expectile & 0.786 (0.731) & 0.087 (0.119) & 0.639 (0.664) & 0.607 (0.561) \\
+\midrule
+48 h & (b) Quantile XGBoost & 0.760 (0.705) & 0.085 (0.114) & 0.738 (0.744) & -- \\
+1,412 pairs & (c) Mark simulation & 0.858 (0.794) & 0.082 (0.110) & 0.715 (0.684) & 0.818 (0.696) \\
+ & (d) Joint, median & 0.841 (0.803) & 0.096 (0.112) & 0.752 (0.764) & 0.364 (0.391) \\
+ & (d$'$) Joint, expectile & 0.785 (0.736) & 0.082 (0.105) & 0.752 (0.764) & 0.818 (0.717) \\
+\midrule
+24 h & (b) Quantile XGBoost & 0.795 (0.736) & 0.069 (0.097) & 0.829 (0.811) & -- \\
+1,612 pairs & (c) Mark simulation & 0.881 (0.809) & 0.068 (0.098) & 0.824 (0.757) & 0.789 (0.706) \\
+ & (d) Joint, median & 0.887 (0.846) & 0.082 (0.100) & 0.851 (0.822) & 0.368 (0.373) \\
+ & (d$'$) Joint, expectile & 0.811 (0.768) & 0.067 (0.092) & 0.851 (0.822) & 0.842 (0.765) \\
+\midrule
+12 h & (b) Quantile XGBoost & 0.787 (0.734) & 0.066 (0.093) & 0.816 (0.800) & -- \\
+1,631 pairs & (c) Mark simulation & 0.885 (0.830) & 0.065 (0.090) & 0.832 (0.794) & 0.718 (0.635) \\
+ & (d) Joint, median & 0.887 (0.847) & 0.078 (0.097) & 0.839 (0.816) & 0.385 (0.385) \\
+ & (d$'$) Joint, expectile & 0.821 (0.773) & 0.066 (0.091) & 0.839 (0.816) & 0.795 (0.731) \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,9 @@
+# regenerable with: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python M3/regen_sim.py
+cache/
+__pycache__/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

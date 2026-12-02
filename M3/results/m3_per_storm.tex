@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\small
+\caption{Each holdout storm at 48\,h, ordered by number of severe pairs. Lowest CRPS per storm in bold.}
+\label{tab:perstorm}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrcc cccc ccc}
+\toprule
+& & & & & \multicolumn{4}{c}{CRPS $\downarrow$} & \multicolumn{3}{c}{Coverage (0.80)} \\
+\cmidrule(lr){6-9}\cmidrule(lr){10-12}
+Storm & Pairs & Severe & Mean $y$ & Mean $\hat y$ (Cole) & (b) & (c) & (d) & (d$'$) & (c) & (d) & (d$'$) \\
+\midrule
+Helene 2024 & 664 & 255 & 0.265 & 0.211 & 0.175 & 0.172 & \textbf{0.144} & 0.154 & 0.66 & 0.72 & 0.63 \\
+Ian 2022 & 201 & 59 & 0.170 & 0.166 & 0.109 & 0.119 & 0.099 & \textbf{0.097} & 0.65 & 0.87 & 0.76 \\
+Idalia 2023 & 292 & 59 & 0.148 & 0.160 & 0.088 & \textbf{0.074} & 0.083 & 0.077 & 0.90 & 0.86 & 0.82 \\
+Beryl 2024 & 130 & 41 & 0.221 & 0.113 & 0.173 & 0.149 & \textbf{0.145} & 0.174 & 0.69 & 0.69 & 0.49 \\
+Debby 2024 & 324 & 34 & 0.099 & 0.137 & 0.061 & \textbf{0.056} & 0.083 & 0.064 & 0.93 & 0.87 & 0.79 \\
+Milton 2024 & 50 & 31 & 0.349 & 0.484 & 0.118 & 0.116 & 0.134 & \textbf{0.103} & 0.96 & 0.84 & 0.86 \\
+Francine 2024 & 115 & 26 & 0.138 & 0.274 & 0.117 & \textbf{0.103} & 0.146 & 0.106 & 0.81 & 0.77 & 0.80 \\
+Ophelia 2023 & 154 & 10 & 0.063 & 0.122 & \textbf{0.040} & 0.052 & 0.080 & 0.046 & 0.96 & 0.87 & 0.88 \\
+Nicole 2022 & 146 & 7 & 0.051 & 0.124 & \textbf{0.033} & 0.044 & 0.074 & 0.039 & 0.95 & 0.86 & 0.86 \\
+\bottomrule
+\end{tabular}}
+\end{table}

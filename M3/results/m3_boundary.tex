@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\small
+\caption{Boundary tracker on our 11 holdout storms (Anthony's final version, each storm drawn by a model that did not train on it): mean overlap (IoU) with the reference outlines over each storm's frames, and mean distance of the live track from the best track. A dash means the storm had no such wind field to score.}
+\label{tab:boundary}
+\begin{tabular}{lcccccc}
+\toprule
+Storm & Frames & Cloud shield & 34 kt & 50 kt & 64 kt & Track error (km) \\
+\midrule
+Helene 2024 & 36 & 0.59 & 0.29 & 0.52 & 0.25 & 64 \\
+Ian 2022 & 36 & 0.80 & 0.49 & 0.55 & 0.41 & 31 \\
+Idalia 2023 & 36 & 0.78 & 0.45 & 0.31 & 0.29 & 48 \\
+Beryl 2024 & 36 & 0.75 & 0.34 & 0.31 & 0.11 & 47 \\
+Debby 2024 & 36 & 0.75 & 0.47 & 0.28 & 0.19 & 47 \\
+Milton 2024 & 36 & 0.79 & 0.55 & 0.50 & 0.29 & 44 \\
+Francine 2024 & 36 & 0.58 & 0.33 & 0.35 & 0.12 & 62 \\
+Ophelia 2023 & 27 & 0.47 & 0.28 & 0.14 & 0.00 & 48 \\
+Nicole 2022 & 36 & 0.63 & 0.22 & 0.15 & 0.00 & 50 \\
+Chantal 2025 & 29 & 0.76 & 0.17 & 0.01 & 0.00 & 86 \\
+Harold 2023 & 17 & 0.64 & 0.28 & 0.00 & -- & 70 \\
+\midrule
+Mean of storms & & 0.68 & 0.35 & 0.28 & 0.17 & 54 \\
+\bottomrule
+\end{tabular}
+\end{table}
