@@ -1,0 +1,2 @@
+nested predictions L6: 2070 fits in 297 s
+L6: beta median 0.00 (range 0.0-0.2), k median 0; eligible pairs 8020, of which with passed counties 4642

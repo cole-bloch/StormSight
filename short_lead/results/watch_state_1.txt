@@ -1,0 +1,8 @@
+# W1 state (watcher 1) - FINISHED 00:40 Fri Dec 4
+check=final
+time=00:40
+stop condition met: queue.log "queue finished" (00:32) + "queue2 finished" (00:34) and short_lead/REPORT.md exists (00:38:39, 124 lines)
+all steps ok: curve_A, prepend24, gefs4 (rerun), hrrr prefetch 10/10, hrrr_test_A, curve_B 9/9, check_prepend, observed_L24/12/6/3, observed2_L24/12/6/3, analysis2, figures (rerun outside queue 00:35), observed2 margin-6h sensitivity
+failures, all fixed by main: gefs4 23:42 (rerun 23:46), analysis 00:32 (S_raw AttributeError -> analysis2 00:34), figures 00:32 (missing observed_eval.csv -> pngs 00:35)
+no pipeline python running at 00:40; only two idle multiprocessing procs from Nov 17 (PIDs 37304, 37316, not part of pipeline)
+mem free 39%; disk free 430Gi

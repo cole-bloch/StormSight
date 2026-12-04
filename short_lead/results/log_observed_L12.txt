@@ -1,0 +1,2 @@
+nested predictions L12: 2070 fits in 297 s
+L12: beta median 0.00 (range 0.0-0.6), k median 0; eligible pairs 8590, of which with passed counties 4018

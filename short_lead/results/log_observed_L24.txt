@@ -1,0 +1,2 @@
+nested predictions L24: 2070 fits in 289 s
+L24: beta median 0.00 (range 0.0-0.2), k median 0; eligible pairs 9065, of which with passed counties 2489

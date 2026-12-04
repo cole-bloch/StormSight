@@ -1,0 +1,9 @@
+W2 snapshot 2 at 00:36
+py: none pipeline (only idle Nov-17 orphans 37304/37316, ignore); sh: none
+queue: "queue finished" 00:32 (analysis + figures FAILED), then queue2 analysis2 ok 00:34, "queue2 finished" 00:34
+figures/: accuracy_vs_notice.{png,pdf}, slide_observed.{png,pdf} written 00:35:10
+results 103 files newest 00:34; data 1980 newest 00:10; hrrr cache 343 newest 00:04; gefs_cache 217 newest 00:10
+REPORT.md: missing at 00:35 -> expect main to write it; ALERT if still missing and nothing new by ~01:20
+watch.log: W1 last 00:20 OK
+mem free 28%, disk 429Gi
+W2 finished 00:39: stop condition met (queue finished + REPORT.md 00:38). No further checks.

@@ -1,0 +1,603 @@
+  L12 hourly AL012018 run 2018-05-28 07Z +18 h (7 s)
+  L12 hourly AL022019 run 2019-07-13 01Z +18 h (11 s)
+  L12 hourly AL022020 run 2020-05-27 10Z +18 h (15 s)
+  L12 hourly AL022024 run 2024-07-07 16Z +18 h (19 s)
+Herbie could not check the GRIB file at source 'azure' (ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\'noaahrrr.blob.core.windows.net\', port=443): Max retries exceeded with url: /hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf16.grib2?st=2026-12-03T04%3A26%3A32Z&se=2026-12-04T05%3A11%3A32Z&sp=rl&sv=2025-07-05&sr=c&skoid=9c8ff44a-6a2c-4dfb-b298-1c9212f64d9a&sktid=72f988bf-86f1-41af-91ab-2d7cd011db47&skt=2026-11-27T08%3A57%3A38Z&ske=2026-12-04T08%3A57%3A38Z&sks=b&skv=2025-07-05&sig=RRMoYIKsiLYCWnzkO15Yol6Ynyk3Qk4DgU3qXQnqnDg%3D (Caused by NameResolutionError("HTTPSConnection(host=\'noaahrrr.blob.core.windows.net\', port=443): Failed to resolve \'noaahrrr.blob.core.windows.net\' ([Errno 8] nodename nor servname provided, or not known)"))'))). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t10z.wrfsfcf18.grib2')). Trying the next source.
+  L12 hourly AL032016 run 2016-06-06 10Z +18 h (42 s)
+  L12 hourly AL032017 run 2017-06-21 16Z +18 h (45 s)
+  L12 hourly AL032020 run 2020-06-07 07Z +18 h (50 s)
+  L12 hourly AL032021 run 2021-06-18 13Z +18 h (55 s)
+  L12 hourly AL032025 run 2025-07-05 16Z +18 h (59 s)
+  L12 hourly AL042021 run 2021-06-28 13Z +18 h (68 s)
+  L12 hourly AL042024 run 2024-08-04 19Z +18 h (73 s)
+  L12 hourly AL052019 run 2019-09-05 22Z +18 h (77 s)
+  L12 hourly AL052021 run 2021-07-06 22Z +18 h (81 s)
+  L12 hourly AL062017 run 2017-07-31 08Z +18 h (86 s)
+  L12 hourly AL062018 run 2018-09-13 19Z +18 h (91 s)
+  L12 hourly AL062020 run 2020-07-10 04Z +18 h (95 s)
+  L12 hourly AL062021 run 2021-08-16 04Z +18 h (99 s)
+  L12 hourly AL062024 run 2024-09-11 07Z +18 h (104 s)
+  L12 hourly AL072018 run 2018-09-02 19Z +18 h (109 s)
+  L12 hourly AL082020 run 2020-07-25 07Z +18 h (114 s)
+  L12 hourly AL082021 run 2021-08-22 01Z +18 h (118 s)
+  L12 hourly AL092016 run 2016-09-01 15Z +18 h (123 s)
+  L12 hourly AL092017 run 2017-08-25 13Z +18 h (128 s)
+  L12 hourly AL092020 run 2020-08-03 13Z +18 h (133 s)
+  L12 hourly AL092021 run 2021-08-29 01Z +18 h (137 s)
+  L12 hourly AL092022 run 2022-09-27 10Z +18 h (140 s)
+  L12 hourly AL092023 run 2023-08-22 01Z +18 h (144 s)
+  L12 hourly AL092024 run 2024-09-26 13Z +18 h (149 s)
+  L12 hourly AL102023 run 2023-08-29 19Z +18 h (153 s)
+  L12 hourly AL112017 run 2017-09-09 22Z +18 h (157 s)
+  L12 hourly AL112019 run 2019-09-17 15Z +18 h (161 s)
+  L12 hourly AL132020 run 2020-08-26 16Z +18 h (165 s)
+  L12 hourly AL132021 run 2021-09-08 19Z +18 h (170 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf03.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf09.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf04.grib2')). Trying the next source.
+🤝🏻⛔ Bad handshake with pando? Am I able to move on?
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf07.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf02.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf11.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf05.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf03.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf08.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf06.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf09.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf10.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf12.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf04.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf07.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf11.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf02.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf05.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf10.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf08.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf06.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf09.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf12.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf03.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf04.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf13.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf15.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf14.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf15.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf14.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf13.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf14.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf15.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20161008/conus/hrrr.t01z.wrfsfcf18.grib2')). Trying the next source.
+  L12 hourly AL142016 run 2016-10-08 01Z +18 h (191 s)
+  L12 hourly AL142018 run 2018-10-10 01Z +18 h (195 s)
+  L12 hourly AL142021 run 2021-09-13 13Z +18 h (201 s)
+  L12 hourly AL142024 run 2024-10-09 10Z +18 h (205 s)
+  L12 hourly AL162017 run 2017-10-07 10Z +18 h (210 s)
+  L12 hourly AL162023 run 2023-09-22 19Z +18 h (214 s)
+  L12 hourly AL172022 run 2022-11-09 16Z +18 h (219 s)
+  L12 hourly AL192020 run 2020-09-15 19Z +18 h (224 s)
+  L12 hourly AL222020 run 2020-09-21 10Z +18 h (229 s)
+  L12 hourly AL262020 run 2020-10-09 07Z +18 h (233 s)
+  L12 hourly AL282020 run 2020-10-28 07Z +18 h (238 s)
+  L12 hourly AL292020 run 2020-11-08 13Z +18 h (243 s)
+DONE L12 hourly in 243 s
+  L12 synoptic AL012018 run 2018-05-28 06Z +18 h (4 s)
+  L12 synoptic AL022019 run 2019-07-13 00Z +36 h (11 s)
+  L12 synoptic AL022020 run 2020-05-27 06Z +36 h (18 s)
+  L12 synoptic AL022024 run 2024-07-07 12Z +48 h (28 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t06z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t06z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t06z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t06z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t06z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t06z.wrfsfcf18.grib2')). Trying the next source.
+  L12 synoptic AL032016 run 2016-06-06 06Z +18 h (51 s)
+  L12 synoptic AL032017 run 2017-06-21 12Z +18 h (55 s)
+  L12 synoptic AL032020 run 2020-06-07 06Z +36 h (62 s)
+  L12 synoptic AL032021 run 2021-06-18 12Z +48 h (71 s)
+  L12 synoptic AL032025 run 2025-07-05 12Z +48 h (81 s)
+  L12 synoptic AL042021 run 2021-06-28 12Z +48 h (91 s)
+  L12 synoptic AL042024 run 2024-08-04 18Z +48 h (99 s)
+  L12 synoptic AL052019 run 2019-09-05 18Z +36 h (107 s)
+  L12 synoptic AL052021 run 2021-07-06 18Z +48 h (116 s)
+  L12 synoptic AL062017 run 2017-07-31 06Z +18 h (120 s)
+  L12 synoptic AL062018 run 2018-09-13 18Z +36 h (128 s)
+  L12 synoptic AL062020 run 2020-07-10 00Z +36 h (136 s)
+  L12 synoptic AL062021 run 2021-08-16 00Z +48 h (145 s)
+  L12 synoptic AL062024 run 2024-09-11 06Z +48 h (154 s)
+  L12 synoptic AL072018 run 2018-09-02 18Z +36 h (161 s)
+  L12 synoptic AL082020 run 2020-07-25 06Z +36 h (169 s)
+  L12 synoptic AL082021 run 2021-08-22 00Z +48 h (179 s)
+  L12 synoptic AL092016 run 2016-09-01 12Z +18 h (183 s)
+  L12 synoptic AL092017 run 2017-08-25 12Z +18 h (186 s)
+  L12 synoptic AL092020 run 2020-08-03 12Z +36 h (193 s)
+  L12 synoptic AL092021 run 2021-08-29 00Z +48 h (202 s)
+  L12 synoptic AL092022 run 2022-09-27 06Z +48 h (213 s)
+  L12 synoptic AL092023 run 2023-08-22 00Z +48 h (222 s)
+  L12 synoptic AL092024 run 2024-09-26 12Z +48 h (233 s)
+  L12 synoptic AL102023 run 2023-08-29 18Z +48 h (243 s)
+  L12 synoptic AL112017 run 2017-09-09 18Z +18 h (247 s)
+  L12 synoptic AL112019 run 2019-09-17 12Z +36 h (253 s)
+  L12 synoptic AL132020 run 2020-08-26 12Z +36 h (260 s)
+  L12 synoptic AL132021 run 2021-09-08 18Z +48 h (271 s)
+  L12 synoptic AL142016 run 2016-10-08 00Z +18 h (276 s)
+  L12 synoptic AL142018 run 2018-10-10 00Z +36 h (283 s)
+  L12 synoptic AL142021 run 2021-09-13 12Z +48 h (293 s)
+  L12 synoptic AL142024 run 2024-10-09 06Z +48 h (302 s)
+  L12 synoptic AL162017 run 2017-10-07 06Z +18 h (307 s)
+  L12 synoptic AL162023 run 2023-09-22 18Z +48 h (317 s)
+  L12 synoptic AL172022 run 2022-11-09 12Z +48 h (326 s)
+  L12 synoptic AL192020 run 2020-09-15 18Z +36 h (333 s)
+  L12 synoptic AL222020 run 2020-09-21 06Z +36 h (341 s)
+  L12 synoptic AL262020 run 2020-10-09 06Z +36 h (349 s)
+  L12 synoptic AL282020 run 2020-10-28 06Z +36 h (356 s)
+  L12 synoptic AL292020 run 2020-11-08 12Z +36 h (362 s)
+DONE L12 synoptic in 362 s
+  L18 hourly AL012018 run 2018-05-28 01Z +18 h (5 s)
+  L18 hourly AL022019 run 2019-07-12 19Z +18 h (10 s)
+  L18 hourly AL022020 run 2020-05-27 10Z +18 h (10 s)
+  L18 hourly AL022024 run 2024-07-07 10Z +18 h (15 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t04z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t04z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t04z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t04z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t04z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t04z.wrfsfcf18.grib2')). Trying the next source.
+  L18 hourly AL032016 run 2016-06-06 04Z +18 h (39 s)
+  L18 hourly AL032017 run 2017-06-21 10Z +18 h (43 s)
+  L18 hourly AL032020 run 2020-06-07 01Z +18 h (47 s)
+  L18 hourly AL032021 run 2021-06-18 07Z +18 h (52 s)
+  L18 hourly AL032025 run 2025-07-05 10Z +18 h (56 s)
+  L18 hourly AL042021 run 2021-06-28 13Z +18 h (56 s)
+  L18 hourly AL042024 run 2024-08-04 13Z +18 h (61 s)
+  L18 hourly AL052019 run 2019-09-05 16Z +18 h (67 s)
+  L18 hourly AL052021 run 2021-07-06 16Z +18 h (73 s)
+  L18 hourly AL062017 run 2017-07-31 08Z +18 h (73 s)
+  L18 hourly AL062018 run 2018-09-13 13Z +18 h (78 s)
+  L18 hourly AL062020 run 2020-07-09 22Z +18 h (83 s)
+  L18 hourly AL062021 run 2021-08-15 22Z +18 h (89 s)
+  L18 hourly AL062024 run 2024-09-11 01Z +18 h (93 s)
+  L18 hourly AL072018 run 2018-09-02 19Z +18 h (93 s)
+  L18 hourly AL082020 run 2020-07-25 01Z +18 h (97 s)
+  L18 hourly AL082021 run 2021-08-21 19Z +18 h (101 s)
+  L18 hourly AL092016 run 2016-09-01 07Z +18 h (105 s)
+  L18 hourly AL092017 run 2017-08-25 07Z +18 h (110 s)
+  L18 hourly AL092020 run 2020-08-03 07Z +18 h (114 s)
+  L18 hourly AL092021 run 2021-08-28 19Z +18 h (121 s)
+  L18 hourly AL092022 run 2022-09-27 04Z +18 h (125 s)
+  L18 hourly AL092023 run 2023-08-21 19Z +18 h (129 s)
+  L18 hourly AL092024 run 2024-09-26 07Z +18 h (134 s)
+  L18 hourly AL102023 run 2023-08-29 13Z +18 h (138 s)
+  L18 hourly AL112017 run 2017-09-09 16Z +18 h (142 s)
+  L18 hourly AL112019 run 2019-09-17 15Z +18 h (142 s)
+  L18 hourly AL132020 run 2020-08-26 10Z +18 h (146 s)
+  L18 hourly AL132021 run 2021-09-08 19Z +18 h (146 s)
+  L18 hourly AL142016 run 2016-10-07 19Z +18 h (150 s)
+  L18 hourly AL142018 run 2018-10-09 19Z +18 h (154 s)
+  L18 hourly AL142021 run 2021-09-13 07Z +18 h (158 s)
+  L18 hourly AL142024 run 2024-10-09 04Z +18 h (162 s)
+  L18 hourly AL162017 run 2017-10-07 04Z +18 h (166 s)
+  L18 hourly AL162023 run 2023-09-22 13Z +18 h (173 s)
+  L18 hourly AL172022 run 2022-11-09 10Z +18 h (177 s)
+  L18 hourly AL192020 run 2020-09-15 13Z +18 h (181 s)
+  L18 hourly AL222020 run 2020-09-21 04Z +18 h (185 s)
+  L18 hourly AL262020 run 2020-10-09 01Z +18 h (188 s)
+  L18 hourly AL282020 run 2020-10-28 01Z +18 h (192 s)
+  L18 hourly AL292020 run 2020-11-08 07Z +18 h (196 s)
+DONE L18 hourly in 196 s
+  L18 synoptic AL012018 run 2018-05-28 00Z +18 h (4 s)
+  L18 synoptic AL022019 run 2019-07-12 18Z +36 h (10 s)
+  L18 synoptic AL022020 run 2020-05-27 06Z +36 h (10 s)
+  L18 synoptic AL022024 run 2024-07-07 06Z +48 h (19 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t00z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t00z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t00z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t00z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t00z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t00z.wrfsfcf18.grib2')). Trying the next source.
+  L18 synoptic AL032016 run 2016-06-06 00Z +18 h (41 s)
+  L18 synoptic AL032017 run 2017-06-21 06Z +18 h (44 s)
+  L18 synoptic AL032020 run 2020-06-07 00Z +36 h (51 s)
+  L18 synoptic AL032021 run 2021-06-18 06Z +48 h (59 s)
+  L18 synoptic AL032025 run 2025-07-05 06Z +48 h (67 s)
+  L18 synoptic AL042021 run 2021-06-28 12Z +48 h (67 s)
+  L18 synoptic AL042024 run 2024-08-04 12Z +48 h (77 s)
+  L18 synoptic AL052019 run 2019-09-05 12Z +36 h (83 s)
+  L18 synoptic AL052021 run 2021-07-06 12Z +48 h (92 s)
+  L18 synoptic AL062017 run 2017-07-31 06Z +18 h (92 s)
+  L18 synoptic AL062018 run 2018-09-13 12Z +36 h (99 s)
+  L18 synoptic AL062020 run 2020-07-09 18Z +36 h (106 s)
+  L18 synoptic AL062021 run 2021-08-15 18Z +48 h (120 s)
+  L18 synoptic AL062024 run 2024-09-11 00Z +48 h (128 s)
+  L18 synoptic AL072018 run 2018-09-02 18Z +36 h (128 s)
+  L18 synoptic AL082020 run 2020-07-25 00Z +36 h (136 s)
+  L18 synoptic AL082021 run 2021-08-21 18Z +48 h (144 s)
+  L18 synoptic AL092016 run 2016-09-01 06Z +18 h (148 s)
+  L18 synoptic AL092017 run 2017-08-25 06Z +18 h (152 s)
+  L18 synoptic AL092020 run 2020-08-03 06Z +36 h (158 s)
+  L18 synoptic AL092021 run 2021-08-28 18Z +48 h (166 s)
+  L18 synoptic AL092022 run 2022-09-27 00Z +48 h (176 s)
+  L18 synoptic AL092023 run 2023-08-21 18Z +48 h (185 s)
+  L18 synoptic AL092024 run 2024-09-26 06Z +48 h (193 s)
+  L18 synoptic AL102023 run 2023-08-29 12Z +48 h (204 s)
+  L18 synoptic AL112017 run 2017-09-09 12Z +18 h (209 s)
+  L18 synoptic AL112019 run 2019-09-17 12Z +36 h (209 s)
+  L18 synoptic AL132020 run 2020-08-26 06Z +36 h (216 s)
+  L18 synoptic AL132021 run 2021-09-08 18Z +48 h (216 s)
+  L18 synoptic AL142016 run 2016-10-07 18Z +18 h (220 s)
+  L18 synoptic AL142018 run 2018-10-09 18Z +36 h (227 s)
+  L18 synoptic AL142021 run 2021-09-13 06Z +48 h (236 s)
+  L18 synoptic AL142024 run 2024-10-09 00Z +48 h (245 s)
+  L18 synoptic AL162017 run 2017-10-07 00Z +18 h (249 s)
+  L18 synoptic AL162023 run 2023-09-22 12Z +48 h (265 s)
+  L18 synoptic AL172022 run 2022-11-09 06Z +48 h (276 s)
+  L18 synoptic AL192020 run 2020-09-15 12Z +36 h (283 s)
+  L18 synoptic AL222020 run 2020-09-21 00Z +36 h (290 s)
+  L18 synoptic AL262020 run 2020-10-09 00Z +36 h (297 s)
+  L18 synoptic AL282020 run 2020-10-28 00Z +36 h (305 s)
+  L18 synoptic AL292020 run 2020-11-08 06Z +36 h (313 s)
+DONE L18 synoptic in 313 s
+  L9 hourly AL012018 run 2018-05-28 10Z +18 h (4 s)
+  L9 hourly AL022019 run 2019-07-13 04Z +18 h (8 s)
+  L9 hourly AL022020 run 2020-05-27 10Z +18 h (8 s)
+  L9 hourly AL022024 run 2024-07-07 19Z +18 h (12 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t13z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t13z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t13z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t13z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t13z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t13z.wrfsfcf18.grib2')). Trying the next source.
+  L9 hourly AL032016 run 2016-06-06 13Z +18 h (33 s)
+  L9 hourly AL032017 run 2017-06-21 19Z +18 h (38 s)
+  L9 hourly AL032020 run 2020-06-07 10Z +18 h (42 s)
+  L9 hourly AL032021 run 2021-06-18 16Z +18 h (46 s)
+  L9 hourly AL032025 run 2025-07-05 19Z +18 h (50 s)
+  L9 hourly AL042021 run 2021-06-28 13Z +18 h (50 s)
+  L9 hourly AL042024 run 2024-08-04 22Z +18 h (55 s)
+  L9 hourly AL052019 run 2019-09-06 01Z +18 h (60 s)
+  L9 hourly AL052021 run 2021-07-07 01Z +18 h (64 s)
+  L9 hourly AL062017 run 2017-07-31 08Z +18 h (64 s)
+  L9 hourly AL062018 run 2018-09-13 22Z +18 h (67 s)
+  L9 hourly AL062020 run 2020-07-10 07Z +18 h (71 s)
+  L9 hourly AL062021 run 2021-08-16 07Z +18 h (76 s)
+  L9 hourly AL062024 run 2024-09-11 10Z +18 h (80 s)
+  L9 hourly AL072018 run 2018-09-02 22Z +18 h (85 s)
+  L9 hourly AL082020 run 2020-07-25 10Z +18 h (88 s)
+  L9 hourly AL082021 run 2021-08-22 04Z +18 h (92 s)
+  L9 hourly AL092016 run 2016-09-01 15Z +18 h (92 s)
+  L9 hourly AL092017 run 2017-08-25 16Z +18 h (95 s)
+  L9 hourly AL092020 run 2020-08-03 16Z +18 h (99 s)
+  L9 hourly AL092021 run 2021-08-29 04Z +18 h (103 s)
+  L9 hourly AL092022 run 2022-09-27 13Z +18 h (106 s)
+  L9 hourly AL092023 run 2023-08-22 04Z +18 h (109 s)
+  L9 hourly AL092024 run 2024-09-26 16Z +18 h (113 s)
+  L9 hourly AL102023 run 2023-08-29 22Z +18 h (117 s)
+  L9 hourly AL112017 run 2017-09-10 01Z +18 h (120 s)
+  L9 hourly AL112019 run 2019-09-17 15Z +18 h (120 s)
+  L9 hourly AL132020 run 2020-08-26 19Z +18 h (125 s)
+  L9 hourly AL132021 run 2021-09-08 19Z +18 h (125 s)
+  L9 hourly AL142016 run 2016-10-08 04Z +18 h (128 s)
+  L9 hourly AL142018 run 2018-10-10 04Z +18 h (135 s)
+  L9 hourly AL142021 run 2021-09-13 16Z +18 h (138 s)
+  L9 hourly AL142024 run 2024-10-09 13Z +18 h (145 s)
+  L9 hourly AL162017 run 2017-10-07 13Z +18 h (149 s)
+  L9 hourly AL162023 run 2023-09-22 22Z +18 h (152 s)
+  L9 hourly AL172022 run 2022-11-09 19Z +18 h (156 s)
+  L9 hourly AL192020 run 2020-09-15 22Z +18 h (160 s)
+  L9 hourly AL222020 run 2020-09-21 13Z +18 h (163 s)
+  L9 hourly AL262020 run 2020-10-09 10Z +18 h (166 s)
+  L9 hourly AL282020 run 2020-10-28 10Z +18 h (170 s)
+  L9 hourly AL292020 run 2020-11-08 16Z +18 h (174 s)
+DONE L9 hourly in 174 s
+  L9 synoptic AL012018 run 2018-05-28 06Z +18 h (0 s)
+  L9 synoptic AL022019 run 2019-07-13 00Z +36 h (0 s)
+  L9 synoptic AL022020 run 2020-05-27 06Z +36 h (0 s)
+  L9 synoptic AL022024 run 2024-07-07 18Z +48 h (7 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t12z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t12z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+  L9 synoptic AL032016 run 2016-06-06 12Z +18 h (35 s)
+  L9 synoptic AL032017 run 2017-06-21 18Z +18 h (41 s)
+  L9 synoptic AL032020 run 2020-06-07 06Z +36 h (41 s)
+  L9 synoptic AL032021 run 2021-06-18 12Z +48 h (41 s)
+  L9 synoptic AL032025 run 2025-07-05 18Z +48 h (53 s)
+  L9 synoptic AL042021 run 2021-06-28 12Z +48 h (53 s)
+  L9 synoptic AL042024 run 2024-08-04 18Z +48 h (53 s)
+  L9 synoptic AL052019 run 2019-09-06 00Z +36 h (60 s)
+  L9 synoptic AL052021 run 2021-07-07 00Z +48 h (73 s)
+  L9 synoptic AL062017 run 2017-07-31 06Z +18 h (73 s)
+  L9 synoptic AL062018 run 2018-09-13 18Z +36 h (73 s)
+  L9 synoptic AL062020 run 2020-07-10 06Z +36 h (79 s)
+  L9 synoptic AL062021 run 2021-08-16 06Z +48 h (91 s)
+  L9 synoptic AL062024 run 2024-09-11 06Z +48 h (91 s)
+  L9 synoptic AL072018 run 2018-09-02 18Z +36 h (91 s)
+  L9 synoptic AL082020 run 2020-07-25 06Z +36 h (91 s)
+  L9 synoptic AL082021 run 2021-08-22 00Z +48 h (91 s)
+  L9 synoptic AL092016 run 2016-09-01 12Z +18 h (91 s)
+  L9 synoptic AL092017 run 2017-08-25 12Z +18 h (91 s)
+  L9 synoptic AL092020 run 2020-08-03 12Z +36 h (91 s)
+  L9 synoptic AL092021 run 2021-08-29 00Z +48 h (91 s)
+  L9 synoptic AL092022 run 2022-09-27 12Z +48 h (105 s)
+  L9 synoptic AL092023 run 2023-08-22 00Z +48 h (105 s)
+  L9 synoptic AL092024 run 2024-09-26 12Z +48 h (105 s)
+  L9 synoptic AL102023 run 2023-08-29 18Z +48 h (105 s)
+  L9 synoptic AL112017 run 2017-09-10 00Z +18 h (109 s)
+  L9 synoptic AL112019 run 2019-09-17 12Z +36 h (109 s)
+  L9 synoptic AL132020 run 2020-08-26 18Z +36 h (120 s)
+  L9 synoptic AL132021 run 2021-09-08 18Z +48 h (120 s)
+  L9 synoptic AL142016 run 2016-10-08 00Z +18 h (120 s)
+  L9 synoptic AL142018 run 2018-10-10 00Z +36 h (120 s)
+  L9 synoptic AL142021 run 2021-09-13 12Z +48 h (120 s)
+  L9 synoptic AL142024 run 2024-10-09 12Z +48 h (130 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf08.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf02.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf05.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf03.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf10.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf07.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf06.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf11.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf04.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf12.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf09.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf08.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf02.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf12.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf03.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf07.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf11.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf04.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf05.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf06.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf10.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf09.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf13.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf14.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf15.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf13.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf15.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf14.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf13.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf15.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20171007/conus/hrrr.t12z.wrfsfcf14.grib2')). Trying the next source.
+  L9 synoptic AL162017 run 2017-10-07 12Z +18 h (152 s)
+  L9 synoptic AL162023 run 2023-09-22 18Z +48 h (152 s)
+  L9 synoptic AL172022 run 2022-11-09 18Z +48 h (160 s)
+  L9 synoptic AL192020 run 2020-09-15 18Z +36 h (160 s)
+  L9 synoptic AL222020 run 2020-09-21 12Z +36 h (167 s)
+  L9 synoptic AL262020 run 2020-10-09 06Z +36 h (167 s)
+  L9 synoptic AL282020 run 2020-10-28 06Z +36 h (167 s)
+  L9 synoptic AL292020 run 2020-11-08 12Z +36 h (167 s)
+DONE L9 synoptic in 167 s
+  L6 hourly AL012018 run 2018-05-28 13Z +18 h (4 s)
+  L6 hourly AL022019 run 2019-07-13 07Z +18 h (7 s)
+  L6 hourly AL022020 run 2020-05-27 10Z +18 h (7 s)
+  L6 hourly AL022024 run 2024-07-07 22Z +18 h (11 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t16z.wrfsfcf17.grib2')). Trying the next source.
+  L6 hourly AL032016 run 2016-06-06 16Z +18 h (41 s)
+  L6 hourly AL032017 run 2017-06-21 22Z +18 h (48 s)
+  L6 hourly AL032020 run 2020-06-07 13Z +18 h (53 s)
+  L6 hourly AL032021 run 2021-06-18 19Z +18 h (57 s)
+  L6 hourly AL032025 run 2025-07-05 22Z +18 h (62 s)
+  L6 hourly AL042021 run 2021-06-28 13Z +18 h (62 s)
+  L6 hourly AL042024 run 2024-08-05 01Z +18 h (69 s)
+  L6 hourly AL052019 run 2019-09-06 04Z +18 h (73 s)
+  L6 hourly AL052021 run 2021-07-07 04Z +18 h (79 s)
+  L6 hourly AL062017 run 2017-07-31 08Z +18 h (79 s)
+  L6 hourly AL062018 run 2018-09-14 01Z +18 h (84 s)
+  L6 hourly AL062020 run 2020-07-10 10Z +18 h (89 s)
+  L6 hourly AL062021 run 2021-08-16 10Z +18 h (96 s)
+  L6 hourly AL062024 run 2024-09-11 13Z +18 h (101 s)
+  L6 hourly AL072018 run 2018-09-03 01Z +18 h (105 s)
+  L6 hourly AL082020 run 2020-07-25 13Z +18 h (112 s)
+  L6 hourly AL082021 run 2021-08-22 07Z +18 h (116 s)
+  L6 hourly AL092016 run 2016-09-01 19Z +18 h (120 s)
+  L6 hourly AL092017 run 2017-08-25 19Z +18 h (127 s)
+  L6 hourly AL092020 run 2020-08-03 19Z +18 h (135 s)
+  L6 hourly AL092021 run 2021-08-29 07Z +18 h (139 s)
+  L6 hourly AL092022 run 2022-09-27 16Z +18 h (143 s)
+  L6 hourly AL092023 run 2023-08-22 07Z +18 h (146 s)
+  L6 hourly AL092024 run 2024-09-26 19Z +18 h (149 s)
+  L6 hourly AL102023 run 2023-08-30 01Z +18 h (152 s)
+  L6 hourly AL112017 run 2017-09-10 04Z +18 h (157 s)
+  L6 hourly AL112019 run 2019-09-17 15Z +18 h (157 s)
+  L6 hourly AL132020 run 2020-08-26 22Z +18 h (160 s)
+  L6 hourly AL132021 run 2021-09-08 19Z +18 h (160 s)
+  L6 hourly AL142016 run 2016-10-08 07Z +18 h (164 s)
+  L6 hourly AL142018 run 2018-10-10 07Z +18 h (168 s)
+  L6 hourly AL142021 run 2021-09-13 19Z +18 h (173 s)
+  L6 hourly AL142024 run 2024-10-09 16Z +18 h (176 s)
+  L6 hourly AL162017 run 2017-10-07 16Z +18 h (180 s)
+  L6 hourly AL162023 run 2023-09-23 01Z +18 h (184 s)
+  L6 hourly AL172022 run 2022-11-09 22Z +18 h (191 s)
+  L6 hourly AL192020 run 2020-09-16 01Z +18 h (196 s)
+  L6 hourly AL222020 run 2020-09-21 16Z +18 h (200 s)
+  L6 hourly AL262020 run 2020-10-09 13Z +18 h (208 s)
+  L6 hourly AL282020 run 2020-10-28 13Z +18 h (212 s)
+  L6 hourly AL292020 run 2020-11-08 19Z +18 h (215 s)
+DONE L6 hourly in 216 s
+  L6 synoptic AL012018 run 2018-05-28 12Z +18 h (9 s)
+  L6 synoptic AL022019 run 2019-07-13 06Z +36 h (17 s)
+  L6 synoptic AL022020 run 2020-05-27 06Z +36 h (17 s)
+  L6 synoptic AL022024 run 2024-07-07 18Z +48 h (17 s)
+  L6 synoptic AL032016 run 2016-06-06 12Z +18 h (17 s)
+  L6 synoptic AL032017 run 2017-06-21 18Z +18 h (17 s)
+  L6 synoptic AL032020 run 2020-06-07 12Z +36 h (27 s)
+  L6 synoptic AL032021 run 2021-06-18 18Z +48 h (41 s)
+  L6 synoptic AL032025 run 2025-07-05 18Z +48 h (41 s)
+  L6 synoptic AL042021 run 2021-06-28 12Z +48 h (41 s)
+  L6 synoptic AL042024 run 2024-08-05 00Z +48 h (54 s)
+  L6 synoptic AL052019 run 2019-09-06 00Z +36 h (54 s)
+  L6 synoptic AL052021 run 2021-07-07 00Z +48 h (54 s)
+  L6 synoptic AL062017 run 2017-07-31 06Z +18 h (54 s)
+  L6 synoptic AL062018 run 2018-09-14 00Z +36 h (61 s)
+  L6 synoptic AL062020 run 2020-07-10 06Z +36 h (61 s)
+  L6 synoptic AL062021 run 2021-08-16 06Z +48 h (61 s)
+  L6 synoptic AL062024 run 2024-09-11 12Z +48 h (74 s)
+  L6 synoptic AL072018 run 2018-09-03 00Z +36 h (84 s)
+  L6 synoptic AL082020 run 2020-07-25 12Z +36 h (92 s)
+  L6 synoptic AL082021 run 2021-08-22 06Z +48 h (100 s)
+  L6 synoptic AL092016 run 2016-09-01 18Z +18 h (104 s)
+  L6 synoptic AL092017 run 2017-08-25 18Z +18 h (108 s)
+  L6 synoptic AL092020 run 2020-08-03 18Z +36 h (114 s)
+  L6 synoptic AL092021 run 2021-08-29 06Z +48 h (122 s)
+  L6 synoptic AL092022 run 2022-09-27 12Z +48 h (122 s)
+  L6 synoptic AL092023 run 2023-08-22 06Z +48 h (129 s)
+  L6 synoptic AL092024 run 2024-09-26 18Z +48 h (142 s)
+  L6 synoptic AL102023 run 2023-08-30 00Z +48 h (155 s)
+  L6 synoptic AL112017 run 2017-09-10 00Z +18 h (155 s)
+  L6 synoptic AL112019 run 2019-09-17 12Z +36 h (155 s)
+  L6 synoptic AL132020 run 2020-08-26 18Z +36 h (155 s)
+  L6 synoptic AL132021 run 2021-09-08 18Z +48 h (155 s)
+  L6 synoptic AL142016 run 2016-10-08 06Z +18 h (159 s)
+  L6 synoptic AL142018 run 2018-10-10 06Z +36 h (169 s)
+  L6 synoptic AL142021 run 2021-09-13 18Z +48 h (184 s)
+  L6 synoptic AL142024 run 2024-10-09 12Z +48 h (184 s)
+  L6 synoptic AL162017 run 2017-10-07 12Z +18 h (184 s)
+  L6 synoptic AL162023 run 2023-09-23 00Z +48 h (193 s)
+  L6 synoptic AL172022 run 2022-11-09 18Z +48 h (193 s)
+  L6 synoptic AL192020 run 2020-09-16 00Z +36 h (204 s)
+  L6 synoptic AL222020 run 2020-09-21 12Z +36 h (204 s)
+  L6 synoptic AL262020 run 2020-10-09 12Z +36 h (210 s)
+  L6 synoptic AL282020 run 2020-10-28 12Z +36 h (221 s)
+  L6 synoptic AL292020 run 2020-11-08 18Z +36 h (228 s)
+DONE L6 synoptic in 228 s
+  L3 hourly AL012018 run 2018-05-28 16Z +18 h (7 s)
+  L3 hourly AL022019 run 2019-07-13 10Z +18 h (11 s)
+  L3 hourly AL022020 run 2020-05-27 10Z +18 h (11 s)
+  L3 hourly AL022024 run 2024-07-08 01Z +18 h (17 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t19z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t19z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t19z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t19z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t19z.wrfsfcf18.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t19z.wrfsfcf18.grib2')). Trying the next source.
+  L3 hourly AL032016 run 2016-06-06 19Z +18 h (39 s)
+  L3 hourly AL032017 run 2017-06-22 01Z +18 h (44 s)
+  L3 hourly AL032020 run 2020-06-07 16Z +18 h (47 s)
+  L3 hourly AL032021 run 2021-06-18 22Z +18 h (51 s)
+  L3 hourly AL032025 run 2025-07-06 01Z +18 h (54 s)
+  L3 hourly AL042021 run 2021-06-28 16Z +18 h (58 s)
+  L3 hourly AL042024 run 2024-08-05 04Z +18 h (61 s)
+  L3 hourly AL052019 run 2019-09-06 07Z +18 h (65 s)
+  L3 hourly AL052021 run 2021-07-07 07Z +18 h (75 s)
+  L3 hourly AL062017 run 2017-07-31 08Z +18 h (75 s)
+  L3 hourly AL062018 run 2018-09-14 04Z +18 h (80 s)
+  L3 hourly AL062020 run 2020-07-10 13Z +18 h (84 s)
+  L3 hourly AL062021 run 2021-08-16 13Z +18 h (90 s)
+  L3 hourly AL062024 run 2024-09-11 16Z +18 h (96 s)
+  L3 hourly AL072018 run 2018-09-03 04Z +18 h (100 s)
+  L3 hourly AL082020 run 2020-07-25 16Z +18 h (108 s)
+  L3 hourly AL082021 run 2021-08-22 10Z +18 h (113 s)
+  L3 hourly AL092016 run 2016-09-01 22Z +18 h (117 s)
+  L3 hourly AL092017 run 2017-08-25 22Z +18 h (125 s)
+  L3 hourly AL092020 run 2020-08-03 22Z +18 h (130 s)
+  L3 hourly AL092021 run 2021-08-29 10Z +18 h (133 s)
+  L3 hourly AL092022 run 2022-09-27 19Z +18 h (141 s)
+  L3 hourly AL092023 run 2023-08-22 10Z +18 h (146 s)
+  L3 hourly AL092024 run 2024-09-26 22Z +18 h (150 s)
+  L3 hourly AL102023 run 2023-08-30 04Z +18 h (158 s)
+  L3 hourly AL112017 run 2017-09-10 07Z +18 h (163 s)
+  L3 hourly AL112019 run 2019-09-17 15Z +18 h (163 s)
+  L3 hourly AL132020 run 2020-08-27 01Z +18 h (166 s)
+  L3 hourly AL132021 run 2021-09-08 19Z +18 h (166 s)
+  L3 hourly AL142016 run 2016-10-08 10Z +18 h (174 s)
+  L3 hourly AL142018 run 2018-10-10 10Z +18 h (179 s)
+  L3 hourly AL142021 run 2021-09-13 22Z +18 h (184 s)
+  L3 hourly AL142024 run 2024-10-09 19Z +18 h (192 s)
+  L3 hourly AL162017 run 2017-10-07 19Z +18 h (195 s)
+  L3 hourly AL162023 run 2023-09-23 04Z +18 h (199 s)
+  L3 hourly AL172022 run 2022-11-10 01Z +18 h (203 s)
+  L3 hourly AL192020 run 2020-09-16 04Z +18 h (207 s)
+  L3 hourly AL222020 run 2020-09-21 19Z +18 h (211 s)
+  L3 hourly AL262020 run 2020-10-09 16Z +18 h (214 s)
+  L3 hourly AL282020 run 2020-10-28 16Z +18 h (218 s)
+  L3 hourly AL292020 run 2020-11-08 22Z +18 h (222 s)
+DONE L3 hourly in 222 s
+  L3 synoptic AL012018 run 2018-05-28 12Z +18 h (0 s)
+  L3 synoptic AL022019 run 2019-07-13 06Z +36 h (0 s)
+  L3 synoptic AL022020 run 2020-05-27 06Z +36 h (0 s)
+  L3 synoptic AL022024 run 2024-07-08 00Z +48 h (8 s)
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t18z.wrfsfcf16.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t18z.wrfsfcf17.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20160606/conus/hrrr.t18z.wrfsfcf18.grib2')). Trying the next source.
+  L3 synoptic AL032016 run 2016-06-06 18Z +18 h (39 s)
+  L3 synoptic AL032017 run 2017-06-22 00Z +18 h (46 s)
+  L3 synoptic AL032020 run 2020-06-07 12Z +36 h (46 s)
+  L3 synoptic AL032021 run 2021-06-18 18Z +48 h (46 s)
+  L3 synoptic AL032025 run 2025-07-06 00Z +48 h (54 s)
+  L3 synoptic AL042021 run 2021-06-28 12Z +48 h (54 s)
+  L3 synoptic AL042024 run 2024-08-05 00Z +48 h (54 s)
+  L3 synoptic AL052019 run 2019-09-06 06Z +36 h (65 s)
+  L3 synoptic AL052021 run 2021-07-07 06Z +48 h (78 s)
+  L3 synoptic AL062017 run 2017-07-31 06Z +18 h (78 s)
+  L3 synoptic AL062018 run 2018-09-14 00Z +36 h (78 s)
+  L3 synoptic AL062020 run 2020-07-10 12Z +36 h (86 s)
+  L3 synoptic AL062021 run 2021-08-16 12Z +48 h (99 s)
+  L3 synoptic AL062024 run 2024-09-11 12Z +48 h (99 s)
+  L3 synoptic AL072018 run 2018-09-03 00Z +36 h (99 s)
+  L3 synoptic AL082020 run 2020-07-25 12Z +36 h (99 s)
+  L3 synoptic AL082021 run 2021-08-22 06Z +48 h (99 s)
+  L3 synoptic AL092016 run 2016-09-01 18Z +18 h (99 s)
+  L3 synoptic AL092017 run 2017-08-25 18Z +18 h (99 s)
+  L3 synoptic AL092020 run 2020-08-03 18Z +36 h (99 s)
+  L3 synoptic AL092021 run 2021-08-29 06Z +48 h (99 s)
+  L3 synoptic AL092022 run 2022-09-27 18Z +48 h (112 s)
+  L3 synoptic AL092023 run 2023-08-22 06Z +48 h (112 s)
+  L3 synoptic AL092024 run 2024-09-26 18Z +48 h (112 s)
+  L3 synoptic AL102023 run 2023-08-30 00Z +48 h (112 s)
+  L3 synoptic AL112017 run 2017-09-10 06Z +18 h (116 s)
+  L3 synoptic AL112019 run 2019-09-17 12Z +36 h (116 s)
+  L3 synoptic AL132020 run 2020-08-27 00Z +36 h (126 s)
+  L3 synoptic AL132021 run 2021-09-08 18Z +48 h (126 s)
+  L3 synoptic AL142016 run 2016-10-08 06Z +18 h (127 s)
+  L3 synoptic AL142018 run 2018-10-10 06Z +36 h (127 s)
+  L3 synoptic AL142021 run 2021-09-13 18Z +48 h (127 s)
+  L3 synoptic AL142024 run 2024-10-09 18Z +48 h (135 s)
+  L3 synoptic AL162017 run 2017-10-07 18Z +18 h (139 s)
+  L3 synoptic AL162023 run 2023-09-23 00Z +48 h (139 s)
+  L3 synoptic AL172022 run 2022-11-10 00Z +48 h (147 s)
+  L3 synoptic AL192020 run 2020-09-16 00Z +36 h (147 s)
+  L3 synoptic AL222020 run 2020-09-21 18Z +36 h (154 s)
+  L3 synoptic AL262020 run 2020-10-09 12Z +36 h (154 s)
+  L3 synoptic AL282020 run 2020-10-28 12Z +36 h (154 s)
+  L3 synoptic AL292020 run 2020-11-08 18Z +36 h (154 s)
+DONE L3 synoptic in 154 s

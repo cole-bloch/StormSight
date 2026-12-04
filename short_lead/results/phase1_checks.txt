@@ -1,0 +1,28 @@
+CHECK 2: rebuilt 36 h columns vs outage/table.parquet (max |difference|, NaN mismatches)
+  rc_dist_km           max diff 0.00e+00  NaN mismatches 0
+  rc_signed_dist_km    max diff 0.00e+00  NaN mismatches 0
+  rc_speed_kmh         max diff 0.00e+00  NaN mismatches 0
+  rc_vmax_near_kt      max diff 0.00e+00  NaN mismatches 0
+  rc_track_vmax_kt     max diff 0.00e+00  NaN mismatches 0
+  rc_vmax_now_kt       max diff 0.00e+00  NaN mismatches 0
+  rc_pmin_now_mb       max diff 0.00e+00  NaN mismatches 0
+  rc_lead_h            max diff 0.00e+00  NaN mismatches 0
+  rc_p34               max diff 0.00e+00  NaN mismatches 0
+  rc_p50               max diff 0.00e+00  NaN mismatches 0
+  rc_p64               max diff 0.00e+00  NaN mismatches 0
+  fc_soil_moisture     max diff 0.00e+00  NaN mismatches 0
+  ge_gust_max          max diff 0.00e+00  NaN mismatches 0
+  ge_gust_max9         max diff 0.00e+00  NaN mismatches 0
+  ge_h15               max diff 0.00e+00  NaN mismatches 0
+  ge_h20               max diff 0.00e+00  NaN mismatches 0
+  ge_h25               max diff 0.00e+00  NaN mismatches 0
+  ge_t_max             max diff 0.00e+00  NaN mismatches 0
+  -> PASS (tolerance 1e-6)
+Simulated tracks: 45 storms saved, 45 rebuilt; same storms: True
+  max |difference| over all tracks: 5.19e+03 -> different
+CHECK 3: rebuilt table + saved tracks reproduce outage/predictions.parquet
+  max |pred difference| 5.96e-08
+CHECK 4: rebuilt table + newly simulated tracks
+  saved (Anthony)  hit 57.2% weighted (random 8.7%), error removed 63% | unweighted hit 55.4% (random 16.5%), rho 0.5697, AUC 0.856 [10567 pairs, 1739 severe, 46 storms]
+  rebuilt, own tracks hit 56.7% weighted (random 8.7%), error removed 63% | unweighted hit 55.1% (random 16.5%), rho 0.5688, AUC 0.855 [10567 pairs, 1739 severe, 46 storms]
+  rebuilt, his RNG hit 57.2% weighted (random 8.7%), error removed 63% | unweighted hit 55.4% (random 16.5%), rho 0.5697, AUC 0.856 [10567 pairs, 1739 severe, 46 storms]

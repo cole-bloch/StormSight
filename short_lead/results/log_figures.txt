@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/cole/milestone_1_stat4243/short_lead/figures.py", line 113, in <module>
+    slide_figure()
+  File "/Users/cole/milestone_1_stat4243/short_lead/figures.py", line 73, in slide_figure
+    o = pd.read_csv(R / "observed_eval.csv")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 948, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cole/milestone_1_stat4243/short_lead/results/observed_eval.csv'

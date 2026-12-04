@@ -1,0 +1,10 @@
+check_L24_prep: 55 inputs, 45 storms with tracks, 9 s -> pred_check_L24_prep.parquet
+past-track points added at 24 h: max 0 (must be 0)
+  rc_dist_km           counties changed   0.0%   max change 0
+  rc_signed_dist_km    counties changed   0.0%   max change 0
+  rc_speed_kmh         counties changed   3.6%   max change 11.2
+  rc_vmax_near_kt      counties changed   0.0%   max change 0
+  rc_track_vmax_kt     counties changed   0.0%   max change 0
+without fix: hit 62.6% weighted (random 8.7%), error removed 64% | unweighted hit 58.0% (random 16.5%), rho 0.5830, AUC 0.871 [10567 pairs, 1739 severe, 46 storms]
+with fix:    hit 62.6% weighted (random 8.7%), error removed 64% | unweighted hit 57.8% (random 16.5%), rho 0.5836, AUC 0.869 [10567 pairs, 1739 severe, 46 storms]
+difference: hit_w -0.03 [-0.70, +0.63], error removed -0.06 [-0.22, +0.02]

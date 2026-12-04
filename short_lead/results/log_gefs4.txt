@@ -1,0 +1,10 @@
+A_L18_gefs4: 55 inputs, 45 storms with tracks, 11 s -> pred_A_L18_gefs4.parquet
+L18: GEFS age 12 h -> 6 h; 2021+ storms hit_w 59.5 -> 61.7 (+2.2 [-4.1,+6.5]), error removed +0.69
+A_L12_gefs4: 55 inputs, 45 storms with tracks, 9 s -> pred_A_L12_gefs4.parquet
+L12: GEFS age 18 h -> 6 h; 2021+ storms hit_w 59.1 -> 60.4 (+1.3 [-5.3,+6.1]), error removed +0.14
+A_L9_gefs4: 55 inputs, 45 storms with tracks, 10 s -> pred_A_L9_gefs4.parquet
+L9: GEFS age 18 h -> 6 h; 2021+ storms hit_w 60.8 -> 61.5 (+0.7 [-5.0,+9.3]), error removed -0.41
+A_L6_gefs4: 55 inputs, 45 storms with tracks, 9 s -> pred_A_L6_gefs4.parquet
+L6: GEFS age 18 h -> 6 h; 2021+ storms hit_w 67.7 -> 64.3 (-3.4 [-6.7,+9.4]), error removed -0.61
+A_L3_gefs4: 55 inputs, 45 storms with tracks, 9 s -> pred_A_L3_gefs4.parquet
+L3: GEFS age 18 h -> 6 h; 2021+ storms hit_w 64.2 -> 67.2 (+3.1 [-7.6,+8.9]), error removed +0.56
