@@ -4,8 +4,14 @@ Images were chosen from git history: files added by Cole's commits, leaving out 
 (Cole_Milestone_2/anthony_code/ and M3/figures/boundary_ian.png, which are Anthony's). PNG versions are used; most
 figures also exist as PDFs next to the PNGs.
 
-    .venv/bin/python cole_images/build_cole_images.py     -> "Cole Images.pdf" at the repo root
+Everything goes in this folder (cole_images/): "Cole Images.pdf", plus a copy of every image in figures/, named
+<PDF page>_<milestone>_<original file name> so the folder lines up with the PDF.
+
+    .venv/bin/python cole_images/build_cole_images.py                  -> PDF + figures/
+    .venv/bin/python cole_images/build_cole_images.py --figures-only   -> figures/ only
 """
+import shutil
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -15,7 +21,9 @@ from matplotlib.backends.backend_pdf import PdfPages     # noqa: E402
 from PIL import Image                                    # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "Cole Images.pdf"
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "Cole Images.pdf"
+FIG_DIR = HERE / "figures"
 MAX_SIDE = 2600                       # downscale only the very largest images, to keep the file small
 W, H = 11, 8.5                        # landscape letter, inches
 INK, MUTED, RULE = "#1b1f24", "#5b6470", "#c9d1da"
@@ -105,9 +113,26 @@ def image_page(pdf, path, section, page, total):
     plt.close(fig)
 
 
+def copy_figures(groups):
+    """Copy every image into figures/ as <PDF page>_<milestone>_<original name>, e.g. 02_M1_fig1_storm_tracks.png."""
+    if FIG_DIR.exists():
+        shutil.rmtree(FIG_DIR)
+    FIG_DIR.mkdir()
+    page = 2
+    for name, _, f in groups:
+        tag = name.split(":")[0].replace("Milestone ", "M").replace("After ", "after_")
+        for p in f:
+            shutil.copy2(p, FIG_DIR / f"{page:02d}_{tag}_{p.name}")
+            page += 1
+    print(f"copied {page - 2} images to {FIG_DIR}")
+
+
 def main():
     style()
     groups = [(name, when, files(pats)) for name, when, pats in SECTIONS]
+    copy_figures(groups)
+    if "--figures-only" in sys.argv:
+        return
     total = 1 + sum(len(f) for _, _, f in groups)
     plan, page = [], 2
     for name, when, f in groups:
