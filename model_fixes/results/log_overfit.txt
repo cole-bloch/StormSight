@@ -1,0 +1,24 @@
+nested fits identical to short_lead (split 0)
+0a A36 training storms, in-sample, true track: hit_w 78.9 removed_w 76.1 rho 0.756
+0a A36 held-out storm, true track: hit_w 62.4 removed_w 65.7 rho 0.606
+0a A36 held-out storm, 200 forecast tracks (honest, = reference): hit_w 56.7 removed_w 62.7 rho 0.569
+C L3 true track + train error: 46 splits, 11 s
+0a C3 training storms, in-sample, true track: hit_w 80.6 removed_w 79.8 rho 0.818
+0a C3 held-out storm, true track: hit_w 73.1 removed_w 70.7 rho 0.706
+0a C3 held-out storm, 200 forecast tracks (honest, = reference): hit_w 71.8 removed_w 70.3 rho 0.703
+0b season-out A36: hit 56.7 -> 56.2% (random 8.7%), error removed 62.7 -> 62.3 | d_hit -0.6 [-4.5, +2.8], d_removed -0.5 [-1.1, +0.0], halves -0.9/-0.3, storms better 23/46, rho 0.569->0.563
+C L3 0b season-out: 10 splits, 78 s
+0b season-out C3: hit 71.8 -> 66.5% (random 8.7%), error removed 70.3 -> 67.9 | d_hit -5.3 [-11.0, +3.3], d_removed -2.5 [-6.8, -0.1], halves -0.1/-3.3, storms better 18/46, rho 0.703->0.702
+0b season-out B3: hit 66.7 -> 58.9% (random 8.7%), error removed 67.7 -> 63.4 | d_hit -7.8 [-17.1, +3.2], d_removed -4.4 [-9.2, -0.9], halves -0.8/-5.7, storms better 15/46, rho 0.609->0.605
+0c forward A36: hit 53.0 -> 50.0% (random 16.8%), error removed 47.8 -> 46.2 | d_hit -3.0 [-9.6, +0.8], d_removed -1.6 [-4.3, +0.2], halves +nan/-1.6, storms better 6/12, rho 0.590->0.569
+Traceback (most recent call last):
+  File "/Users/cole/milestone_1_stat4243/model_fixes/overfit.py", line 77, in <module>
+    pC, _ = run_C(3, splitsB, tag=f" {check}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/model_fixes/common.py", line 201, in run_C
+    d["obs_S"] = surprise(s, rep, outer_pred)                      # each test storm: from its own outer prediction
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/short_lead/observed.py", line 118, in surprise
+    p = pred[sid].reindex(R["fips"][m]).to_numpy()
+        ~~~~^^^^^
+KeyError: 'AL142018'

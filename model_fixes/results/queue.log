@@ -1,0 +1,16 @@
+[09:59] fix1 finished
+[09:59] START fix2
+[10:02] END   fix2 (ok)
+[10:02] START fix5
+[10:05] END   fix5 (ok)
+[10:05] START fix6
+[10:06] END   fix6 (ok)
+[10:11] START fix3_patch
+[10:12] END   fix3_patch (ok)
+[10:12] START fix3_run
+[10:12] FAILED fix3_run (exit 143)
+[10:24] START fix4_features
+[10:25] END   fix4_features (ok)
+[10:25] START fix4_run
+[10:28] END   fix4_run (ok)
+[10:28] queue finished

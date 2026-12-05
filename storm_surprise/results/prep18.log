@@ -1,0 +1,6 @@
+signals L18: 2 s
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=8)]: Done  41 out of  46 | elapsed:  8.0min remaining:   58.8s
+[Parallel(n_jobs=8)]: Done  46 out of  46 | elapsed:  8.0min finished
+nested B L18: 2070 fits, total 485 s

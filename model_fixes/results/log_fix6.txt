@@ -1,0 +1,16 @@
+point        method  cov_w_all  cov_u_all  cov_w_severe  cov_w_2016-19  cov_w_2020-25  width_w  crps_u  state_cov
+  A36         joint     85.077     80.051        42.985         86.181         84.706    0.122   0.068        NaN
+  A36  joint-scaled     83.274     79.587        48.884         83.764         83.110    0.143   0.068        NaN
+  A36        chosen     83.274     79.587        48.884         83.764         83.110    0.143   0.068     89.935
+  A36 residual-only     84.477     79.815        44.720         86.379         83.838    0.132   0.067        NaN
+  A36    track-only     26.170     30.737        16.917         26.472         26.068    0.038   0.076        NaN
+chosen per storm: {'joint-scaled': 46}
+C L3 per track: 46 splits, 15 s
+C L3 true track: 46 splits, 10 s
+point        method  cov_w_all  cov_u_all  cov_w_severe  cov_w_2016-19  cov_w_2020-25  width_w  crps_u  state_cov
+   C3         joint     85.447     81.376        61.955         89.379         84.125    0.119   0.053        NaN
+   C3  joint-scaled     85.605     82.086        60.823         87.127         85.094    0.132   0.053        NaN
+   C3        chosen     86.692     82.351        62.966         89.379         85.788    0.133   0.053     94.156
+   C3 residual-only     83.844     79.815        60.104         88.757         82.192    0.113   0.053        NaN
+   C3    track-only     11.308     10.050         4.057         15.497          9.900    0.008   0.063        NaN
+chosen per storm: {'joint': 43, 'joint-scaled': 3}

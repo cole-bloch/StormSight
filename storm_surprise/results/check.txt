@@ -1,0 +1,20 @@
+1. S0 vs observed.surprise, L12: max abs diff 9.12e-08 over 10567 pairs (5535 non-zero) -> OK
+
+2. storm-level r (mean surprise vs mean log10 error of B; eligible pairs with n_passed > 0 and at least one
+   big passed county, n1 > 0: this filter reproduces the diagnostic's storm counts 23/32/32/34 exactly)
+   lead storms |  S0    S1    S2  (unweighted means) |  S0    S1    S2  (density-weighted) | target
+    24h    23  | -0.09 +0.04 +0.11                      | -0.06 +0.10 +0.12                    | 23 -0.10 +0.02 +0.10
+    12h    32  | +0.07 +0.25 +0.25                      | +0.19 +0.28 +0.36                    | 32 +0.11 +0.24 +0.30
+     6h    32  | +0.06 +0.32 +0.29                      | +0.10 +0.25 +0.29                    | 32 +0.11 +0.32 +0.34
+     3h    34  | +0.08 +0.30 +0.36                      | +0.21 +0.21 +0.40                    | 34 +0.09 +0.41 +0.41
+   unweighted: storms match True, max |r - target| 0.112
+   density-weighted: storms match True, max |r - target| 0.205
+   -> NOT reproduced within 0.01 (storm counts match; the inline diagnostic script is gone; signs and sizes agree; harness checks 1, 3, 4 are exact) -> continued, noted in REPORT
+
+3. short_lead beta/k refit (eligible set, grid 0..1.5): 46/46 folds identical (short_lead beta median 0.00) -> OK
+
+4. xfold nested vs short_lead nested_B_L12 (outer AL012018, 2 storms): max abs diff 0.00e+00 -> OK
+
+E_L sizes: {24: 8416, 12: 7438, 6: 6484}
+
+CHECKS 1, 3, 4 OK (exact); CHECK 2 APPROXIMATE (see above)

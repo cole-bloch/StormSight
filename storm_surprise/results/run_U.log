@@ -1,0 +1,9 @@
+U0 L12: 7 s beta median -0.5 (range -0.5..+1.1), k median 50; placebo beta median -0.5
+U1 L12: 6 s beta median -0.1 (range -0.3..+0.5), k median 1; placebo beta median +0.8
+U2 L12: 4 s beta median -0.4 (range -0.5..+0.9), k median 50; placebo beta median +0.1
+U0 L24: 3 s beta median -0.5 (range -0.5..+0.3), k median 2; placebo beta median -0.5
+U1 L24: 3 s beta median -0.5 (range -0.5..+0.1), k median 1; placebo beta median +0.1
+U2 L24: 3 s beta median -0.5 (range -0.5..+0.2), k median 5; placebo beta median -0.5
+U0 L6: 3 s beta median -0.5 (range -0.5..+0.3), k median 50; placebo beta median -0.5
+U1 L6: 4 s beta median +0.3 (range -0.5..+0.5), k median 0; placebo beta median -0.5
+U2 L6: 3 s beta median -0.5 (range -0.5..-0.1), k median 50; placebo beta median -0.5

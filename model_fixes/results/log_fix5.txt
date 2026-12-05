@@ -1,0 +1,56 @@
+/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+A 36 h: our model vs B1 NHC wind probabilities: hit 26.5 -> 56.7% (random 8.7%), error removed 10.8 -> 62.7 | d_hit +30.2 [+7.4, +47.1], d_removed +52.0 [+32.2, +80.7], halves +45.6/+54.4, storms better 42/46, rho 0.294->0.569 PASS
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+A 36 h: our model vs B2 wind fragility curve: hit 44.3 -> 56.7% (random 8.7%), error removed 35.4 -> 62.7 | d_hit +12.5 [+0.4, +24.8], d_removed +27.4 [+19.5, +36.9], halves +26.0/+27.8, storms better 43/46, rho 0.232->0.569 PASS
+A 36 h: our model vs B3 SGHOPM-style random forest: hit 35.8 -> 56.7% (random 8.7%), error removed 41.4 -> 62.7 | d_hit +20.9 [+4.6, +34.9], d_removed +21.4 [+11.3, +34.9], halves +21.7/+21.3, storms better 42/46, rho 0.252->0.569 PASS
+A 36 h: our model vs B4 our model without outage history and GEFS: hit 46.2 -> 56.7% (random 8.7%), error removed 58.6 -> 62.7 | d_hit +10.5 [-1.8, +22.0], d_removed +4.2 [+1.6, +7.8], halves +5.2/+3.8, storms better 32/46, rho 0.463->0.569 PASS
+/Users/cole/milestone_1_stat4243/.venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+A 3 h: our model vs B1 NHC wind probabilities: hit 21.4 -> 66.4% (random 8.7%), error removed 11.5 -> 66.3 | d_hit +45.0 [+32.4, +57.7], d_removed +54.8 [+42.0, +67.2], halves +48.0/+57.4, storms better 46/46, rho 0.357->0.609 PASS
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+/Users/cole/milestone_1_stat4243/cnn/lab.py:113: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return pd.DataFrame({s: {"rho": spearmanr(g.y, g.pred).statistic if g.y.nunique() > 1 and len(g) >= 5 else np.nan,
+A 3 h: our model vs B2 wind fragility curve: hit 53.1 -> 66.4% (random 8.7%), error removed 34.3 -> 66.3 | d_hit +13.2 [+3.7, +28.3], d_removed +32.0 [+22.6, +42.1], halves +25.4/+34.5, storms better 44/46, rho 0.267->0.609 PASS
+A 3 h: our model vs B3 SGHOPM-style random forest: hit 46.3 -> 66.4% (random 8.7%), error removed 44.0 -> 66.3 | d_hit +20.0 [+7.4, +41.0], d_removed +22.4 [+13.6, +34.4], halves +12.1/+26.2, storms better 44/46, rho 0.263->0.609 PASS
+A 3 h: our model vs B4 our model without outage history and GEFS: hit 52.4 -> 66.4% (random 8.7%), error removed 59.7 -> 66.3 | d_hit +14.0 [+6.9, +23.6], d_removed +6.6 [+3.7, +11.4], halves +8.5/+5.9, storms better 32/46, rho 0.507->0.609 PASS
+B 3 h: our model vs B1 NHC wind probabilities: hit 19.7 -> 66.7% (random 8.7%), error removed 6.9 -> 67.7 | d_hit +47.0 [+31.0, +54.6], d_removed +60.9 [+45.4, +75.4], halves +44.9/+66.9, storms better 45/46, rho 0.313->0.609 PASS
+B 3 h: our model vs B2 wind fragility curve: hit 52.5 -> 66.7% (random 8.7%), error removed 35.3 -> 67.7 | d_hit +14.2 [+4.7, +26.0], d_removed +32.5 [+25.6, +40.0], halves +20.6/+37.0, storms better 43/46, rho 0.289->0.609 PASS
+B 3 h: our model vs B3 SGHOPM-style random forest: hit 45.6 -> 66.7% (random 8.7%), error removed 48.5 -> 67.7 | d_hit +21.0 [+4.0, +41.1], d_removed +19.3 [+10.8, +31.7], halves +6.8/+24.0, storms better 42/46, rho 0.282->0.609 PASS
+B 3 h: our model vs B4 our model without outage history and GEFS: hit 59.1 -> 66.7% (random 8.7%), error removed 63.6 -> 67.7 | d_hit +7.6 [+1.8, +12.9], d_removed +4.1 [+1.7, +7.2], halves +5.2/+3.7, storms better 30/46, rho 0.525->0.609 PASS

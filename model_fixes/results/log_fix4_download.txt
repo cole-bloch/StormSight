@@ -1,0 +1,80 @@
+AL: 53 stations
+AR: 43 stations
+CT: 11 stations
+DC: 0 stations
+DE: 4 stations
+FL: 113 stations
+GA: 94 stations
+IA: 62 stations
+IL: 61 stations
+IN: 55 stations
+KY: 47 stations
+LA: 108 stations
+MA: 24 stations
+MD: 27 stations
+ME: 23 stations
+MI: 79 stations
+MN: 105 stations
+MO: 48 stations
+MS: 46 stations
+NC: 81 stations
+NH: 13 stations
+NJ: 18 stations
+NY: 54 stations
+OH: 65 stations
+OK: 58 stations
+PA: 54 stations
+RI: 6 stations
+SC: 48 stations
+TN: 56 stations
+TX: 239 stations
+VA: 71 stations
+VT: 11 stations
+WI: 70 stations
+WV: 17 stations
+[1/46] AL012018: 123 stations, 36159 reports (14 s)
+[2/46] AL022019: 216 stations, 52543 reports (60 s)
+[3/46] AL022020: 163 stations, 50521 reports (113 s)
+[4/46] AL022024: 209 stations, 52856 reports (169 s)
+[5/46] AL032016: 347 stations, 90842 reports (200 s)
+[6/46] AL032017: 194 stations, 49730 reports (219 s)
+[7/46] AL032020: 309 stations, 92048 reports (292 s)
+[8/46] AL032021: 410 stations, 104243 reports (372 s)
+[9/46] AL032022: 213 stations, 65681 reports (440 s)
+[10/46] AL032025: 190 stations, 76194 reports (475 s)
+[11/46] AL042021: 171 stations, 52811 reports (498 s)
+[12/46] AL042024: 355 stations, 108195 reports (909 s)
+[13/46] AL052019: 212 stations, 60924 reports (946 s)
+[14/46] AL052021: 659 stations, 173620 reports (1214 s)
+[15/46] AL062017: 117 stations, 26430 reports (1230 s)
+[16/46] AL062018: 282 stations, 79030 reports (1281 s)
+[17/46] AL062020: 262 stations, 63628 reports (1330 s)
+[18/46] AL062021: 202 stations, 55547 reports (1376 s)
+[19/46] AL062024: 162 stations, 36127 reports (1418 s)
+[20/46] AL072018: 232 stations, 52331 reports (1486 s)
+[21/46] AL082020: 91 stations, 21814 reports (1513 s)
+[22/46] AL082021: 142 stations, 30420 reports (1544 s)
+[23/46] AL092016: 509 stations, 125740 reports (1645 s)
+[24/46] AL092017: 248 stations, 59927 reports (1684 s)
+[25/46] AL092020: 557 stations, 141817 reports (1817 s)
+[26/46] AL092021: 440 stations, 95471 reports (1914 s)
+[27/46] AL092022: 292 stations, 82954 reports (1995 s)
+[28/46] AL092023: 93 stations, 24556 reports (2012 s)
+[29/46] AL092024: 552 stations, 155712 reports (2132 s)
+[30/46] AL102023: 354 stations, 102418 reports (2227 s)
+[31/46] AL112017: 274 stations, 61198 reports (2259 s)
+[32/46] AL112019: 146 stations, 37041 reports (2290 s)
+[33/46] AL132020: 266 stations, 63823 reports (2369 s)
+[34/46] AL132021: 205 stations, 49009 reports (2415 s)
+[35/46] AL142016: 299 stations, 73269 reports (2458 s)
+[36/46] AL142018: 556 stations, 145825 reports (2609 s)
+[37/46] AL142021: 171 stations, 43029 reports (2631 s)
+[38/46] AL142024: 98 stations, 23155 reports (2648 s)
+[39/46] AL162017: 207 stations, 49633 reports (2716 s)
+[40/46] AL162023: 218 stations, 67966 reports (2762 s)
+[41/46] AL172022: 197 stations, 53006 reports (2797 s)
+[42/46] AL192020: 201 stations, 51106 reports (2843 s)
+[43/46] AL222020: 145 stations, 36040 reports (2884 s)
+[44/46] AL262020: 217 stations, 49953 reports (2940 s)
+[45/46] AL282020: 740 stations, 200635 reports (3084 s)
+[46/46] AL292020: 291 stations, 84827 reports (3136 s)

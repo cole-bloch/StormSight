@@ -1,0 +1,4 @@
+[Parallel(n_jobs=4)]: Using backend LokyBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done   8 out of  12 | elapsed:   27.8s remaining:   13.9s
+[Parallel(n_jobs=4)]: Done  12 out of  12 | elapsed:   55.5s finished
+5,084,501 county-days, 1677 counties, 2014-11-01 00:00:00 .. 2025-12-31 00:00:00, 36.4 min

@@ -1,0 +1,34 @@
+2a done 41 s
+2b done 112 s
+2a A 72 h: hit 49.1 -> 52.6% (random 8.7%), error removed 59.1 -> 59.9 | d_hit +3.4 [-2.3, +7.1], d_removed +0.8 [+0.0, +1.8], halves +1.9/+0.4, storms better 28/46, rho 0.525->0.517 PASS
+2b A 72 h: hit 49.1 -> 52.0% (random 8.7%), error removed 59.1 -> 59.8 | d_hit +2.9 [-3.0, +6.6], d_removed +0.7 [-0.2, +2.0], halves +2.0/+0.2, storms better 25/46, rho 0.525->0.525
+2b B 72 h: hit 53.4 -> 56.5% (random 8.7%), error removed 59.9 -> 60.6 | d_hit +3.1 [-3.0, +6.2], d_removed +0.6 [-0.3, +1.9], halves +1.6/+0.3, storms better 30/46, rho 0.524->0.534
+2a A 48 h: hit 53.2 -> 54.0% (random 8.7%), error removed 60.9 -> 61.4 | d_hit +0.8 [-5.4, +4.5], d_removed +0.5 [-0.0, +1.1], halves -0.6/+1.0, storms better 25/46, rho 0.542->0.542
+2b A 48 h: hit 53.2 -> 55.0% (random 8.7%), error removed 60.9 -> 61.6 | d_hit +1.8 [-5.2, +5.5], d_removed +0.8 [-0.1, +1.6], halves -0.4/+1.2, storms better 24/46, rho 0.542->0.555
+2b B 48 h: hit 56.7 -> 58.2% (random 8.7%), error removed 63.3 -> 63.2 | d_hit +1.5 [-3.4, +5.0], d_removed -0.2 [-0.9, +0.6], halves -1.2/+0.2, storms better 22/46, rho 0.558->0.567
+2a A 36 h: hit 56.7 -> 54.2% (random 8.7%), error removed 62.7 -> 62.2 | d_hit -2.5 [-5.3, +1.5], d_removed -0.5 [-2.0, +0.5], halves -2.5/+0.2, storms better 21/46, rho 0.569->0.566
+2b A 36 h: hit 56.7 -> 56.9% (random 8.7%), error removed 62.7 -> 62.4 | d_hit +0.2 [-4.2, +4.7], d_removed -0.3 [-1.7, +0.9], halves -2.2/+0.4, storms better 24/46, rho 0.569->0.578
+2b B 36 h: hit 60.9 -> 63.3% (random 8.7%), error removed 63.8 -> 64.1 | d_hit +2.4 [-1.8, +4.1], d_removed +0.3 [-0.8, +1.2], halves -1.2/+0.8, storms better 27/46, rho 0.582->0.588
+2a A 24 h: hit 62.6 -> 59.3% (random 8.7%), error removed 63.9 -> 63.1 | d_hit -3.3 [-6.8, +2.2], d_removed -0.9 [-1.9, -0.0], halves -2.3/-0.3, storms better 21/46, rho 0.583->0.581
+2b A 24 h: hit 62.6 -> 61.9% (random 8.7%), error removed 63.9 -> 63.3 | d_hit -0.7 [-5.8, +3.7], d_removed -0.7 [-1.9, +0.3], halves -2.2/-0.1, storms better 24/46, rho 0.583->0.593
+2b B 24 h: hit 68.0 -> 64.4% (random 8.7%), error removed 65.5 -> 64.6 | d_hit -3.6 [-5.7, +1.5], d_removed -0.9 [-2.4, +0.3], halves -2.3/-0.3, storms better 27/46, rho 0.592->0.602
+2a A 18 h: hit 66.1 -> 63.4% (random 8.7%), error removed 65.0 -> 64.3 | d_hit -2.7 [-5.8, +1.7], d_removed -0.7 [-1.8, +0.4], halves -2.9/+0.2, storms better 19/46, rho 0.597->0.596
+2b A 18 h: hit 66.1 -> 64.7% (random 8.7%), error removed 65.0 -> 64.3 | d_hit -1.4 [-4.2, +2.2], d_removed -0.7 [-2.1, +0.4], halves -3.3/+0.3, storms better 20/46, rho 0.597->0.606
+2b B 18 h: hit 65.4 -> 65.1% (random 8.7%), error removed 66.3 -> 65.8 | d_hit -0.3 [-4.6, +3.7], d_removed -0.4 [-2.0, +0.9], halves -1.5/-0.1, storms better 24/46, rho 0.604->0.612
+2a A 12 h: hit 63.5 -> 62.1% (random 8.7%), error removed 65.6 -> 64.9 | d_hit -1.4 [-8.3, +6.0], d_removed -0.7 [-1.6, +0.2], halves -0.2/-0.9, storms better 22/46, rho 0.606->0.601
+2b A 12 h: hit 63.5 -> 62.3% (random 8.7%), error removed 65.6 -> 65.0 | d_hit -1.2 [-6.5, +3.6], d_removed -0.6 [-1.1, -0.1], halves -0.4/-0.7, storms better 20/46, rho 0.606->0.611
+2b B 12 h: hit 65.9 -> 63.1% (random 8.7%), error removed 66.7 -> 66.2 | d_hit -2.8 [-5.9, +3.6], d_removed -0.5 [-1.5, +0.6], halves -0.5/-0.5, storms better 20/46, rho 0.604->0.615
+2a A 9 h: hit 65.2 -> 62.4% (random 8.7%), error removed 66.2 -> 65.3 | d_hit -2.8 [-5.0, +4.0], d_removed -1.0 [-2.2, +0.2], halves -0.7/-1.1, storms better 22/46, rho 0.608->0.599
+2b A 9 h: hit 65.2 -> 63.5% (random 8.7%), error removed 66.2 -> 65.3 | d_hit -1.7 [-5.0, +3.2], d_removed -0.9 [-1.6, -0.2], halves -1.0/-0.9, storms better 17/46, rho 0.608->0.608
+2b B 9 h: hit 66.9 -> 64.6% (random 8.7%), error removed 67.3 -> 67.1 | d_hit -2.3 [-6.8, +5.0], d_removed -0.2 [-1.2, +1.1], halves +0.1/-0.3, storms better 22/46, rho 0.611->0.617
+2a A 6 h: hit 65.1 -> 63.5% (random 8.7%), error removed 66.1 -> 65.6 | d_hit -1.7 [-7.1, +6.6], d_removed -0.4 [-2.4, +1.3], halves +1.4/-1.1, storms better 20/46, rho 0.605->0.606
+2b A 6 h: hit 65.1 -> 63.5% (random 8.7%), error removed 66.1 -> 65.9 | d_hit -1.6 [-6.6, +6.1], d_removed -0.2 [-1.3, +0.9], halves +1.0/-0.6, storms better 20/46, rho 0.605->0.613
+2b B 6 h: hit 66.8 -> 64.7% (random 8.7%), error removed 67.1 -> 67.3 | d_hit -2.1 [-6.8, +3.2], d_removed +0.2 [-1.0, +1.9], halves +0.4/+0.1, storms better 24/46, rho 0.607->0.619
+2a A 3 h: hit 66.4 -> 62.4% (random 8.7%), error removed 66.3 -> 65.5 | d_hit -4.0 [-9.3, +2.2], d_removed -0.8 [-2.5, +0.5], halves -0.2/-1.1, storms better 17/46, rho 0.609->0.607
+2b A 3 h: hit 66.4 -> 62.4% (random 8.7%), error removed 66.3 -> 65.8 | d_hit -3.9 [-7.4, +1.4], d_removed -0.6 [-1.7, +0.3], halves -0.5/-0.6, storms better 19/46, rho 0.609->0.612
+2b B 3 h: hit 66.7 -> 65.3% (random 8.7%), error removed 67.7 -> 67.7 | d_hit -1.3 [-5.5, +4.2], d_removed -0.1 [-1.2, +1.1], halves -0.4/+0.1, storms better 20/46, rho 0.609->0.620
+2 stacked C 24 h: hit 69.8 -> 68.9% (random 8.7%), error removed 66.9 -> 67.0 | d_hit -1.0 [-3.5, +2.4], d_removed +0.1 [-0.6, +0.9], halves -0.0/+0.1, storms better 26/46, rho 0.637->0.642
+2 stacked C 12 h: hit 67.0 -> 69.7% (random 8.7%), error removed 68.5 -> 69.1 | d_hit +2.7 [-3.3, +6.1], d_removed +0.5 [+0.1, +1.1], halves +0.5/+0.5, storms better 33/46, rho 0.670->0.672 PASS
+2 stacked C 6 h: hit 70.7 -> 71.4% (random 8.7%), error removed 70.5 -> 70.6 | d_hit +0.6 [-3.6, +4.2], d_removed +0.1 [-1.1, +1.0], halves -1.4/+0.6, storms better 21/46, rho 0.694->0.697
+2 stacked C 3 h: hit 71.8 -> 71.3% (random 8.7%), error removed 70.3 -> 71.1 | d_hit -0.6 [-5.3, +3.3], d_removed +0.8 [-0.6, +2.1], halves -1.0/+1.4, storms better 20/46, rho 0.703->0.704
+fix 2 done in 2.8 min

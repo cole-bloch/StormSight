@@ -1,0 +1,15 @@
+B_gust: 13 s
+[Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
+[Parallel(n_jobs=8)]: Done   2 tasks      | elapsed:  1.5min
+[Parallel(n_jobs=8)]: Done  41 out of  46 | elapsed:  5.8min remaining:   42.4s
+[Parallel(n_jobs=8)]: Done  46 out of  46 | elapsed:  5.8min finished
+nested B_gust: 364 s
+surprises L12_gust: 47 prediction sets, 1 s
+M L12_gust: 10 s
+M L12_gust placebo: 8 s
+M L12_gust: 19 s 
+B_gust vs B L12  E: hit 64.7 -> 66.9% (random 8.5%), err removed 67.3 -> 69.2 (d +1.90 [-0.24, +5.19]), d_hit +2.2, halves +0.56/+2.32, storms better 22/46, placebo +nan [+nan, +nan]
+M_gust vs B_gust L12  E: hit 66.9 -> 66.9% (random 8.5%), err removed 69.2 -> 69.1 (d -0.10 [-0.61, +0.29]), d_hit -0.0, halves -0.52/+0.04, storms better 26/46, placebo -0.05 [-0.72, +0.49]
+B_gust vs B L12 En: hit 68.2 -> 60.1% (random 6.9%), err removed 69.1 -> 72.0 (d +2.89 [-0.01, +7.64]), d_hit -8.2, halves +0.51/+3.71, storms better 18/36, placebo +nan [+nan, +nan]
+M_gust vs B_gust L12 En: hit 60.1 -> 61.4% (random 6.9%), err removed 72.0 -> 71.9 (d -0.09 [-0.32, +0.20]), d_hit +1.4, halves -0.20/-0.05, storms better 17/36, placebo -0.30 [-1.31, +0.56]
+total 388 s

@@ -1,0 +1,8 @@
+B 3 h real track, gusts filled: hit 66.6% weighted (random 8.7%), error removed 69% | unweighted hit 66.9% (random 16.5%), rho 0.6139, AUC 0.907 [10567 pairs, 1739 severe, 46 storms]  (9 s)
+nested done (254 s)
+C L3 ceiling gusts filled: 46 splits, 8 s
+C 3 h real track, gusts filled: hit 70.0% weighted (random 8.7%), error removed 72% | unweighted hit 71.6% (random 16.5%), rho 0.7116, AUC 0.921 [10567 pairs, 1739 severe, 46 storms]  (263 s)
+B 3 h real track, as before: hit 65.7% weighted (random 8.7%), error removed 68% | unweighted hit 66.1% (random 16.5%), rho 0.6115, AUC 0.901 [10567 pairs, 1739 severe, 46 storms]  (6 s)
+nested done (253 s)
+C L3 ceiling as before: 46 splits, 9 s
+C 3 h real track, as before: hit 72.6% weighted (random 8.7%), error removed 71% | unweighted hit 70.7% (random 16.5%), rho 0.7076, AUC 0.916 [10567 pairs, 1739 severe, 46 storms]  (261 s)

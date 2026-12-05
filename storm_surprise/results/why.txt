@@ -1,0 +1,11 @@
+in-sample best beta (update log10(pred) += beta * S, k = 0) on E_L pairs with passed counties
+lead  S    | dens-wtd MAE  unwtd MAE  unwtd log-MAE | storm-level r(S, log err): unwtd  dens-wtd | mean log10 err of B (dens-wtd)
+ 24h S0 |         -0.5       -0.1           -0.0 |                          -0.14    -0.05 | +0.16
+ 24h S1 |         -0.4       -0.1           -0.1 |                          +0.02    +0.03 | +0.16
+ 24h S2 |         -0.4       -0.0           -0.0 |                          +0.02    +0.11 | +0.16
+ 12h S0 |         -0.0       -0.0           -0.0 |                          +0.12    +0.24 | +0.02
+ 12h S1 |         -0.1       -0.2           -0.0 |                          +0.28    +0.28 | +0.02
+ 12h S2 |         -0.0       -0.0           -0.0 |                          +0.28    +0.36 | +0.02
+  6h S0 |         -0.0       -0.1           +0.1 |                          -0.04    +0.05 | +0.01
+  6h S1 |         +0.2       -0.1           -0.0 |                          +0.24    +0.24 | +0.01
+  6h S2 |         -0.1       -0.2           -0.0 |                          +0.11    +0.18 | +0.01

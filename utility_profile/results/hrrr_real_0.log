@@ -1,0 +1,28 @@
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180914/conus/hrrr.t07z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180914/conus/hrrr.t07z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180914/conus/hrrr.t07z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180915/conus/hrrr.t03z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180915/conus/hrrr.t03z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180915/conus/hrrr.t03z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180915/conus/hrrr.t03z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20180915/conus/hrrr.t03z.wrfsfcf01.grib2')). Trying the next source.
+[6/16] AL062018: 118/121 hours, 4.1 min elapsed
+[7/16] AL062024: 121/121 hours, 6.3 min elapsed
+[8/16] AL082021: 121/121 hours, 8.4 min elapsed
+[9/16] AL092020: 121/121 hours, 10.0 min elapsed
+[10/16] AL092023: 121/121 hours, 11.6 min elapsed
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170909/conus/hrrr.t19z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170909/conus/hrrr.t19z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170909/conus/hrrr.t19z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170909/conus/hrrr.t19z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170909/conus/hrrr.t19z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170912/conus/hrrr.t09z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170912/conus/hrrr.t09z.wrfsfcf01.grib2')). Trying the next source.
+Herbie could not check the GRIB file at source 'azure' (HTTPError('429 Client Error: Too Many Requests for url: https://planetarycomputer.microsoft.com/api/sas/v1/sign?href=https://noaahrrr.blob.core.windows.net/hrrr/hrrr.20170914/conus/hrrr.t09z.wrfsfcf01.grib2')). Trying the next source.
+[11/16] AL112017: 118/121 hours, 15.4 min elapsed
+[12/16] AL132021: 121/121 hours, 18.5 min elapsed
+[13/16] AL142021: 121/121 hours, 20.4 min elapsed
+[14/16] AL162023: 121/121 hours, 23.4 min elapsed
+[15/16] AL222020: 121/121 hours, 27.0 min elapsed
+[16/16] AL292020: 120/121 hours, 32.0 min elapsed
+HRRR real weather done: 32.0 min

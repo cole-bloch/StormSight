@@ -1,0 +1,21 @@
+train on 10 storms (rep 0): hit 56.7% weighted (random 8.7%), error removed 62% | unweighted hit 52.7% (random 16.5%), rho 0.5475, AUC 0.833 [10567 pairs, 1739 severe, 46 storms]
+train on 10 storms (rep 1): hit 61.8% weighted (random 8.7%), error removed 64% | unweighted hit 57.2% (random 16.5%), rho 0.5633, AUC 0.863 [10567 pairs, 1739 severe, 46 storms]
+train on 10 storms (rep 2): hit 55.1% weighted (random 8.7%), error removed 63% | unweighted hit 56.4% (random 16.5%), rho 0.5715, AUC 0.865 [10567 pairs, 1739 severe, 46 storms]
+train on 20 storms (rep 0): hit 64.6% weighted (random 8.7%), error removed 64% | unweighted hit 57.4% (random 16.5%), rho 0.5855, AUC 0.866 [10567 pairs, 1739 severe, 46 storms]
+train on 20 storms (rep 1): hit 61.2% weighted (random 8.7%), error removed 64% | unweighted hit 59.3% (random 16.5%), rho 0.5919, AUC 0.880 [10567 pairs, 1739 severe, 46 storms]
+train on 20 storms (rep 2): hit 61.7% weighted (random 8.7%), error removed 65% | unweighted hit 60.5% (random 16.5%), rho 0.5941, AUC 0.874 [10567 pairs, 1739 severe, 46 storms]
+train on 30 storms (rep 0): hit 59.0% weighted (random 8.7%), error removed 65% | unweighted hit 60.4% (random 16.5%), rho 0.5880, AUC 0.876 [10567 pairs, 1739 severe, 46 storms]
+train on 30 storms (rep 1): hit 62.8% weighted (random 8.7%), error removed 65% | unweighted hit 62.9% (random 16.5%), rho 0.5862, AUC 0.886 [10567 pairs, 1739 severe, 46 storms]
+train on 30 storms (rep 2): hit 61.9% weighted (random 8.7%), error removed 64% | unweighted hit 58.5% (random 16.5%), rho 0.5901, AUC 0.876 [10567 pairs, 1739 severe, 46 storms]
+train on 40 storms (rep 0): hit 65.7% weighted (random 8.7%), error removed 65% | unweighted hit 63.3% (random 16.5%), rho 0.6013, AUC 0.889 [10567 pairs, 1739 severe, 46 storms]
+train on 40 storms (rep 1): hit 65.1% weighted (random 8.7%), error removed 65% | unweighted hit 62.5% (random 16.5%), rho 0.5978, AUC 0.885 [10567 pairs, 1739 severe, 46 storms]
+train on 40 storms (rep 2): hit 62.1% weighted (random 8.7%), error removed 65% | unweighted hit 62.9% (random 16.5%), rho 0.6030, AUC 0.896 [10567 pairs, 1739 severe, 46 storms]
+train on 45 storms (rep 0): hit 63.5% weighted (random 8.7%), error removed 66% | unweighted hit 63.1% (random 16.5%), rho 0.6063, AUC 0.896 [10567 pairs, 1739 severe, 46 storms]
+             hit_w      removed_w      hit_u       rho     
+              mean  std      mean  std  mean  std mean  std
+train_storms                                               
+10            57.9  3.5      63.0  0.9  55.4  2.4  0.6  0.0
+20            62.5  1.8      64.3  0.9  59.1  1.6  0.6  0.0
+30            61.2  2.0      64.6  0.5  60.6  2.2  0.6  0.0
+40            64.3  1.9      65.3  0.1  62.9  0.4  0.6  0.0
+45            63.5  NaN      65.6  NaN  63.1  NaN  0.6  NaN

@@ -1,0 +1,15 @@
+1360 stations within 100 km of a county, 1360 requests
+[700/1360] NC (5 s)
+[800/1360] NY (442 s)
+[900/1360] PA (1214 s)
+Traceback (most recent call last):
+  File "/Users/cole/milestone_1_stat4243/utility_profile/iem_weather.py", line 136, in <module>
+    w = w[w.n_st > 0]
+    ^^^^^^^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/utility_profile/iem_weather.py", line 92, in download
+    ("year1", 2014), ("month1", 1), ("day1", 1), ("year2", 2025), ("month2", 12), ("day2", 31),
+             ^^^^^^^^^^^^
+  File "/Users/cole/milestone_1_stat4243/utility_profile/iem_weather.py", line 73, in _get
+    except requests.exceptions.RequestException:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: IEM failed: [('network', 'SC_ASOS'), ('stations', 'SMS'), ('var', 'max_wind_speed_kts')]

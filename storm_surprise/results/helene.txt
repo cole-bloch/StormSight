@@ -1,0 +1,15 @@
+Helene (AL092024), North Carolina, fair set E_L (no outage yet at forecast time)
+S1/S2 = median storm surprise over these pairs (log10 observed/predicted in passed counties; 0 = as predicted)
+ L variant  pairs  with_passed  S1  S2   mae  mae_w  mean_pred  mean_y  severe
+24       B     22            0 0.0 0.0 0.347  0.269      0.169   0.495      15
+24      U0     22            0 0.0 0.0 0.347  0.269      0.169   0.495      15
+24      U1     22            0 0.0 0.0 0.347  0.269      0.169   0.495      15
+24      U2     22            0 0.0 0.0 0.347  0.269      0.169   0.495      15
+24       M     22            0 0.0 0.0 0.342  0.269      0.174   0.495      15
+24      Mn     22            0 0.0 0.0 0.333  0.256      0.195   0.495      15
+12       B     15            0 0.0 0.0 0.354  0.274      0.143   0.495      10
+12      U0     15            0 0.0 0.0 0.354  0.274      0.143   0.495      10
+12      U1     15            0 0.0 0.0 0.354  0.274      0.143   0.495      10
+12      U2     15            0 0.0 0.0 0.354  0.274      0.143   0.495      10
+12       M     15            0 0.0 0.0 0.384  0.300      0.111   0.495      10
+12      Mn     15            0 0.0 0.0 0.375  0.297      0.120   0.495      10

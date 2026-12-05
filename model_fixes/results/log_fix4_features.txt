@@ -1,0 +1,4 @@
+L24: coverage {'as_gmax50': 0.969, 'as_gmax100': 0.994, 'as_h34': 1.0, 'as_surprise': 0.305}, 18 s
+L12: coverage {'as_gmax50': 0.974, 'as_gmax100': 1.0, 'as_h34': 1.0, 'as_surprise': 0.444}, 18 s
+L6: coverage {'as_gmax50': 0.974, 'as_gmax100': 1.0, 'as_h34': 1.0, 'as_surprise': 0.54}, 19 s
+L3: coverage {'as_gmax50': 0.975, 'as_gmax100': 1.0, 'as_h34': 1.0, 'as_surprise': 0.575}, 19 s
