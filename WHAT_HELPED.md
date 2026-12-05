@@ -68,8 +68,12 @@ is a true forecast.
 
 ## Checks (not changes to the model)
 
-- **Overfitting:** none found. Predicting each storm using only earlier storms costs 1–2 points. Real-time numbers:
-  56% at 36 h before landfall, 65% at 3 h per county.
+- **Overfitting:** none found (`model_fixes/overfit.py`, `sibling_test.py`, `overfit_12h.py`).
+  - **Train on 2016–21 only, test on 2022–25:** the headline B 12 h scores 73.3% hit vs 68.9% for LOSO on the same
+    12 storms. Error removed changes by +1.1 (95% range −1.8 to +4.8). No drop.
+  - **Real-time** (each storm predicted without the later storms of the same year): B 12 h gets 65.1% hit and 67.6%
+    error removed (−1.4 / −0.5 vs LOSO). This is the strictest version of the headline.
+  - Earlier real-time checks: 56% at 36 h before landfall, 65% at 3 h per county.
 - **Baselines** (36 h before landfall, hit rate; ours is about 57%):
 
   | Baseline | Hit rate |
