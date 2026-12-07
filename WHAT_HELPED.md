@@ -121,11 +121,12 @@ is a true forecast.
   against 66.0% / 68.1% (+1.7, range +0.1 to +3.3), positive on all 11 tables and splits checked, and it recovers
   72% / 66% / 84% of the wind-zone step instead of 58% / 52% / 66%. Small and consistent; not yet adopted as the
   model to quote.
-- **Home-made pipeline (`homemade/`):** our own storm forecast (satellite network + U-Net + everyday global weather
-  models, a path 6 to 72 h ahead, 200 simulated paths) in place of NOAA's hurricane forecast. A 12 h, 46 storms:
-  69.0% error removed / 70.5% hit against 68.5% / 67.4% for the NOAA-fed model (+0.5, range −0.8 to +2.1): a tie.
-  Weather only: 65.0% / 61.3%. Leak checks, real-time split and a stricter clock give the same picture. The U-Net
-  and Monte Carlo add nothing measurable on their own; the path does (+4.1 over weather only).
+- **Home-made pipeline (`homemade/`):** our own storm forecast (satellite network + boundary-tracker U-Net + everyday
+  global weather models, a path 6 to 72 h ahead, 200 simulated paths) in place of NOAA's hurricane forecast, plus the
+  county U-Net's land measures in the outage model. A 12 h, 46 storms: 69.3% error removed / 71.2% hit against 68.5% /
+  67.4% for the NOAA-fed model (+0.8, range −0.6 to +2.4): a tie. Weather only: 65.0% / 61.3%. Leak checks, real-time
+  split, a stricter clock and B 12 h give the same picture. The path is what helps (+4.1 over weather only); the
+  county U-Net adds +0.25 (−0.02 to +0.55); the boundary tracker and Monte Carlo add nothing measurable on their own.
 - **Comparison with NHC's county outage model** (Westin Boyd et al., 2025, poster). It reports R² 0.739, but the
   test split isn't stated. Our 12 h model's R² is 0.46, or 0.49 on the 2020–24 storms. Each of our storms is scored
   by a model that never saw it.

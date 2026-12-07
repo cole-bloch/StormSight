@@ -28,6 +28,18 @@ FOUR = FINAL["mean of four"]
 NHC = ["rc_vmax_now_kt", "rc_pmin_now_mb", "rc_lead_h", "rc_notice_h", "rc_p34", "rc_p50", "rc_p64"]
 GEO = ["own_dist_km", "own_signed_km", "own_speed_kmh", "own_vmax_near", "own_track_vmax"]
 NOW, CHANCE = ["o_vmax_now", "o_mslp_now"], ["o_p34", "o_p50", "o_p64", "o_spread_km"]
+# county U-Net (cnn/train_pretext.py): land cover and tree height mapped from Sentinel-2 tiles photographed before each
+# county's first storm, summarised per county by cnn/land_features.py --stage tiles
+LAND = [f"land_u_{c}" for c in ("tree_frac", "tree_h", "tall_frac", "built_frac", "built_near_tree", "built_near_tall",
+                                "trees_near_built", "water_frac", "crop_frac")]
+OURS, OURS_LAND = "+ our own wind chances", "+ county U-Net land measures (final)"
+NOAA_ROW, NOAA_LAND = "NOAA's hurricane forecast (recommended model)", "NOAA's hurricane forecast + county U-Net land measures"
+
+
+def county_land():
+    t = pd.read_parquet(ROOT / "data/processed/cnn/land_tiles.parquet")
+    u = [c.replace("land_", "") for c in LAND]
+    return t[t.u_valid > 0.5].groupby("fips")[u].mean().add_prefix("land_").reset_index()
 
 
 def run(d, Z, tracks, table, extra=(), mode="own"):
@@ -78,6 +90,8 @@ def main(variant="final", lead=12):
                 if sid in tk:
                     tk[sid] = tk[sid][:, k]
     d = d[keep].reset_index(drop=True)
+    d = d.merge(county_land(), on="fips", how="left", validate="many_to_one")
+    assert len(d) == int(keep.sum()) and d[LAND[0]].notna().all()
     print(f"{variant}: {d.storm_id.nunique()} storms, {len(d)} pairs; our forecast made {d.groupby('storm_id').own_h_before_landfall.first().median():.0f} h "
           f"before landfall (median); weather inputs' time vs ours: {((pd.to_datetime(d.syn) - d.own_t0).dt.total_seconds() / 3600).groupby(d.storm_id).first().describe()[['min', '50%', 'max']].round(1).to_dict()}", flush=True)
     du = d.assign(issued=d.own_t0 + pd.Timedelta(hours=uf.GAP_H), rc_dist_km=d.own_dist_km)
@@ -98,21 +112,25 @@ def main(variant="final", lead=12):
     if full:
         P["our path, Monte Carlo (200 paths)"] = run(d, Z, tracks_own, T + "_mc", NOW)
     # the pipeline's final form (fixed on 2026-12-07 before the 46-storm runs): Monte Carlo + our own wind chances
-    P["+ our own wind chances"] = run(d, Z, tracks_own, T + "_mc", NOW + CHANCE)
+    P[OURS] = run(d, Z, tracks_own, T + "_mc", NOW + CHANCE)
+    # added on 2026-12-07 after the first results: the county U-Net's land measures on top of the form above
+    P[OURS_LAND] = run(d, Z, tracks_own, T + "_mc", NOW + CHANCE + LAND)
     if full:
         P["+ U-Net outlines"] = run(d, Z, tracks_own, T + "_mc", NOW + CHANCE + U)
         P["+ satellite hidden layer (24 units)"] = run(d, Z, tracks_own, T + "_mc", NOW + CHANCE + LZ)
         P["+ satellite hidden layer (8 components)"] = run(d, Z, tracks_own, T + "_mc", NOW + CHANCE + LP)
         P["single path + wind chances + U-Net outlines"] = run(d, Z, {}, T + "_single", NOW + CHANCE + U)
-    P["NOAA's hurricane forecast (recommended model)"] = run(d_noaa, Z, tn, f"hm2_all{d.storm_id.nunique()}{sfx}_noaa", mode="noaa")
-    base, top = P["weather only (no storm information)"], P["NOAA's hurricane forecast (recommended model)"]
+    P[NOAA_ROW] = run(d_noaa, Z, tn, f"hm2_all{d.storm_id.nunique()}{sfx}_noaa", mode="noaa")
+    P[NOAA_LAND] = run(d_noaa, Z, tn, f"hm2_all{d.storm_id.nunique()}{sfx}_noaa", LAND, mode="noaa")
+    base, top, top_land = P["weather only (no storm information)"], P[NOAA_ROW], P[NOAA_LAND]
     rows = []
     print(f"simple guess MAE {100 * np.average(np.abs(sc.naive - sc.y), weights=sc.w):.2f} (equal {100 * np.abs(sc.naive - sc.y).mean():.2f})")
     for k, p in P.items():
-        vb, vt = sc.versus(p, base), sc.versus(p, top)
+        vb, vt, vl = sc.versus(p, base), sc.versus(p, top), sc.versus(p, top_land)
         r = dict(variant=variant, lead=lead, model=k, storms=d.storm_id.nunique(), mae_w=100 * np.average(np.abs(p - sc.y), weights=sc.w),
                  mae_u=100 * np.abs(p - sc.y).mean(), **sc.full(p),
-                 **{f"vs_weather_{a}": b for a, b in vb.items()}, **{f"vs_noaa_{a}": b for a, b in vt.items()})
+                 **{f"vs_weather_{a}": b for a, b in vb.items()}, **{f"vs_noaa_{a}": b for a, b in vt.items()},
+                 **{f"vs_noaa_land_{a}": b for a, b in vl.items()})
         rows.append(r)
         print(f"{k:46s} MAE {r['mae_w']:.2f} (equal {r['mae_u']:.2f})  hit {r['hit_w']:.1f}  removed {r['removed_w']:.2f}  "
               f"vs weather {vb['d_removed_w']:+.2f} [{vb['d_removed_w_lo']:+.2f}, {vb['d_removed_w_hi']:+.2f}] hit {vb['d_hit_w']:+.1f} "

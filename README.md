@@ -1,5 +1,37 @@
 # STAT 4243 — Hurricane power-outage prediction
 
+## The final pipeline (December 2026)
+
+County-level power outages forecast with **our own hurricane forecast in place of NOAA's**. Full write-up:
+`homemade/REPORT.md`; two-page summary: `homemade/StormSight_homemade_pipeline.pdf`.
+
+| Step | Folder | What it is |
+|---|---|---|
+| 1. Satellite network (CNN) | `satellite/` | Reads storm position, peak wind, pressure and wind radii from satellite pictures |
+| 2. Boundary tracker (U-Net) | `boundary/` | Draws the cloud shield and the 34 / 50 / 64 kt wind boundaries |
+| 3. Our storm forecast | `satellite/forecast.py`, `homemade/paths.py`, `homemade/build.py` | Boosted trees: path, wind and radii 6 to 72 h ahead; 200 simulated paths; our own wind chances |
+| 4. Outage model | `best_model/`, `homemade/run.py` | Average of four XGBoost models: share of customers out per county |
+| 5. County U-Net | `cnn/` | Maps trees, tree height and buildings from Sentinel-2; nine land measures per county for step 4 |
+
+Result at 12 h before landfall (46 storms, each forecast by models that never saw it): ours removes 69.3% of the
+error of a simple guess with a 71.2% hit rate; the same outage model fed NOAA's hurricane forecast gets 68.5% and
+67.4%. The difference is inside its 95% range, so it is a tie.
+
+**Comparison models and records** (kept for the paper):
+
+| What | Where |
+|---|---|
+| Ours against the NOAA-fed model, every setting, one table | `homemade/results/final_comparison.csv` |
+| Predictions of every row for each storm-county pair, NOAA-fed model included | `homemade/results/pred2_*.parquet` |
+| NOAA-fed recommended outage model and the search behind it | `best_model/REPORT.md`, `best_model/results/` |
+| Other versions of our forecast (pictures only, fewer weather models, with NOAA's hurricane models, strict clock) | `homemade/REPORT.md` |
+| Boundary-tracker outlines given straight to the outage model (Cole's PLAN.md tests) | `unet_features/REPORT.md` |
+| Wind-zone step (CATE, 34 / 50 / 64 kt) and stability check | `cate/`, `pcs/` |
+| Earlier XGBoost work: short leads, fixes, storm surprise, utility profiles | `WHAT_HELPED.md` and the folders it names |
+| Milestone material | `milestone1.ipynb`, `milestone2/`, `m2/`, `Cole_Milestone_2/`, `M3/`, `paper/` |
+
+PyTorch and XGBoost must not be loaded in the same Python process on this machine; every script loads only one.
+
 ## Start here: what to download after cloning
 
 The repository holds the code, the reports, the small result tables and the five trained boundary-tracker

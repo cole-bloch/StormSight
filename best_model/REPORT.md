@@ -115,7 +115,7 @@ simulates 200 paths, and covers all 46 storms.
 | Storm information (A 12 h, 46 storms) | Error (per 100 customers) | Error removed | Hit rate | vs NOAA (95% range) |
 |---|---|---|---|---|
 | None (weather and county data only) | 4.30 | 65.0% | 61.3% | −3.5 (−5.6 to −1.5) |
-| **Ours: satellite network + U-Net + our forecast** | **3.81** | **69.0%** | **70.5%** | +0.5 (−0.8 to +2.1) |
+| **Ours: satellite network + boundary tracker + our forecast + county U-Net** | **3.78** | **69.3%** | **71.2%** | +0.8 (−0.6 to +2.4) |
 | NOAA's hurricane forecast (recommended model) | 3.87 | 68.5% | 67.4% | |
 
 - No NOAA hurricane forecast or hurricane model is used. The result is a tie with the NOAA-fed model, at every lead

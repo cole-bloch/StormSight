@@ -49,7 +49,7 @@ def main(variant="pictures_global_unet"):
     P = {"weather only": R.run(d, Z, {}, A, mode="weather"),
          "weather only + county U-Net land measures": R.run(d, Z, {}, A, L, mode="weather"),
          "ours (final)": R.run(d, Z, tracks_own, T + "_mc", R.NOW + R.CHANCE),
-         "ours + county U-Net land measures": R.run(d, Z, tracks_own, T + "_mc", R.NOW + R.CHANCE + L),
+         "ours (final) + county U-Net land measures": R.run(d, Z, tracks_own, T + "_mc", R.NOW + R.CHANCE + L),
          "NOAA's hurricane forecast": R.run(d_noaa, Z, tracks_noaa, A + "_noaa", mode="noaa"),
          "NOAA's hurricane forecast + county U-Net land measures": R.run(d_noaa, Z, tracks_noaa, A + "_noaa", L, mode="noaa")}
     rows = []

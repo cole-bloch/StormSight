@@ -15,7 +15,7 @@ import paper_style as ps  # noqa: E402
 
 ps.apply()
 ROWS = [("NOAA's hurricane forecast (recommended model)", "NOAA's hurricane forecast", ps.ORANGE, "s"),
-        ("+ our own wind chances", "Ours (no NOAA hurricane forecast)", ps.BLUE, "o"),
+        ("+ county U-Net land measures (final)", "Ours (no NOAA hurricane forecast)", ps.BLUE, "o"),
         ("weather only (no storm information)", "Weather and county data only", ps.AQUA, "^")]
 
 
