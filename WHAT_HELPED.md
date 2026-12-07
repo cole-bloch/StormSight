@@ -1,8 +1,10 @@
 # What helped and what didn't (Dec 3–5, 2026)
 
 These notes cover four rounds of work on the best XGBoost (Anthony's `outage/best_xgboost.py`):
-`short_lead/`, `model_fixes/`, `storm_surprise/` and `utility_profile/`. Each folder has its own `REPORT.md` with
-the details.
+`short_lead/`, `model_fixes/`, `storm_surprise/` and `utility_profile/`, plus three later ones (Dec 5–6):
+`unet_features/`, `cate/` and `pcs/`. Each folder has its own `REPORT.md` with the details. The later three were
+run on tables rebuilt on Anthony's machine, where the 12 h headline scores 65.95% / 67.75% instead of 66.51% /
+68.09% (see `unet_features/REPORT.md`); their comparisons are paired against that run.
 
 **How everything is scored:**
 - Each storm is predicted by a model trained only on the other 45 storms (46 storms, 10,567 county-storm pairs).
@@ -65,6 +67,7 @@ is a true forecast.
 | Storm-surprise redo ("Tampa got 80%, raise South Carolina"): 5 versions × 4 leads | storm_surprise | Simple updates **hurt** (−0.7 to −2.6 error removed). Putting it in as inputs: about 0. One storm (Sally) flips the fitted direction. |
 | Utility / county weather profiles (how each utility does on windy or rainy days): 9 versions | utility_profile | −0.1 to −0.5 error removed. Anthony's outage-history inputs already carry this. |
 | Better 80% ranges for severe counties | utility_profile | Coverage of severe counties fell 5.6–8.5 points, so the ranges were removed |
+| Anthony's U-Net storm outlines as inputs (ring sizes, county position inside the rings): add test | unet_features | −0.4 error removed (95% range −1.4 to +0.8), −2.2 hit at 12 h. Lower hit with all 10 seeds tried. Another storm's outlines did the same. Not kept, even under the looser "do no harm" rule. |
 
 ## Checks (not changes to the model)
 
@@ -94,6 +97,17 @@ is a true forecast.
   | Real path + real weather | 72.7% |
 
   What's left is local weather that the forecasts can't see.
+- **Swap test** (`unet_features/`): removing NHC's five "storm right now" inputs (current wind, pressure, 34/50/64 kt
+  probabilities) does not hurt the 12 h model (+0.3 error removed, 95% range −0.8 to +1.6). So there was nothing for
+  the U-Net outlines to replace; with them swapped in, the model scores 67.7% error removed and 62.6% hit. NOAA's
+  own recorded rings add nothing clear either (+0.3, −0.9 to +1.7).
+- **Wind-zone step (CATE score, `cate/`):** counties inside NOAA's 34 / 50 / 64 kt zones really have 9.5 / 26.3 /
+  66.7 more customers out per 100 than counties outside. The 12 h model forecasts 57% / 50% / 62% of that step. It
+  flattens the step most in dense and coastal counties, and more at longer leads (22% / 19% / 27% at 72 h).
+- **Stability to our own choices (`pcs/`, after Yu & Kumbier 2020):** 45 of 48 one-at-a-time changes (seeds,
+  settings, target, tracks, row order, training storms, learner) predict about as well as the headline. Error
+  removed stays within 67.3–68.2% across seeds and settings. **Hit rate moves 2–3 points with the seed alone**, so
+  small hit-rate changes from one run are noise.
 - **Reported ranges:** the 80% ranges (`model_fixes` fix 6) cover 79.6% of counties overall but only 49–64% of
   severe counties.
 
@@ -101,7 +115,17 @@ is a true forecast.
 
 - **Label audit:** about 34 severe labels rest on a single 15-minute reading. EAGLE-I under-reports some states
   compared with DOE.
-- **Causal / CATE:** parked for later.
+- **Logit target, and an average of four models (`best_model/`):** tested properly (5 seeds, about 70 variants,
+  finalists fixed before the other tables were run). Plain logit: +1.3 error removed at 12 h (−0.7 to +3.4), but −2.8
+  on the forward test. The plain average of the headline and three logit versions: 68.9% hit / 69.7% error removed
+  against 66.0% / 68.1% (+1.7, range +0.1 to +3.3), positive on all 11 tables and splits checked, and it recovers
+  72% / 66% / 84% of the wind-zone step instead of 58% / 52% / 66%. Small and consistent; not yet adopted as the
+  model to quote.
+- **Home-made pipeline (`homemade/`):** our own storm forecast (satellite network + U-Net + everyday global weather
+  models, a path 6 to 72 h ahead, 200 simulated paths) in place of NOAA's hurricane forecast. A 12 h, 46 storms:
+  69.0% error removed / 70.5% hit against 68.5% / 67.4% for the NOAA-fed model (+0.5, range −0.8 to +2.1): a tie.
+  Weather only: 65.0% / 61.3%. Leak checks, real-time split and a stricter clock give the same picture. The U-Net
+  and Monte Carlo add nothing measurable on their own; the path does (+4.1 over weather only).
 - **Comparison with NHC's county outage model** (Westin Boyd et al., 2025, poster). It reports R² 0.739, but the
   test split isn't stated. Our 12 h model's R² is 0.46, or 0.49 on the 2020–24 storms. Each of our storms is scored
   by a model that never saw it.
