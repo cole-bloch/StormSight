@@ -1,0 +1,11 @@
+measure,cases,network,simple model,network minus simple
+position error (km),2999,59.61112280615464,,
+peak wind error (kt),3162,7.686773085235288,8.973807613512909,"-1.29 [-1.80, -0.78], better in 65% of 156 storms"
+"  peak wind error, depression (<34 kt)",518,5.122908956708315,8.744036111350537,"-3.62 [-4.56, -2.68], better in 80% of 119 storms"
+"  peak wind error, tropical storm (34-63)",1708,7.217212103006954,7.384867784908517,"-0.17 [-0.91, +0.48], better in 44% of 149 storms"
+"  peak wind error, hurricane cat 1-2 (64-95)",650,12.891053005199376,13.957353089947393,"-1.07 [-2.41, +0.29], better in 64% of 66 storms"
+"  peak wind error, major hurricane (96+)",286,15.217536736655344,18.180145890523978,"-2.96 [-5.12, -1.04], better in 80% of 30 storms"
+central pressure error (mb),3162,5.049832216125329,6.440287262562895,"-1.39 [-1.91, -0.91], better in 75% of 156 storms"
+34-kt radius error (nm),3162,31.823673810855464,33.921383817162145,"-2.10 [-3.61, -0.58], better in 64% of 156 storms"
+50-kt radius error (nm),3162,8.668474245479366,10.201272848874565,"-1.53 [-2.06, -1.04], better in 74% of 156 storms"
+64-kt radius error (nm),3162,3.400192274397247,3.610855988134823,"-0.21 [-0.41, -0.01], better in 70% of 156 storms"

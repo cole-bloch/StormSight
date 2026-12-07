@@ -91,5 +91,6 @@ def samples():
     return df
 
 
-def crop_path(sid, t):
-    return CROPS / f"{sid}_{t:%Y%m%d%H}.npz"
+def crop_path(sid, t, prev=False):
+    """The picture of a sample; prev=True is the picture of the same place 3 hours earlier."""
+    return CROPS / f"{sid}_{t:%Y%m%d%H}{'_prev' if prev else ''}.npz"

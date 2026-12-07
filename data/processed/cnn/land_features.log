@@ -1,0 +1,20 @@
+24/13416 tiles
+1224/13416 tiles
+2424/13416 tiles
+3624/13416 tiles
+4824/13416 tiles
+6024/13416 tiles
+7224/13416 tiles
+8424/13416 tiles
+9624/13416 tiles
+10824/13416 tiles
+12024/13416 tiles
+13224/13416 tiles
+13416 tiles -> /Users/anthony/StormSight/data/processed/cnn/land_tiles.parquet
+Traceback (most recent call last):
+  File "/Users/anthony/StormSight/cnn/land_features.py", line 244, in <module>
+    stage_tiles() if a.stage == "tiles" else stage_eval()
+                                             ~~~~~~~~~~^^
+  File "/Users/anthony/StormSight/cnn/land_features.py", line 201, in stage_eval
+    from evaluate import boot_diff, feature_sets, load_extras, run_fold
+ModuleNotFoundError: No module named 'evaluate'

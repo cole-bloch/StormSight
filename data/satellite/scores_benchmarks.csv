@@ -1,0 +1,13 @@
+benchmark,cases,measure,fixes,storms,benchmark error,network error,network minus benchmark
+ADT (automatic),all,peak wind (kt),4842,149,8.713720303049914,7.588186886806519,"-1.13 [-1.87, -0.40], better in 60% of 149 storms"
+ADT (automatic),all,position (km),5208,152,27.436660654361546,55.32807780194765,"+27.89 [+23.39, +32.63], better in 6% of 152 storms"
+"Dvorak (analyst), SAB",all,peak wind (kt),2489,138,7.419696119234499,8.113869292246873,"+0.69 [-0.13, +1.53], better in 40% of 138 storms"
+"Dvorak (analyst), SAB",all,position (km),2602,139,31.350697415768018,57.71473391015516,"+26.36 [+22.03, +30.68], better in 6% of 139 storms"
+"Dvorak (analyst), TAFB",all,peak wind (kt),2879,156,6.079866608406568,7.6094635310987515,"+1.53 [+0.85, +2.22], better in 29% of 156 storms"
+"Dvorak (analyst), TAFB",all,position (km),6000,156,39.54515823436186,56.27427093824503,"+16.73 [+8.13, +24.37], better in 13% of 156 storms"
+ADT (automatic),aircraft,peak wind (kt),3305,91,9.558840859401371,8.520908008971285,"-1.04 [-2.01, -0.10], better in 62% of 91 storms"
+ADT (automatic),aircraft,position (km),3652,91,25.782935920578502,49.22429479825742,"+23.44 [+19.16, +28.43], better in 7% of 91 storms"
+"Dvorak (analyst), SAB",aircraft,peak wind (kt),1767,84,7.767523868344623,8.990633594400379,"+1.22 [+0.10, +2.35], better in 35% of 84 storms"
+"Dvorak (analyst), SAB",aircraft,position (km),1862,85,31.177018330753242,52.20042906559335,"+21.02 [+16.46, +25.69], better in 7% of 85 storms"
+"Dvorak (analyst), TAFB",aircraft,peak wind (kt),1904,92,6.199595490399929,8.595893895306352,"+2.40 [+1.59, +3.25], better in 23% of 92 storms"
+"Dvorak (analyst), TAFB",aircraft,position (km),4072,92,43.55526992963045,51.06650833028107,"+7.51 [-5.03, +18.27], better in 15% of 92 storms"

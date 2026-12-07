@@ -15,3 +15,4 @@ data/processed/cnn/tiles/
 data/processed/cnn/labels/
 data/processed/cnn/**/*.pt
 data/processed/cnn/*.npz
+data/satellite/adeck/
