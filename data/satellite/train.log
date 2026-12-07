@@ -1,0 +1,44 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+9713 samples in memory: 6551 train (303 storms), 3162 test (156 storms), device mps
+epoch=1 offset=0.2273 wind=0.3688 pressure=0.4259 radii=0.3547 minutes=0.2761
+epoch=2 offset=0.1714 wind=0.2434 pressure=0.2877 radii=0.2007 minutes=0.5395
+epoch=3 offset=0.1601 wind=0.2414 pressure=0.2776 radii=0.1854 minutes=0.8045
+epoch=4 offset=0.1413 wind=0.2387 pressure=0.2672 radii=0.1778 minutes=1.0674
+epoch=5 offset=0.1275 wind=0.2164 pressure=0.2518 radii=0.1644 minutes=1.3319 test_wind_mae_kt=18.6056
+epoch=6 offset=0.1172 wind=0.2040 pressure=0.2365 radii=0.1553 minutes=1.6046
+epoch=7 offset=0.1081 wind=0.1902 pressure=0.2166 radii=0.1532 minutes=1.8749
+epoch=8 offset=0.1048 wind=0.1774 pressure=0.2002 radii=0.1487 minutes=2.1566
+epoch=9 offset=0.0965 wind=0.1608 pressure=0.1882 radii=0.1452 minutes=2.4348
+epoch=10 offset=0.0879 wind=0.1617 pressure=0.1810 radii=0.1420 minutes=2.7109 test_wind_mae_kt=11.4166
+epoch=11 offset=0.0844 wind=0.1500 pressure=0.1677 radii=0.1353 minutes=2.9912
+epoch=12 offset=0.0802 wind=0.1396 pressure=0.1597 radii=0.1333 minutes=3.2676
+epoch=13 offset=0.0750 wind=0.1404 pressure=0.1624 radii=0.1326 minutes=3.5475
+epoch=14 offset=0.0725 wind=0.1360 pressure=0.1540 radii=0.1303 minutes=3.8349
+epoch=15 offset=0.0703 wind=0.1237 pressure=0.1425 radii=0.1268 minutes=4.1265 test_wind_mae_kt=10.2634
+epoch=16 offset=0.0664 wind=0.1254 pressure=0.1460 radii=0.1276 minutes=4.4344
+epoch=17 offset=0.0653 wind=0.1161 pressure=0.1368 radii=0.1227 minutes=4.7541
+epoch=18 offset=0.0626 wind=0.1147 pressure=0.1355 radii=0.1250 minutes=5.0910
+epoch=19 offset=0.0627 wind=0.1083 pressure=0.1269 radii=0.1202 minutes=5.4273
+epoch=20 offset=0.0591 wind=0.1039 pressure=0.1248 radii=0.1182 minutes=5.7578 test_wind_mae_kt=11.5579
+epoch=21 offset=0.0585 wind=0.1026 pressure=0.1251 radii=0.1178 minutes=6.0875
+epoch=22 offset=0.0573 wind=0.0983 pressure=0.1184 radii=0.1159 minutes=6.3983
+epoch=23 offset=0.0538 wind=0.0972 pressure=0.1177 radii=0.1150 minutes=6.7316
+epoch=24 offset=0.0532 wind=0.0911 pressure=0.1094 radii=0.1135 minutes=7.0897
+epoch=25 offset=0.0529 wind=0.0850 pressure=0.1034 radii=0.1104 minutes=7.4117 test_wind_mae_kt=8.8424
+epoch=26 offset=0.0514 wind=0.0825 pressure=0.1036 radii=0.1093 minutes=7.7189
+epoch=27 offset=0.0512 wind=0.0802 pressure=0.0991 radii=0.1069 minutes=8.0195
+epoch=28 offset=0.0501 wind=0.0773 pressure=0.0966 radii=0.1061 minutes=8.3325
+epoch=29 offset=0.0478 wind=0.0746 pressure=0.0927 radii=0.1063 minutes=8.6360
+epoch=30 offset=0.0478 wind=0.0718 pressure=0.0898 radii=0.1043 minutes=8.9409 test_wind_mae_kt=8.1112
+epoch=31 offset=0.0468 wind=0.0681 pressure=0.0863 radii=0.1036 minutes=9.2511
+epoch=32 offset=0.0458 wind=0.0650 pressure=0.0850 radii=0.1024 minutes=9.5548
+epoch=33 offset=0.0437 wind=0.0615 pressure=0.0811 radii=0.1019 minutes=9.8540
+epoch=34 offset=0.0445 wind=0.0599 pressure=0.0793 radii=0.1012 minutes=10.1535
+epoch=35 offset=0.0427 wind=0.0589 pressure=0.0794 radii=0.0996 minutes=10.4574 test_wind_mae_kt=8.4296
+epoch=36 offset=0.0433 wind=0.0579 pressure=0.0763 radii=0.1001 minutes=10.7703
+epoch=37 offset=0.0427 wind=0.0575 pressure=0.0768 radii=0.1001 minutes=11.0754
+epoch=38 offset=0.0419 wind=0.0567 pressure=0.0762 radii=0.0985 minutes=11.3853
+epoch=39 offset=0.0421 wind=0.0553 pressure=0.0743 radii=0.1001 minutes=11.6978
+epoch=40 offset=0.0422 wind=0.0550 pressure=0.0741 radii=0.1000 minutes=12.0141 test_wind_mae_kt=8.3188
+tracked 156 test storms, 3162 analyses, lost the storm in 3.5%

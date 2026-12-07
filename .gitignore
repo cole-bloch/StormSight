@@ -34,3 +34,11 @@ data/processed/boundary/**
 data/processed/boundary_fetch.log
 boundary/report/deck.html
 *.pkl
+
+# Satellite network (satellite/): pictures and NOAA guidance files are rebuilt by satellite/fetch.py and fdeck.py
+data/satellite/crops/
+data/satellite/fetch.log
+data/satellite/adeck/
+# county U-Net land measures (small; used by outage/land_test.py and homemade/land.py)
+!data/processed/cnn/land_tiles.parquet
+!data/processed/cnn/**/*.log

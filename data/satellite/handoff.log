@@ -1,0 +1,9 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+38 storms; U-Net saw 38; first sighting 84 km off (median 73), 5.7 h after its first frame on average
+U-Net sightings in the frames checked: 271, of which 74% are not a recorded Atlantic storm; confident ones: 78, 38% not a recorded storm
+storm lost after a U-Net start in 1.7% of analyses (1.9% from NOAA's start)
+            measure  storms  analyses  started_by_unet  started_from_noaa_record  difference    lo   hi
+ position error, km      38       580            54.74                     55.78       -1.04 -2.55 0.13
+peak wind error, kt      38       580             9.54                      9.54       -0.01 -0.11 0.10
+ pressure error, mb      38       580             6.31                      6.28        0.03 -0.03 0.10

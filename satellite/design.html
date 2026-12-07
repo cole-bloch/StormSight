@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Satellite storm analysis: design on one page</title>
+<style>
+@page { size: Letter landscape; margin: 9mm 10mm; }
+* { box-sizing: border-box; }
+body { font: 7.35pt/1.27 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #16202a; margin: 0; }
+h1 { font-size: 13pt; margin: 0 0 1mm; }
+.sub { color: #4a5a68; margin: 0 0 2mm; font-size: 7.6pt; }
+.cols { column-count: 3; column-gap: 5mm; }
+h2 { font-size: 8.8pt; margin: 0 0 1mm; padding: 0.6mm 1.5mm; background: #16324f; color: #fff; break-after: avoid; }
+section { margin-bottom: 2mm; }
+tr, .f, section > p { break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; }
+td { vertical-align: top; padding: 0.55mm 1mm 0.55mm 0; border-bottom: 0.2mm solid #d5dce3; }
+td:first-child { width: 23%; font-weight: 600; }
+.f { font: 8.4pt/1.3 "Times New Roman", serif; background: #eef3f8; padding: 1.2mm 1.5mm; margin: 0 0 1mm; }
+.tag { display: inline-block; font-size: 6.2pt; font-weight: 700; padding: 0 1mm; border-radius: 1mm; margin-right: 0.8mm; }
+.r { background: #d9efe0; color: #14532d; } .c { background: #e3e8f4; color: #1e3a8a; } .a { background: #fde2e1; color: #8a1c1c; }
+.key { font-size: 7pt; margin: 0 0 1.5mm; }
+p { margin: 0 0 1mm; }
+b { font-weight: 600; }
+</style></head><body>
+<h1>Satellite-only storm analysis: why each input, output and loss term is there</h1>
+<p class="sub">One network looks at a satellite picture of an Atlantic tropical cyclone and reports where it is, how strong it is and how far its winds reach, with no aircraft, weather model or forecast. Written before training: nothing below has been tuned on the test storms (2018–2025).
+<span class="key"> &nbsp; <span class="tag r">REASONED</span>follows from the problem &nbsp; <span class="tag c">CONSTRAINT</span>forced by the data or the record &nbsp; <span class="tag a">ARBITRARY</span>a round number or habit; the fix is stated</span></p>
+
+<div class="cols">
+
+<section><h2>Inputs</h2><table>
+<tr><td>Infrared picture (11 µm)</td><td><span class="tag r">REASONED</span>It measures cloud-top temperature, and colder, more symmetric tops around a warm eye mean a stronger storm. It is what analysts read by eye (the Dvorak technique), and it works day and night.</td></tr>
+<tr><td>Water-vapour picture (6.7 µm)</td><td><span class="tag a">ARBITRARY</span>Included because it sits in the same file and shows dry air and outflow, which plausibly matter for size and weakening. Its value is untested. <b>Fix:</b> train once without it and compare on the 2016–2017 storms.</td></tr>
+<tr><td>Picture size: 192 pixels, about 1,500 km</td><td><span class="tag c">CONSTRAINT</span>It must contain the 34-kt wind area. Half the width is 403 nautical miles; 99.9% of recorded 34-kt radii are smaller. The exact figure is what is left of the stored 256-pixel crop after the shift margin. <b>Fix:</b> compare 128, 192 and 256.</td></tr>
+<tr><td>Latitude of the picture centre</td><td><span class="tag r">REASONED</span>The same cloud pattern goes with different winds at different latitudes (the Earth's rotation and the height of the cloud tops both change), and the picture alone does not say where it was taken.</td></tr>
+<tr><td>One moment only, no earlier pictures</td><td><span class="tag c">CONSTRAINT</span>Earlier pictures would show whether the storm is strengthening, which should help. They were dropped only because they double a 105 GB download. <b>Fix:</b> the full 3-hourly download, then add the picture from 3 hours before.</td></tr>
+<tr><td>Cut up to 20 pixels (about 150 km) off-centre in training</td><td><span class="tag a">ARBITRARY</span>The shift itself is reasoned: in use, nobody hands the network the exact centre, so it must learn to find it. The size 20 is a guess. <b>Fix:</b> measure how far off the tracker's first guess actually is (storms move a median 111 km in 6 hours) and set the shift to cover 99% of those misses.</td></tr>
+<tr><td>Storms 2000–2017 for training</td><td><span class="tag c">CONSTRAINT</span>Wind radii are only recorded from 2004 and satellite quality is uneven before about 2000. 2018–2025 is held back so that every score is on storms never seen.</td></tr>
+</table></section>
+
+<section><h2>Outputs</h2><table>
+<tr><td>Centre position (2 numbers)</td><td><span class="tag r">REASONED</span>Every other output is measured from the centre, and position is itself the first thing a storm analysis must give. It also lets the network re-cut the picture on its own centre and follow the storm without outside help.</td></tr>
+<tr><td>Peak wind (kt)</td><td><span class="tag r">REASONED</span>This is the definition of a storm's strength and category, and damage rises steeply with it.</td></tr>
+<tr><td>Central pressure (mb)</td><td><span class="tag r">REASONED</span>Physically tied to peak wind but smoother and better measured, so it is useful on its own. <span class="tag a">ARBITRARY</span>I also assume that learning it helps the wind estimate; that is untested. <b>Fix:</b> train without it and compare wind error.</td></tr>
+<tr><td>Twelve wind radii: 34, 50, 64 kt in four quadrants</td><td><span class="tag c">CONSTRAINT</span>The size of the damaging wind area matters as much as the peak. Three speeds and four quadrants are simply how NOAA records it, so that is the only form the answer key takes. Note that each recorded radius is the farthest reach in its quadrant, so it overstates the typical reach.</td></tr>
+</table></section>
+
+<section><h2>Loss function</h2>
+<div class="f">L = H<sub>1</sub>(ô − o) + H<sub>0.2</sub>(v̂ − v) + 0.5·H<sub>0.2</sub>(p̂ − p) + 0.5·mean<sub>available</sub> H<sub>0.2</sub>(r̂ − r)<br>
+o = offset / 20 px &nbsp; v = wind / 50 kt &nbsp; p = (1010 − pressure) / 30 mb &nbsp; r = √radius / 10<br>
+H<sub>β</sub>(e) = e²/2β if |e| &lt; β, else |e| − β/2 (Huber)</div>
+<table>
+<tr><td>Four terms added together</td><td><span class="tag r">REASONED</span>One network with shared features has to serve four tasks, and each term is the error on one of them.</td></tr>
+<tr><td>Huber, not squared error</td><td><span class="tag r">REASONED</span>The answer key is itself uncertain (peak wind by roughly 10 kt, radii by tens of percent). Squared error would let a few badly wrong labels and rare extreme storms dominate; Huber counts large errors in proportion instead.</td></tr>
+<tr><td>β = 0.2 (wind, pressure, radii)</td><td><span class="tag a">ARBITRARY</span>A round number. It puts the switch from squared to proportional at 10 kt, 6 mb and about 2 √nm. For wind that happens to match the label uncertainty, but I did not derive it that way. <b>Fix:</b> set β for each target to its published label uncertainty, or sweep it on 2016–2017.</td></tr>
+<tr><td>β = 1 (offset)</td><td><span class="tag a">ARBITRARY</span>The software default, left unchanged. Since the offset never exceeds 1, this term is in effect plain squared error, which is acceptable because the offset label is exact (we applied the shift ourselves). It should have been a stated choice.</td></tr>
+<tr><td>Dividers 20 px, 50 kt, 30 mb, 10</td><td><span class="tag a">ARBITRARY</span>Their purpose is reasoned: bring four different units to a similar size so no term wins by its units. The values are round numbers. Measured spread after scaling is 0.58, 0.52, 0.67 and 0.45, so the terms are similar but not equal. <b>Fix:</b> divide each target by its own training-set standard deviation.</td></tr>
+<tr><td>1010 in the pressure term</td><td><span class="tag r">REASONED</span>Roughly the pressure of the surrounding air, so the target becomes "how much lower than normal", which is zero for no storm and grows with strength, like the wind.</td></tr>
+<tr><td>Square root of the radii</td><td><span class="tag a">ARBITRARY</span>Radii are very uneven (74% of 64-kt radii are zero; a few exceed 300 nm) and their uncertainty grows with size, so some compression is reasoned. Choosing the square root over, say, a logarithm was judgement. <b>Fix:</b> pick the transform under which error no longer grows with size on 2016–2017.</td></tr>
+<tr><td>Weights 1, 1, 0.5, 0.5</td><td><span class="tag a">ARBITRARY</span>They only encode my priority: position and peak wind first, pressure as a helper, radii as twelve noisy numbers that should not swamp the rest. <b>Fix:</b> let the network learn one uncertainty per task and weight by it (Kendall et al., 2018), or sweep the weights on 2016–2017.</td></tr>
+<tr><td>"Available" radii only</td><td><span class="tag c">CONSTRAINT</span>24% of training records have no radii (before 2004). Counting a missing radius as zero would teach the network that old storms had no wind field, so those entries are skipped.</td></tr>
+<tr><td>Plain mean over the 12 radii</td><td><span class="tag a">ARBITRARY</span>A weakness. Most 50 and 64-kt radii are zero, so this term is dominated by easy cases. <b>Fix:</b> split it into "is there such wind at all" and "how far", or average within each wind speed first.</td></tr>
+<tr><td>Nothing links the outputs</td><td><span class="tag a">ARBITRARY</span>By omission. The network can return a 64-kt radius larger than the 50-kt one, or hurricane radii with a 50-kt peak wind. <b>Fix:</b> predict the radii as nested increments, and check consistency in scoring.</td></tr>
+</table></section>
+
+<section><h2>Also not yet justified</h2>
+<p><span class="tag a">ARBITRARY</span><b>Training settings</b> (40 passes, learning rate 0.001, network width 32, dropout 0.2) are carried over from the earlier U-Net, not chosen for this task. <b>Fix:</b> hold out 2016–2017, choose on those years, then retrain on everything before 2018.</p>
+<p><span class="tag a">ARBITRARY</span><b>One model, one random seed.</b> Differences smaller than seed-to-seed variation cannot be claimed. <b>Fix:</b> three seeds, report the spread.</p>
+<p><span class="tag r">REASONED</span><b>The answer key is NOAA's post-season record</b>, which away from aircraft is itself partly based on analysts reading satellite pictures. Scores are therefore also reported for the times within 3 hours of an aircraft fix, where the truth is measured.</p>
+</section>
+
+</div>
+</body></html>

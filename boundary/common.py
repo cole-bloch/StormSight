@@ -12,8 +12,18 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from outage_pipeline import RAW, download  # noqa: E402
+RAW = ROOT / "data/raw"
+
+
+def download(url, dest):
+    dest = Path(dest)
+    if not dest.exists():
+        import requests
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        r = requests.get(url, timeout=300)
+        r.raise_for_status()
+        dest.write_bytes(r.content)
+    return dest
 
 OUT = ROOT / "data/processed/boundary"
 FRAMES = OUT / "frames"
@@ -78,10 +88,8 @@ def best_tracks():
 
 
 def storms():
-    """The 46 modelling storms: id, name, landfall time."""
-    d = pd.read_parquet(ROOT / "data/processed/modeling_table.parquet",
-                        columns=["storm_id", "name", "landfall_time", "lifetime_vmax_kt"])
-    return d.drop_duplicates("storm_id").sort_values("landfall_time").reset_index(drop=True)
+    """The 46 US-landfalling storms the tracker is scored on: id, name, landfall time, lifetime peak wind."""
+    return pd.read_csv(Path(__file__).with_name("storms.csv"), parse_dates=["landfall_time"])
 
 
 def storm_times(tracks):

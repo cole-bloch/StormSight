@@ -1,0 +1,8 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+38 storms, 501 common frames; satellite network lost the storm in 2.0%
+           measure  storms  frames  satellite_network  unet_tracker  difference     lo     hi  unet_no_fix_frames
+position error, km      38     488             53.744        55.489      -1.745 -7.505  3.614                13.0
+wind 34 kt overlap      38     482              0.251         0.346      -0.095 -0.129 -0.061                 NaN
+wind 50 kt overlap      33     366              0.143         0.258      -0.115 -0.142 -0.088                 NaN
+wind 64 kt overlap      26     190              0.097         0.196      -0.099 -0.147 -0.057                 NaN

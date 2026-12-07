@@ -1,7 +1,9 @@
 """Train the satellite-only storm analysis network and analyse the test storms with it.
 
-Input: two 192 x 192 pictures of the same piece of ocean (about 1500 km across), infrared and water vapour, taken at
-the same moment, plus the latitude of the picture's centre. Nothing else: no aircraft, no weather model, no forecast.
+Input: 192 x 192 pictures of one piece of ocean (about 1500 km across), infrared and water vapour, at the present
+moment, plus the latitude of the picture's centre. Nothing else: no aircraft, no weather model, no forecast.
+(--frames 2 adds the same two pictures from 3 hours earlier. Tested: position got 8 km worse and wind did not
+improve, so it is off by default.)
 
 Output, all for the present moment:
     where the storm centre is inside the picture (2 numbers)
@@ -57,10 +59,10 @@ class Block(nn.Module):
 class StormNet(nn.Module):
     """Small residual network: 2 pictures in, 16 numbers out (offset 2, wind 1, pressure 1, radii 12)."""
 
-    def __init__(self, width=32):
+    def __init__(self, width=32, cin=2):
         super().__init__()
         w = [width, width * 2, width * 4, width * 8]
-        self.stem = nn.Sequential(nn.Conv2d(2, w[0], 5, 2, 2, bias=False), nn.BatchNorm2d(w[0]), nn.ReLU(inplace=True))
+        self.stem = nn.Sequential(nn.Conv2d(cin, w[0], 5, 2, 2, bias=False), nn.BatchNorm2d(w[0]), nn.ReLU(inplace=True))
         layers, cin = [], w[0]
         for i, c in enumerate(w):
             layers += [Block(cin, c, 1 if i == 0 else 2), Block(c, c, 1)]
@@ -80,14 +82,20 @@ def norm(x):
     return torch.where(x == 0, torch.zeros_like(k), (k - 250.0) / 30.0)
 
 
-def load():
-    """Sample table (only samples whose crop exists) and all crops in memory: uint8 [N, 2, 256, 256]."""
+def load(frames=1):
+    """Sample table (only samples whose crop exists) and all crops in memory: uint8 [N, 2 * frames, 256, 256].
+    Where the earlier picture is missing, the present one stands in for it."""
     s = samples()
     s = s[[crop_path(a, b).exists() for a, b in zip(s.storm_id, s.time)]].reset_index(drop=True)
 
     def read(k):
         z = np.load(crop_path(s.storm_id[k], s.time[k]))
-        return np.stack([z["ir"], z["wv"]])
+        out = [z["ir"], z["wv"]]
+        if frames == 2:
+            f = crop_path(s.storm_id[k], s.time[k], True)
+            e = np.load(f) if f.exists() else z
+            out += [e["ir"], e["wv"]]
+        return np.stack(out)
 
     with ThreadPoolExecutor(8) as ex:
         x = np.stack(list(ex.map(read, range(len(s)))))
@@ -95,7 +103,7 @@ def load():
 
 
 def window(x, s, k, di, dj):
-    """2-channel picture for sample k, cut (di, dj) pixels south/east of the storm."""
+    """Pictures for sample k, cut (di, dj) pixels south/east of the storm."""
     r0, c0 = PAD + di, PAD + dj
     return x[k, :, r0:r0 + SIZE, c0:c0 + SIZE]
 
@@ -143,17 +151,25 @@ def px(s, k, lat, lon):
     return int(np.clip(di, -PAD, PAD)), int(np.clip(dj, -PAD, PAD)), abs(di) > PAD or abs(dj) > PAD
 
 
-def track(net, x, s, test):
-    """Follow each test storm from its starting position using only the network's own positions (see module docstring)."""
+def track(net, x, s, test, seeds=None):
+    """Follow each test storm from its starting position using only the network's own positions (see module docstring).
+    seeds: {storm_id: (time, lat, lon)} starts each listed storm at that time and place instead (e.g. from the U-Net
+    tracker), follows only those storms, and never looks at NOAA's record again, not even after a gap."""
     net.eval()
     rows = []
     for sid, g in s[test].groupby("storm_id"):
+        if seeds is not None and sid not in seeds:
+            continue
         ks = list(g.sort_values("time").index)
+        if seeds is not None:
+            ks = [k for k in ks if s.time.iat[k] >= seeds[sid][0]]
         est = []                                               # (time, lat, lon) of our own fixes in this stretch
         for n, k in enumerate(ks):
             t = s.time.iat[k]
-            fresh = n == 0 or t - s.time.iat[ks[n - 1]] > pd.Timedelta(hours=6)      # start, or the record has a gap
-            if fresh:
+            fresh = n == 0 or (seeds is None and t - s.time.iat[ks[n - 1]] > pd.Timedelta(hours=6))   # start, or the record has a gap
+            if fresh and seeds is not None:
+                est, guess = [], seeds[sid][1:]
+            elif fresh:
                 est, guess = [], (s.lat.iat[k], s.lon.iat[k])
             elif len(est) >= 2:
                 guess = (2 * est[-1][1] - est[-2][1], 2 * est[-1][2] - est[-2][2])   # keep moving as over the last 6 h
@@ -168,8 +184,9 @@ def track(net, x, s, test):
     return pd.DataFrame(rows)
 
 
-def main(epochs, batch, lr, seed):
-    s, x = load()
+def main(epochs, batch, lr, seed, frames=1):
+    s, x = load(frames)
+    sfx = "" if frames == 1 else "_2frames"
     y = targets(s)
     test = (s.time.dt.year >= TEST_FROM).to_numpy()
     train = np.flatnonzero(~test)
@@ -177,7 +194,7 @@ def main(epochs, batch, lr, seed):
           f"{test.sum()} test ({s.storm_id[test].nunique()} storms), device {DEV}", flush=True)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    net = StormNet().to(DEV)
+    net = StormNet(cin=2 * frames).to(DEV)
     opt = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
     steps = epochs * (len(train) // batch)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps, pct_start=0.1)
@@ -207,10 +224,10 @@ def main(epochs, batch, lr, seed):
             row["test_wind_mae_kt"] = float(np.abs(np.concatenate([v["vmax_kt"] for v in a]) - s.vmax_kt.to_numpy()[check]).mean())
         log.append(row)
         print(" ".join(f"{k}={v:.4f}" if isinstance(v, float) else f"{k}={v}" for k, v in row.items()), flush=True)
-        pd.DataFrame(log).to_csv(DATA / "train_log.csv", index=False)
-    torch.save({"state": net.state_dict(), "test_from": TEST_FROM, "epochs": epochs, "seed": seed}, DATA / "model.pt")
+        pd.DataFrame(log).to_csv(DATA / f"train_log{sfx}.csv", index=False)
+    torch.save({"state": net.state_dict(), "test_from": TEST_FROM, "epochs": epochs, "seed": seed, "frames": frames}, DATA / f"model{sfx}.pt")
     pred = track(net, x, s, test)
-    pred.to_parquet(DATA / "test_predictions.parquet", index=False)
+    pred.to_parquet(DATA / f"test_predictions{sfx}.parquet", index=False)
     print(f"tracked {pred.storm_id.nunique()} test storms, {len(pred)} analyses, lost the storm in {pred.lost.mean():.1%}")
 
 
@@ -220,4 +237,5 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--frames", type=int, default=1, choices=[1, 2])
     main(**vars(ap.parse_args()))

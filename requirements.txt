@@ -24,3 +24,4 @@ s3fs==2026.4.0
 h5py==3.16.0
 scikit-image==0.26.0
 pillow==12.3.0
+reportlab==5.1.3

@@ -1,0 +1,29 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+3162 analyses of 156 test storms; storm lost by the tracker in 3.5% of analyses; peak wind bias -3.2 kt, RMSE 12.1 kt
+                                     measure  cases  network  simple model                              network minus simple
+                         position error (km)   2999    67.55           NaN                                               NaN
+                        peak wind error (kt)   3162     7.73          8.97 -1.25 [-1.80, -0.69], better in 67% of 156 storms
+        peak wind error, depression (<34 kt)    518     4.95          8.74 -3.79 [-4.65, -2.98], better in 82% of 119 storms
+     peak wind error, tropical storm (34-63)   1708     7.22          7.38 -0.16 [-0.90, +0.52], better in 48% of 149 storms
+  peak wind error, hurricane cat 1-2 (64-95)    650    12.35         13.96  -1.61 [-2.96, -0.25], better in 68% of 66 storms
+      peak wind error, major hurricane (96+)    286    16.52         18.18  -1.66 [-4.45, +1.00], better in 63% of 30 storms
+                 central pressure error (mb)   3162     5.34          6.44 -1.10 [-1.65, -0.59], better in 69% of 156 storms
+                     34-kt radius error (nm)   3162    32.52         33.92 -1.40 [-2.91, +0.19], better in 60% of 156 storms
+                     50-kt radius error (nm)   3162     8.95         10.20 -1.25 [-1.79, -0.74], better in 67% of 156 storms
+                     64-kt radius error (nm)   3162     3.44          3.61 -0.17 [-0.38, +0.03], better in 67% of 156 storms
+
+Against the satellite benchmarks, same cases:
+             benchmark    cases        measure  fixes  storms  benchmark error  network error                              network minus benchmark
+       ADT (automatic)      all peak wind (kt)   4842     149             8.71           7.63    -1.09 [-1.85, -0.30], better in 62% of 149 storms
+       ADT (automatic)      all  position (km)   5208     152            27.44          64.36  +36.92 [+31.83, +42.34], better in 4% of 152 storms
+ Dvorak (analyst), SAB      all peak wind (kt)   2489     138             7.42           8.21    +0.79 [-0.05, +1.72], better in 42% of 138 storms
+ Dvorak (analyst), SAB      all  position (km)   2602     139            31.35          64.22  +32.87 [+27.98, +37.75], better in 6% of 139 storms
+Dvorak (analyst), TAFB      all peak wind (kt)   2879     156             6.08           7.73    +1.65 [+0.94, +2.41], better in 33% of 156 storms
+Dvorak (analyst), TAFB      all  position (km)   6000     156            39.55          64.96 +25.41 [+16.22, +33.51], better in 10% of 156 storms
+       ADT (automatic) aircraft peak wind (kt)   3305      91             9.56           8.47     -1.08 [-2.08, -0.06], better in 65% of 91 storms
+       ADT (automatic) aircraft  position (km)   3652      91            25.78          54.59   +28.81 [+23.96, +34.66], better in 4% of 91 storms
+ Dvorak (analyst), SAB aircraft peak wind (kt)   1767      84             7.77           9.13     +1.36 [+0.23, +2.62], better in 33% of 84 storms
+ Dvorak (analyst), SAB aircraft  position (km)   1862      85            31.18          57.26   +26.08 [+20.67, +32.07], better in 7% of 85 storms
+Dvorak (analyst), TAFB aircraft peak wind (kt)   1904      92             6.20           8.53     +2.33 [+1.44, +3.30], better in 27% of 92 storms
+Dvorak (analyst), TAFB aircraft  position (km)   4072      92            43.56          57.40   +13.84 [+0.94, +25.29], better in 13% of 92 storms

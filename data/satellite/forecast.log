@@ -1,0 +1,26 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/satellite/../.venv
+U-Net wind areas added, on the cases that have them:
+    measure  cases  storms  with_unet  without_unet  difference    lo   hi
+position_km    469      38      48.85         48.91       -0.07 -1.13 1.01
+    wind_kt    469      38       6.37          6.17        0.21  0.04 0.39
+     r34_nm    469      38      23.71         23.54        0.17 -0.25 0.59
+     r50_nm    469      38       8.90          8.82        0.08 -0.10 0.25
+     r64_nm    469      38       3.19          3.20       -0.01 -0.07 0.06
+2836 forecast cases of 155 storms; NOAA's official 12-h forecast exists for 2676; a weather model was available in 99%
+                         forecast  cases  storms  position_median_km  position_km  wind_kt  r34_nm  r50_nm  r64_nm
+                    pictures only   2676     153              104.50       133.07     8.99   33.06   10.45    3.82
+              weather models only   2676     153               39.97        78.83     6.01   23.53    7.22    2.59
+        pictures + weather models   2676     153               38.31        53.13     5.83   23.01    7.07    2.55
+pictures + weather models + U-Net   2676     153               38.64        53.08     5.91   23.12    7.08    2.55
+   no change (true present state)   2676     153              229.00       244.25     7.18   17.13    5.67    2.09
+                        GFS alone   2672     153               48.95        65.30    10.29   25.68    7.34    2.98
+           NOAA official forecast   2676     153               35.05        47.43     4.71   16.14    4.88    1.68
+                         forecast        position_km_vs_noaa      wind_kt_vs_noaa          r34_nm_vs_noaa       r50_nm_vs_noaa       r64_nm_vs_noaa
+                    pictures only    +85.64 [+79.16, +92.33] +4.28 [+3.73, +4.88] +16.92 [+14.93, +19.01] +5.57 [+4.95, +6.18] +2.14 [+1.82, +2.48]
+              weather models only    +31.40 [+10.37, +58.57] +1.30 [+0.90, +1.68]    +7.39 [+5.98, +8.91] +2.34 [+1.89, +2.86] +0.92 [+0.74, +1.10]
+        pictures + weather models       +5.70 [+2.39, +9.32] +1.12 [+0.75, +1.47]    +6.87 [+5.49, +8.34] +2.19 [+1.76, +2.63] +0.87 [+0.69, +1.06]
+pictures + weather models + U-Net       +5.65 [+2.45, +9.02] +1.20 [+0.82, +1.59]    +6.98 [+5.61, +8.45] +2.20 [+1.78, +2.67] +0.87 [+0.70, +1.06]
+   no change (true present state) +196.82 [+183.61, +210.68] +2.47 [+1.87, +3.14]    +0.99 [-0.36, +2.32] +0.79 [+0.24, +1.37] +0.42 [+0.22, +0.63]
+                        GFS alone    +17.89 [+14.32, +21.53] +5.58 [+4.80, +6.39]   +9.54 [+7.54, +11.73] +2.48 [+1.90, +3.09] +1.30 [+0.95, +1.69]
+           NOAA official forecast       +0.00 [+0.00, +0.00] +0.00 [+0.00, +0.00]    +0.00 [+0.00, +0.00] +0.00 [+0.00, +0.00] +0.00 [+0.00, +0.00]

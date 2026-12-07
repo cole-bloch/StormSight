@@ -1,0 +1,206 @@
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 54 new tiles, 0.8 min, 1.19 tiles/s
+1100/1246 counties, 445 new tiles, 5.7 min, 1.30 tiles/s
+tile 54055_6 failed: RasterioIOError('Read failed. See previous exception for details.')
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+tile 54065_1 failed: RasterioIOError('Read failed. See previous exception for details.')
+watchdog: stalled at     9212 tiles, restarting (round 1)
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1150/1246 counties, 3 new tiles, 3.7 min, 0.01 tiles/s
+tile 54061_7 failed: RasterioIOError('Read failed. See previous exception for details.')
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+tile 54061_7 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54067_4 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54075_2 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54079_2 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54087_5 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54089_2 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54087_7 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54097_4 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54109_1 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 54109_6 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55035_0 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55035_7 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55043_0 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55043_1 failed: RasterioIOError('Read failed. See previous exception for details.')
+1200/1246 counties, 367 new tiles, 164.8 min, 0.04 tiles/s
+tile 55071_2 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55081_0 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55081_1 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55081_2 failed: RasterioIOError('Read failed. See previous exception for details.')
+tile 55079_7 failed: RasterioIOError('Read failed. See previous exception for details.')
+=== restarted after reboot Wed Dec  2 03:58:21 EST 2026 ===
+1246 counties x 8 tiles
+50/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+200/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+250/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+300/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+350/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+400/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+450/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+500/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+550/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+600/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+650/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+700/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+750/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+800/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+850/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+900/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+950/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1000/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1050/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1100/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1150/1246 counties, 0 new tiles, 0.0 min, 0.00 tiles/s
+1200/1246 counties, 12 new tiles, 0.4 min, 0.50 tiles/s
+1246/1246 counties, 262 new tiles, 5.2 min, 0.84 tiles/s
+done: 9990 tiles, 99.9% clear, window days: {60: 9351, 120: 458, 365: 181}
+watchdog: run ended with code 0 at     9991 tiles
+=== main source pass over, starting Microsoft archive pass ===
+431 counties x 8 tiles
+50/431 counties, 378 new tiles, 5.4 min, 1.18 tiles/s
+100/431 counties, 778 new tiles, 10.4 min, 1.25 tiles/s
+150/431 counties, 1178 new tiles, 31.2 min, 0.63 tiles/s
+200/431 counties, 1578 new tiles, 35.1 min, 0.75 tiles/s
+250/431 counties, 1978 new tiles, 39.3 min, 0.84 tiles/s
+300/431 counties, 2378 new tiles, 44.4 min, 0.89 tiles/s
+350/431 counties, 2778 new tiles, 48.7 min, 0.95 tiles/s
+400/431 counties, 3178 new tiles, 52.2 min, 1.02 tiles/s
+431/431 counties, 3426 new tiles, 54.6 min, 1.05 tiles/s
+done: 13416 tiles, 99.3% clear, window days: {60: 12237, 120: 724, 365: 455}
+watchdog: run ended with code 0 at    13417 tiles
