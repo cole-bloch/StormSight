@@ -1,9 +1,0 @@
-[W1 09:10] PROGRESS: baseline; overfit.py running (pid 67007), overfit.csv updated 09:10, log shows 0b season-out result
-[W2 09:27] PROGRESS: Phase 0 results in, fix1 predictions being written, GEFS/GFS caches at 64/44 files.
-[W1 09:42] PROGRESS: REPORT.md and new csvs written; fix3 gfs_fill at 16/36 (log 09:41), fix1/fix4 processes running
-[W2 09:43] PROGRESS: fix1 done, ceiling_3h and fix3 consistency csvs added, gfs cache 44->56, asos downloads started, REPORT.md present.
-[W2 10:12] PROGRESS: 18 csvs (fix6 added), gfs 75 and asos 34 files, figures.py being written; no DONE yet.
-[W1 10:12] PROGRESS: new csvs fix6.csv, fix3_patch.csv (10:12), queue.log updated; fix3 run and fix4 download running
-[main 10:30] DONE: all phases finished, REPORT.md written
-[W2 10:38] PROGRESS: REPORT.md and DONE both present, 23 csvs including fix4 and adoption; final stop.
-[W1 10:43] DONE: REPORT.md and results/DONE exist; no model_fixes python processes running; watcher stopping
