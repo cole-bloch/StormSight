@@ -10,6 +10,7 @@ and what it costs.
 | 2 | [Latent storm factor](2_latent_storm_factor.md) | The 80% ranges and state totals (not the 66.5%) | Good | A few days |
 | 3 | [Deep-learning gust correction](3_gust_correction.md) | The remaining gap: local weather | Moderate | Weeks; large downloads; GPU |
 | 4 | [Typhoons and other extra storms](4_typhoons.md) | More training storms, or a replication abroad | Low for accuracy; fair as a replication | Weeks (new data pipeline) |
+| 5 | [From the literature](5_from_literature.md): P-Surge storm surge in the headline model; "captured burden" metric; archived AI weather forecasts | Coastal counties; a decision-relevant headline | P-Surge: worth a quick test | P-Surge under an hour; metric minutes |
 
 ## Why deep learning keeps tying or losing here
 
