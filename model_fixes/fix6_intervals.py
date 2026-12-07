@@ -28,8 +28,12 @@ from joblib import Parallel, delayed
 from common import (HERE, KEY, ROOT, features, load, loso_nested_from_short_lead, loso_splits, pairs, ref, run_C,
                     run_split)
 
-sys.path.insert(0, str(ROOT / "M3"))
-from run_m3 import crps_quantiles  # noqa: E402
+
+
+def crps_quantiles(Q, qs, y):
+    """Twice the mean pinball loss over the quantile levels (copied from the Milestone 3 code, M3/run_m3.py)."""
+    e = y[:, None] - Q
+    return 2 * np.mean(np.maximum(qs * e, (qs - 1) * e), axis=1)
 
 E = 1e-3
 QS = np.round(np.arange(0.05, 0.96, 0.05), 2)           # 19 levels, as M3

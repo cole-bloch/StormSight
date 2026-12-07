@@ -28,8 +28,7 @@ from joblib import Parallel, delayed
 from harness import HERE, KEY, LEADS, MF, ROOT, load_lead, mf, reference, run
 
 sys.path.insert(0, str(MF))
-from fix6_intervals import E, LV, QS, _choose_one, coverage, interval  # noqa: E402
-from run_m3 import crps_quantiles  # noqa: E402
+from fix6_intervals import E, LV, QS, _choose_one, coverage, crps_quantiles, interval  # noqa: E402
 
 I10, I90 = list(QS).index(0.1), list(QS).index(0.9)
 

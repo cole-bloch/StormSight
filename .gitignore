@@ -42,3 +42,6 @@ data/satellite/adeck/
 # county U-Net land measures (small; used by outage/land_test.py and homemade/land.py)
 !data/processed/cnn/land_tiles.parquet
 !data/processed/cnn/**/*.log
+
+# exported pages of the visual guide (the PDF is in the repository)
+visual guide figures/
