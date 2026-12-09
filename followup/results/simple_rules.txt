@@ -1,0 +1,123 @@
+== Rule on the gust forecast alone (1 split) ==
+|--- gust_mph <= 57.82
+|   |--- predicted share without power: 2.2%
+|--- gust_mph >  57.82
+|   |--- predicted share without power: 44.8%
+
+leaves (true outcomes): pairs, mean share out, median share out, share of pairs above 20%
+      pairs  mean_share  median_share  over20
+leaf                                         
+1      9087         7.0           2.0     8.8
+2      1480        41.1          33.1    63.2
+
+== Rule on the gust forecast alone (2 levels) ==
+|--- gust_mph <= 57.82
+|   |--- gust_mph <= 39.86
+|   |   |--- predicted share without power: 1.5%
+|   |--- gust_mph >  39.86
+|   |   |--- predicted share without power: 4.4%
+|--- gust_mph >  57.82
+|   |--- gust_mph <= 67.36
+|   |   |--- predicted share without power: 24.9%
+|   |--- gust_mph >  67.36
+|   |   |--- predicted share without power: 73.3%
+
+leaves (true outcomes): pairs, mean share out, median share out, share of pairs above 20%
+      pairs  mean_share  median_share  over20
+leaf                                         
+2      5829         4.3           1.5     4.2
+3      3258        11.7           4.0    17.2
+5       856        30.7          20.9    51.3
+6       624        55.4          54.4    79.5
+
+== Small tree: wind and trees (2 levels) ==
+|--- gust_mph <= 57.82
+|   |--- chance_58mph <= 0.02
+|   |   |--- predicted share without power: 1.8%
+|   |--- chance_58mph >  0.02
+|   |   |--- predicted share without power: 9.5%
+|--- gust_mph >  57.82
+|   |--- gust_mph <= 67.36
+|   |   |--- predicted share without power: 24.9%
+|   |--- gust_mph >  67.36
+|   |   |--- predicted share without power: 73.3%
+
+leaves (true outcomes): pairs, mean share out, median share out, share of pairs above 20%
+      pairs  mean_share  median_share  over20
+leaf                                         
+2      7979         5.4           1.7     6.1
+3      1108        18.5           8.8    29.0
+5       856        30.7          20.9    51.3
+6       624        55.4          54.4    79.5
+
+== Small tree: wind and trees (3 levels) ==
+|--- gust_mph <= 57.82
+|   |--- chance_58mph <= 0.02
+|   |   |--- gust_mph <= 37.62
+|   |   |   |--- predicted share without power: 1.4%
+|   |   |--- gust_mph >  37.62
+|   |   |   |--- predicted share without power: 2.9%
+|   |--- chance_58mph >  0.02
+|   |   |--- chance_58mph <= 0.15
+|   |   |   |--- predicted share without power: 6.8%
+|   |   |--- chance_58mph >  0.15
+|   |   |   |--- predicted share without power: 35.6%
+|--- gust_mph >  57.82
+|   |--- gust_mph <= 67.36
+|   |   |--- chance_58mph <= 0.10
+|   |   |   |--- predicted share without power: 16.2%
+|   |   |--- chance_58mph >  0.10
+|   |   |   |--- predicted share without power: 63.0%
+|   |--- gust_mph >  67.36
+|   |   |--- chance_58mph <= 0.57
+|   |   |   |--- predicted share without power: 63.0%
+|   |   |--- chance_58mph >  0.57
+|   |   |   |--- predicted share without power: 91.0%
+
+leaves (true outcomes): pairs, mean share out, median share out, share of pairs above 20%
+      pairs  mean_share  median_share  over20
+leaf                                         
+3      5064         3.8           1.4     3.4
+4      2915         8.0           2.7    10.7
+6       908        14.5           6.8    22.5
+7       200        36.9          27.6    58.5
+10      640        25.0          16.0    44.1
+11      216        47.8          40.6    72.7
+13      455        49.7          44.4    74.9
+14      169        70.9          80.6    91.7
+
+== Tree on every input (3 levels) ==
+|--- ge_gust_max9 <= 25.85
+|   |--- h2_quiet_mean <= 0.00
+|   |   |--- h2_recent90 <= 0.00
+|   |   |   |--- predicted share without power: 0.2%
+|   |   |--- h2_recent90 >  0.00
+|   |   |   |--- predicted share without power: 1.1%
+|   |--- h2_quiet_mean >  0.00
+|   |   |--- o_p50 <= 0.02
+|   |   |   |--- predicted share without power: 2.8%
+|   |   |--- o_p50 >  0.02
+|   |   |   |--- predicted share without power: 14.9%
+|--- ge_gust_max9 >  25.85
+|   |--- h2_quiet_mean <= 0.00
+|   |   |--- h2_mean_1y <= 0.00
+|   |   |   |--- predicted share without power: 0.6%
+|   |   |--- h2_mean_1y >  0.00
+|   |   |   |--- predicted share without power: 22.6%
+|   |--- h2_quiet_mean >  0.00
+|   |   |--- o_p34 <= 0.57
+|   |   |   |--- predicted share without power: 37.5%
+|   |   |--- o_p34 >  0.57
+|   |   |   |--- predicted share without power: 92.3%
+
+leaves (true outcomes): pairs, mean share out, median share out, share of pairs above 20%
+      pairs  mean_share  median_share  over20
+leaf                                         
+3       674         0.7           0.0     0.3
+4      2020         3.3           1.0     3.3
+6      5590         6.9           2.6     8.1
+7       803        22.2          10.9    35.0
+10       63         2.3           0.4     1.6
+11      722        30.3          23.8    55.5
+13      276        37.3          29.4    61.6
+14      419        68.2          78.4    86.6

@@ -1,0 +1,151 @@
+model,counties_staged_pct,customers_out_covered_pct
+StormSight,2.0,27.84891289553166
+StormSight,4.0,39.87957217001191
+StormSight,6.0,48.44613151038624
+StormSight,8.0,55.22631531790728
+StormSight,10.0,59.957742877574695
+StormSight,12.0,64.36565264803724
+StormSight,14.000000000000002,68.04542568236289
+StormSight,16.0,71.67847381070078
+StormSight,18.0,74.29809326336625
+StormSight,20.0,76.43671125435563
+StormSight,22.0,78.50653377015053
+StormSight,24.0,80.27719111423897
+StormSight,26.0,81.91606758122026
+StormSight,28.000000000000004,83.41854845797388
+StormSight,30.0,85.0239280876679
+StormSight,32.0,86.35760705548395
+StormSight,34.0,87.5911467720143
+StormSight,36.0,88.59856244378402
+StormSight,38.0,89.52003895698563
+StormSight,40.0,90.47348063425261
+StormSight,42.0,91.20196356228142
+StormSight,44.0,91.97039544017416
+StormSight,46.0,92.60829833613813
+StormSight,48.0,93.25151669223342
+StormSight,50.0,93.87708439014207
+NOAA-fed model,2.0,25.703571455967303
+NOAA-fed model,4.0,39.07456957322907
+NOAA-fed model,6.0,48.11820867582182
+NOAA-fed model,8.0,53.874870984232274
+NOAA-fed model,10.0,59.42766428140569
+NOAA-fed model,12.0,63.93434693407284
+NOAA-fed model,14.000000000000002,68.09317177047532
+NOAA-fed model,16.0,71.0512543465204
+NOAA-fed model,18.0,73.43946617506296
+NOAA-fed model,20.0,76.1436191031522
+NOAA-fed model,22.0,78.04577681937674
+NOAA-fed model,24.0,79.84367868184297
+NOAA-fed model,26.0,81.4740221326619
+NOAA-fed model,28.000000000000004,82.74745274389997
+NOAA-fed model,30.0,84.1136743360681
+NOAA-fed model,32.0,85.48575352998226
+NOAA-fed model,34.0,86.7947409356265
+NOAA-fed model,36.0,88.18465252701772
+NOAA-fed model,38.0,89.07305486985412
+NOAA-fed model,40.0,89.98678599829297
+NOAA-fed model,42.0,91.06576438822061
+NOAA-fed model,44.0,91.86384982309836
+NOAA-fed model,46.0,92.48867598076589
+NOAA-fed model,48.0,93.10045365507455
+NOAA-fed model,50.0,93.68658820760022
+Weather and county data only,2.0,23.957338612750696
+Weather and county data only,4.0,36.89291048264491
+Weather and county data only,6.0,45.52231586792054
+Weather and county data only,8.0,51.302594445407394
+Weather and county data only,10.0,56.92369236209353
+Weather and county data only,12.0,61.38984860461007
+Weather and county data only,14.000000000000002,65.55052060755652
+Weather and county data only,16.0,70.0817391416404
+Weather and county data only,18.0,72.41631265493413
+Weather and county data only,20.0,74.72538738651299
+Weather and county data only,22.0,76.56763227354323
+Weather and county data only,24.0,78.59431436555467
+Weather and county data only,26.0,80.25223274265775
+Weather and county data only,28.000000000000004,81.8321357053762
+Weather and county data only,30.0,83.0600988242552
+Weather and county data only,32.0,84.62541530217875
+Weather and county data only,34.0,85.92321204455556
+Weather and county data only,36.0,87.08791927006821
+Weather and county data only,38.0,88.04139979787436
+Weather and county data only,40.0,89.0469877283697
+Weather and county data only,42.0,89.89770151634818
+Weather and county data only,44.0,90.73733053912926
+Weather and county data only,46.0,91.5043849888152
+Weather and county data only,48.0,92.12752821176342
+Weather and county data only,50.0,92.68785894254869
+Gust forecast alone (ranking),2.0,19.60577801748079
+Gust forecast alone (ranking),4.0,32.17851533307282
+Gust forecast alone (ranking),6.0,39.80319201001215
+Gust forecast alone (ranking),8.0,46.536917562566785
+Gust forecast alone (ranking),10.0,52.252329867115705
+Gust forecast alone (ranking),12.0,57.127480944655325
+Gust forecast alone (ranking),14.000000000000002,61.03855898560088
+Gust forecast alone (ranking),16.0,63.894306717514674
+Gust forecast alone (ranking),18.0,66.76074717736702
+Gust forecast alone (ranking),20.0,69.29294761910889
+Gust forecast alone (ranking),22.0,71.76627183467873
+Gust forecast alone (ranking),24.0,73.49281106026416
+Gust forecast alone (ranking),26.0,75.56921697651404
+Gust forecast alone (ranking),28.000000000000004,77.31316999945506
+Gust forecast alone (ranking),30.0,79.06572665088768
+Gust forecast alone (ranking),32.0,80.32328151907576
+Gust forecast alone (ranking),34.0,81.77959574563555
+Gust forecast alone (ranking),36.0,83.02299842196571
+Gust forecast alone (ranking),38.0,84.19200231579357
+Gust forecast alone (ranking),40.0,85.31516257340591
+Gust forecast alone (ranking),42.0,86.78388648184894
+Gust forecast alone (ranking),44.0,87.9176923070968
+Gust forecast alone (ranking),46.0,88.7393882741857
+Gust forecast alone (ranking),48.0,89.598251845721
+Gust forecast alone (ranking),50.0,90.37624801998288
+Customers only (largest counties first),2.0,16.054610932301802
+Customers only (largest counties first),4.0,24.832662451357052
+Customers only (largest counties first),6.0,33.823795050267364
+Customers only (largest counties first),8.0,40.73908560511143
+Customers only (largest counties first),10.0,47.3549810042437
+Customers only (largest counties first),12.0,52.304311888519415
+Customers only (largest counties first),14.000000000000002,56.5463687072836
+Customers only (largest counties first),16.0,60.33680566758253
+Customers only (largest counties first),18.0,63.477302689446056
+Customers only (largest counties first),20.0,65.78606485077799
+Customers only (largest counties first),22.0,68.01091514531282
+Customers only (largest counties first),24.0,70.48110482874543
+Customers only (largest counties first),26.0,72.50186794324205
+Customers only (largest counties first),28.000000000000004,74.81165618585331
+Customers only (largest counties first),30.0,76.58116579983097
+Customers only (largest counties first),32.0,78.0369696715808
+Customers only (largest counties first),34.0,79.43350174803257
+Customers only (largest counties first),36.0,80.76600813593927
+Customers only (largest counties first),38.0,81.92440936444208
+Customers only (largest counties first),40.0,83.52737907855159
+Customers only (largest counties first),42.0,84.70541042493467
+Customers only (largest counties first),44.0,85.80317479146784
+Customers only (largest counties first),46.0,86.6694287951126
+Customers only (largest counties first),48.0,87.83397417309139
+Customers only (largest counties first),50.0,88.6075413858884
+Perfect foresight,2.0,32.766640632129686
+Perfect foresight,4.0,46.717692214107515
+Perfect foresight,6.0,55.724788852747736
+Perfect foresight,8.0,62.47688018858478
+Perfect foresight,10.0,67.7781104269554
+Perfect foresight,12.0,71.99579435009801
+Perfect foresight,14.000000000000002,75.35053955771963
+Perfect foresight,16.0,78.24401292909691
+Perfect foresight,18.0,80.75621463636048
+Perfect foresight,20.0,82.89860072275647
+Perfect foresight,22.0,84.70940845986726
+Perfect foresight,24.0,86.28781391089423
+Perfect foresight,26.0,87.70581605616565
+Perfect foresight,28.000000000000004,88.98149646680812
+Perfect foresight,30.0,90.11671628496421
+Perfect foresight,32.0,91.14375839087681
+Perfect foresight,34.0,92.06669886303152
+Perfect foresight,36.0,92.90071398290316
+Perfect foresight,38.0,93.65521264470419
+Perfect foresight,40.0,94.34870874441047
+Perfect foresight,42.0,94.97694845172379
+Perfect foresight,44.0,95.52977219878208
+Perfect foresight,46.0,96.05065197297817
+Perfect foresight,48.0,96.53233331908969
+Perfect foresight,50.0,96.97297790024062

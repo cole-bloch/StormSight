@@ -1,0 +1,134 @@
+{
+ "bg.png": [
+  1800,
+  1200
+ ],
+ "boundary_ian.png": [
+  1080,
+  1080
+ ],
+ "calibration.png": [
+  2103,
+  1206
+ ],
+ "chance.png": [
+  1717,
+  200
+ ],
+ "checks.png": [
+  2575,
+  1091
+ ],
+ "diagram.png": [
+  2820,
+  1116
+ ],
+ "gta_league.png": [
+  3114,
+  1868
+ ],
+ "gta_map.jpg": [
+  900,
+  1255
+ ],
+ "headline.png": [
+  2058,
+  1140
+ ],
+ "ian_maps.png": [
+  1892,
+  964
+ ],
+ "ingredients.png": [
+  2989,
+  998
+ ],
+ "leads.png": [
+  2141,
+  1360
+ ],
+ "loss1.png": [
+  1659,
+  102
+ ],
+ "loss1b.png": [
+  751,
+  205
+ ],
+ "loss2.png": [
+  1047,
+  79
+ ],
+ "loss2b.png": [
+  1774,
+  175
+ ],
+ "loss3.png": [
+  821,
+  166
+ ],
+ "loss4.png": [
+  1030,
+  211
+ ],
+ "loss5.png": [
+  1003,
+  168
+ ],
+ "mark_coverage.png": [
+  1417,
+  976
+ ],
+ "mark_scenarios.png": [
+  2010,
+  2213
+ ],
+ "metric1.png": [
+  1004,
+  166
+ ],
+ "metric2.png": [
+  835,
+  167
+ ],
+ "models_table.png": [
+  2130,
+  675
+ ],
+ "overfit.png": [
+  2097,
+  933
+ ],
+ "paths_ian.png": [
+  1023,
+  1127
+ ],
+ "sat_inputs.png": [
+  1936,
+  1037
+ ],
+ "sat_ir.png": [
+  885,
+  885
+ ],
+ "target.png": [
+  1066,
+  168
+ ],
+ "timeline.png": [
+  2130,
+  460
+ ],
+ "track_error.png": [
+  1388,
+  861
+ ],
+ "tracks.png": [
+  1255,
+  1127
+ ],
+ "unet_examples.png": [
+  1280,
+  1280
+ ]
+}

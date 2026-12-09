@@ -1,0 +1,9 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+Unified, readings (trees)                            removed 65.67 hit 63.1  vs two-stage -3.62 [-6.46, -1.73]  vs weather +0.63 [-1.31, +2.46]  (114 s)
+Unified, embedding (trees)                           removed 65.45 hit 61.1  vs two-stage -3.84 [-6.68, -1.73]  vs weather +0.41 [-1.94, +2.55]  (114 s)
+Unified, readings + embedding (trees)                removed 65.43 hit 61.7  vs two-stage -3.87 [-6.87, -1.63]  vs weather +0.38 [-1.83, +2.65]  (97 s)
+Unified, readings, no land maps (trees)              removed 65.68 hit 62.3  vs two-stage -3.62 [-6.59, -1.68]  vs weather +0.63 [-1.31, +2.57]  (64 s)
+Straight-line path, no forecast model (reference)    removed 62.70 hit 57.5  vs two-stage -6.59 [-11.25, -3.67]  vs weather -2.34 [-6.13, +0.66]  (75 s)
+Weather + county + land, no storm input              removed 65.34 hit 61.5  vs two-stage -3.95 [-5.81, -2.52]  vs weather +0.30 [-0.06, +0.66]  (65 s)
+Two-stage, single forecast path + land maps          removed 69.10 hit 70.1  vs two-stage -0.19 [-1.32, +1.16]  vs weather +4.06 [+2.14, +6.28]  (72 s)

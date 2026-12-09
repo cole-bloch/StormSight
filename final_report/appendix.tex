@@ -1,0 +1,201 @@
+\section{Further detail on data, models and training}
+\label{app:details}
+
+\paragraph{Target and selection.} Landfall is the first HURDAT2 landfall record at tropical-storm strength or above within 25\,km of a county of the contiguous United States. A storm is kept if its outage window lies wholly inside the EAGLE-I record and a Sentinel-2 scene exists before its landfall, which leaves 46 storms from 2016 to 2025 (three to eleven per year). A county is paired with a storm when its centre lies within 300\,km of the part of the track at 34\,kt or above. Outage readings that are almost exactly double both of their neighbours in time are replaced by the larger neighbour, and the customer count of a county is fixed across storms. Of the 10,567 cases, 1,739 (16.5\%) have more than 20\% of customers out and 761 more than 50\%; the mean share is 11.8\% and the median 2.7\%.
+
+\paragraph{Forecast time.} At the 12\,h setting StormSight's forecast is made from the last six-hourly satellite reading at or before twelve hours ahead of landfall, which is in practice 15 hours before landfall at the median (range 4.5 to 17.75 hours). The NOAA-fed model uses the latest advisory issued at least twelve hours before landfall (13 hours at the median).
+
+\paragraph{Satellite network.} Input: GridSat-B1 brightness temperatures in the infrared window and water-vapour channels, a $192\times192$ pixel crop (about 1,500\,km), with the latitude of the crop as an extra number. Architecture: a $5\times5$ stem followed by four stages of two residual blocks (widths 32 to 256), global mean and max pooling, and a two-layer head with sixteen outputs; 2.93 million weights. Training: 6,551 pictures of 303 storms (2000 to 2017), AdamW \citep{loshchilov2019adamw} with learning rate $10^{-3}$, one-cycle schedule, batch 64, 40 epochs, random shifts of the crop of up to 150\,km whose size is the regression target for the centre. When the network follows a storm it centres each new crop on the extrapolation of its own two previous positions; only the first crop of a storm is centred on the recorded position. Held-out errors on 156 storms of 2018 to 2025: centre 59.6\,km, peak wind 7.7\,kt, pressure 5.1\,mb, and wind reach 32, 9 and 3 nautical miles at 34, 50 and 64\,kt.
+
+\paragraph{Boundary tracker.} Input: six channels (infrared and water vapour at $t$, $t-3$\,h and $t-6$\,h) on a fixed box over the western Atlantic. Architecture: a U-Net of width 32 with four down-sampling steps and five output maps (cloud shield, three wind zones and a centre map); 7.8 million weights. Wind-zone labels are drawn from the HURDAT2 wind radii in four quadrants; cloud-shield labels are built from the infrared picture by thresholding cold cloud connected to the storm's centre and refining the edge with a watershed. Training: five folds by storm, with frames of 69 other hurricanes added to each training set; AdamW, batch 16, 30 epochs. Held-out overlap (intersection over union): shield 0.69, wind zones 0.34, 0.24 and 0.18. The tracker's measurements were available to the storm forecast for the 38 storms from 2018 onward, and the outage score is the same with and without them (69.0\% and 68.9\% before the land measures are added).
+
+\paragraph{Storm forecast.} The seven global models are the U.S.\ GFS and its ensemble mean, the Canadian model, the UK Met Office model and its ensemble mean, the ECMWF model and the U.S.\ Navy model; their storm positions are read from NOAA's public guidance archive, and a run is used only if it started at least six hours before the forecast time. Separate gradient-boosted regressors (300 trees, depth 4, learning rate 0.04) predict, for each of eight lead times, the correction to the models' mean position, the peak wind and twelve wind radii, in ten folds by storm over all 190 Atlantic storms of 2016 to 2025 with satellite readings. Table~\ref{tab:track} gives the resulting track error beside that of the official forecast.
+
+\begin{table}[H]
+  \caption{Mean position error of the storm forecast (km), out of fold. The last two columns compare StormSight with NOAA's official forecast on the cases where both exist.}
+  \label{tab:track}
+  \centering\small
+  \begin{tabular}{lcccccc}
+    \toprule
+    Lead time & Pictures only & GFS and GEFS only & StormSight (all cases) & StormSight & Official \\
+    \midrule
+    12 h & 121 & 57 & 54 & 52 & 44 \\
+    24 h & & & 80 & 76 & 68 \\
+    48 h & & & 140 & 130 & 119 \\
+    72 h & 807 & 264 & 229 & 204 & 185 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Simulated paths.} For each of the 200 paths one forecast case of another storm is drawn, and its whole sequence of errors (the error of the reading at the forecast time and of the forecast at each lead, in position and wind) is rotated to the heading of the storm at hand and added to its forecast.
+
+\paragraph{Outage model.} Inputs (64): county size (3), utilities from EIA-861 (7), social vulnerability from the CDC index (5), transmission lines (2), coast and elevation (4), outage history from EAGLE-I over the 730 days before the storm (16), soil moisture (1), the gust forecast of the GEFS control run over the next 120 hours (6), the storm path (5), the storm's strength now (2), the chance of strong wind (4) and the land measures (9). The four XGBoost members share 300 trees, depth 4 and learning rate 0.05, and differ as follows: (i) target $\log_{10}(y+\epsilon)$, squared error; (ii) logit target, squared error; (iii) logit target, absolute error, weights equal to population density to the power 0.25; (iv) as (iii) with squared error and stronger regularisation. Each is fitted with five seeds; predictions are averaged in share units. The NOAA-fed model uses the same recipe with NOAA's advisory intensity, wind-speed probabilities and official track, and 200 paths simulated around that track.
+
+\paragraph{County U-Net.} Input: twelve Sentinel-2 bands at 10\,m; eight tiles of 2.56\,km per county (13,416 in all), each from the least cloudy scene in the 60 days before the county's first storm. Architecture: the same U-Net with two heads (eleven land classes and tree height). Training: 85\% of counties, 30 epochs; on the remaining counties pixel accuracy is 88.5\%, tree-height error 2.4\,m and class overlap 0.89 for trees, 0.85 for water, 0.80 for cropland, 0.59 for grassland and 0.57 for built-up land.
+
+\paragraph{Unified models.} The neural unified models join a 16-number summary of the whole picture, a 16-number summary of the encoder's feature map sampled at the county's position (zero with a flag for the 48\% of cases outside the picture) and the county's position relative to the storm to the tabular inputs, and pass them through two hidden layers of 128 units trained on the squared error of the logit. The number of epochs is chosen on an inner split of the training storms and nothing is chosen on held-out storms.
+
+\paragraph{Compute.} All work was done on one Apple M4 Pro laptop. Training takes 13 minutes for the satellite network, 2 hours 40 minutes for the five folds of the boundary tracker and 2.5 hours for the county U-Net; one leave-one-storm-out run of the outage model (920 fits) takes 10 to 25 minutes, and the end-to-end unified network about 40 minutes.
+
+\section{Leakage, overfitting and an example}
+\label{app:checks}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\linewidth]{checks.png}\hfill
+  \includegraphics[width=0.45\linewidth]{overfit.png}
+  \caption{Left: accuracy when the storm's path is exchanged. A wrong path, whether another storm's or the storm's own scrambled among its counties, is worse than no storm information, and the forecast path does almost as well as the true one. Right: error removed on the training storms and under three ways of holding storms out.}
+  \label{fig:checks}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{ian_maps.png}
+  \caption{Hurricane Ian (2022): real outages beside the forecasts made 15 hours before landfall by models trained on the other 45 storms. Darker counties lost more power.}
+  \label{fig:ian}
+\end{figure}
+
+A read-only audit of the code looked for look-ahead, for forbidden NOAA products and for held-out answers reaching a model, and found none. It raised the points that follow, each of which was measured. StormSight's picture is newer than the data behind NOAA's advisory in 17 storms; a rerun in which it is never newer, and every weather-model run is at least twelve hours old, scores 68.4\% and 70.2\%, a difference from the NOAA-fed model of $-0.2$ ($-2.1$ to $+2.0$). In seven storms the forecast is made at the storm's first picture; without them the scores are 70.4\% against 69.6\%. When no storm from later in the same season is allowed in training the scores are 69.2\% and 71.9\%, and with whole seasons held out they are 69.0\% and 73.4\% for StormSight and 68.1\% and 68.2\% for the NOAA-fed model.
+
+\paragraph{Forecast ranges and an invented place.} Simulating many paths yields a range for each county rather than one number. In a separate model built on storm scenarios, 80\% ranges contained the real outcome 75 to 82\% of the time across forecast times from 72 to 12 hours, against 67 to 74\% for quantile regression with boosted trees (Figure~\ref{fig:ranges}). The same model was applied to an invented place with no outage records, a fictional copy of Florida whose six regions borrow the trees, housing and grid data of the real counties they imitate, placed where each of the 46 hurricanes came ashore. The forecasts behave sensibly, fading to 2 to 3\% without power once a storm passes 300\,km away, but none of this can be checked against real records, and a fuller study with synthetic counties is left to later work.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.36\linewidth]{mark_coverage.png}\hfill
+  \includegraphics[width=0.2\linewidth]{gta_map.jpg}\hfill
+  \includegraphics[width=0.4\linewidth]{gta_league.png}
+  \caption{Forecast ranges. Left: how often the real outcome fell inside the 80\% range. Middle and right: the invented region and the outages forecast for it when each real hurricane is replayed over it.}
+  \label{fig:ranges}
+\end{figure}
+
+\clearpage
+\section{Every storm}
+\label{app:storms}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{storm_grid_maps_1.png}
+  \caption{Real outage map (left of each pair) and StormSight forecast (right) on one colour scale, with the real path in black and the forecast path in blue. Storms 1 to 12.}
+  \label{fig:maps1}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{storm_grid_maps_2.png}
+  \caption{As Figure~\ref{fig:maps1}, storms 13 to 24.}
+  \label{fig:maps2}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{storm_grid_maps_3.png}
+  \caption{As Figure~\ref{fig:maps1}, storms 25 to 36.}
+  \label{fig:maps3}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth,height=0.88\textheight,keepaspectratio]{storm_grid_maps_4.png}
+  \caption{As Figure~\ref{fig:maps1}, storms 37 to 46.}
+  \label{fig:maps4}
+\end{figure}
+
+{\footnotesize\setlength{\tabcolsep}{2.5pt}
+\input{tables/storms.tex}
+}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{comparable_storms.png}
+  \caption{Storms with comparable wind inputs and different outages.}
+  \label{fig:comparable}
+\end{figure}
+
+Across the 46 storms, 16\% of the variance of the outage share (on the logit scale) lies between storms and 84\% between counties within a storm; after StormSight's forecast is subtracted, 7\% of the remaining error variance lies between storms. Among comparable pairs of storms whose outcomes differ by two points or more, the worse storm had wetter soil in 51\% of pairs, more tree cover in 50\%, denser counties in 55\% and a worse outage history in 58\%.
+
+\clearpage
+\section{What drives the forecast: full tables}
+\label{app:drivers}
+
+\begin{table}[H]
+  \caption{Unified and two-stage models on 46 held-out storms.}
+  \label{tab:unified}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{tables/unified.tex}}
+\end{table}
+
+\begin{table}[H]
+  \caption{Contribution of each group of inputs. $n$ is the number of inputs in the group; the shuffled column is the change in error removed when the group is permuted in the fitted model.}
+  \label{tab:ablation}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{tables/ablation.tex}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{attribution_inputs.png}
+  \caption{The 25 inputs with the largest contributions on held-out storms. Arrows give the direction in which the input moves the forecast.}
+  \label{fig:attribution}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{shap_terrain.png}
+  \caption{Contribution of three land measures, and of the gust forecast, to each held-out forecast against the value of the input, for the windiest quarter of cases and the rest.}
+  \label{fig:shap}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{simple_models.png}
+  \caption{Rules, small decision trees and linear models against the full model, all scored on held-out storms.}
+  \label{fig:simple}
+\end{figure}
+
+\begin{table}[H]
+  \caption{Simple models on 46 held-out storms.}
+  \label{tab:simple}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{tables/simple.tex}}
+\end{table}
+
+\input{tables/terrain_main.tex}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{terrain_by_wind.png}
+  \caption{Within-storm rank correlation between terrain and outages, separately for counties outside the storm's 39\,mph zone, between 39 and 58\,mph, and inside the 58\,mph zone.}
+  \label{fig:terrainwind}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{terrain_ablation.png}
+  \caption{Ablation of the county U-Net's output, one terrain type at a time.}
+  \label{fig:terrainabl}
+\end{figure}
+
+\begin{table}[H]
+  \caption{Ablation of the county U-Net's output. The model without land measures scores 69.04\% and 70.5\%.}
+  \label{tab:terrainabl}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{tables/terrain_ablation.tex}}
+\end{table}
+
+{\footnotesize
+\input{tables/correlations.tex}
+}
+
+\section{Decision-oriented scoring: further tables}
+\label{app:policy}
+
+\begin{table}[H]
+  \caption{Warning rules on 46 held-out storms. A county is severe when more than 20\% of its customers lose power.}
+  \label{tab:warnings}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{tables/warnings.tex}}
+\end{table}
+
+\begin{table}[H]
+  \caption{Forecast quality across groups of counties (lowest and highest quarter of counties on each measure). Brackets are 95\% intervals over storms.}
+  \label{tab:equity}
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{tables/equity.tex}}
+\end{table}

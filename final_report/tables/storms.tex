@@ -1,0 +1,53 @@
+\begin{longtable}{@{}lrrcccrl@{}}
+\caption{Every storm in the study. Customers out are summed over counties (real, StormSight, NOAA-fed). ``Severe'' counts counties with more than 20\% of customers out and how many of them are in StormSight's pooled top list. Error is the density-weighted mean absolute error in customers per 100 for StormSight, the NOAA-fed model and the model without storm input. The rank correlation is between forecast and real outage within the storm.}\label{tab:storms}\\
+\toprule Storm & Wind & Counties & \multicolumn{1}{c}{Customers out} & Severe & Error & Rank & Best \\
+ & (mph) & & \multicolumn{1}{c}{real / StormSight / NOAA-fed} & real / found & SS / NOAA / none & corr. & \\ \midrule \endfirsthead
+\toprule Storm & Wind & Counties & \multicolumn{1}{c}{Customers out} & Severe & Error & Rank & Best \\ \midrule \endhead
+\bottomrule \endfoot
+Colin 2016 & 52 & 266 & 188\,k / 161\,k / 204\,k & 5 / 0 & 1.4 / 1.6 / 1.8 & 0.51 & StormSight \\
+Hermine 2016 & 81 & 418 & 878\,k / 946\,k / 790\,k & 37 / 23 & 1.4 / 1.3 / 2.2 & 0.74 & NOAA-fed \\
+Matthew 2016 & 86 & 228 & 3.43\,M / 1.81\,M / 1.48\,M & 103 / 71 & 16.2 / 18.4 / 16.7 & 0.84 & StormSight \\
+Cindy 2017 & 52 & 148 & 91\,k / 77\,k / 87\,k & 4 / 0 & 1.5 / 1.6 / 1.5 & 0.71 & StormSight \\
+Emily 2017 & 58 & 55 & 113\,k / 147\,k / 89\,k & 0 / 0 & 0.9 / 0.8 / 0.9 & 0.30 & NOAA-fed \\
+Harvey 2017 & 132 & 189 & 265\,k / 228\,k / 637\,k & 18 / 4 & 3.8 / 6.0 / 3.9 & 0.68 & StormSight \\
+Irma 2017 & 132 & 250 & 8.36\,M / 6.66\,M / 5.80\,M & 162 / 134 & 21.5 / 22.6 / 23.4 & 0.87 & StormSight \\
+Nate 2017 & 86 & 172 & 139\,k / 173\,k / 294\,k & 6 / 1 & 2.7 / 4.0 / 3.0 & 0.54 & StormSight \\
+Alberto 2018 & 46 & 98 & 102\,k / 41\,k / 43\,k & 7 / 1 & 3.0 / 3.1 / 3.1 & 0.58 & StormSight \\
+Gordon 2018 & 52 & 158 & 203\,k / 223\,k / 165\,k & 4 / 2 & 1.4 / 1.5 / 1.4 & 0.54 & Weather only \\
+Florence 2018 & 92 & 256 & 1.03\,M / 742\,k / 842\,k & 36 / 30 & 4.6 / 5.0 / 5.8 & 0.72 & StormSight \\
+Michael 2018 & 161 & 593 & 2.65\,M / 1.62\,M / 1.73\,M & 176 / 89 & 4.8 / 5.0 / 5.0 & 0.77 & StormSight \\
+Barry 2019 & 75 & 177 & 350\,k / 255\,k / 187\,k & 22 / 11 & 3.1 / 3.4 / 4.5 & 0.74 & StormSight \\
+Dorian 2019 & 98 & 140 & 718\,k / 546\,k / 492\,k & 35 / 20 & 5.3 / 4.5 / 5.4 & 0.75 & NOAA-fed \\
+Imelda 2019 & 46 & 67 & 119\,k / 53\,k / 43\,k & 4 / 0 & 2.1 / 2.3 / 2.3 & 0.60 & StormSight \\
+Bertha 2020 & 52 & 100 & 103\,k / 68\,k / 60\,k & 0 / 0 & 1.8 / 1.7 / 1.8 & 0.36 & NOAA-fed \\
+Cristobal 2020 & 52 & 224 & 251\,k / 153\,k / 183\,k & 11 / 1 & 2.0 / 2.1 / 2.2 & 0.58 & StormSight \\
+Fay 2020 & 52 & 217 & 286\,k / 240\,k / 262\,k & 0 / 0 & 0.6 / 0.6 / 1.0 & 0.36 & NOAA-fed \\
+Hanna 2020 & 92 & 41 & 290\,k / 326\,k / 235\,k & 10 / 8 & 8.2 / 8.5 / 8.9 & 0.67 & StormSight \\
+Isaias 2020 & 92 & 524 & 5.54\,M / 1.87\,M / 1.84\,M & 129 / 63 & 7.7 / 7.2 / 8.0 & 0.72 & NOAA-fed \\
+Laura 2020 & 150 & 253 & 1.10\,M / 1.04\,M / 1.24\,M & 70 / 61 & 6.7 / 7.5 / 6.8 & 0.77 & StormSight \\
+Sally 2020 & 109 & 166 & 708\,k / 500\,k / 361\,k & 22 / 14 & 5.7 / 6.4 / 7.9 & 0.65 & StormSight \\
+Beta 2020 & 52 & 80 & 64\,k / 75\,k / 86\,k & 0 / 0 & 0.9 / 1.0 / 1.0 & 0.47 & StormSight \\
+Delta 2020 & 98 & 205 & 915\,k / 847\,k / 830\,k & 63 / 53 & 5.5 / 4.6 / 7.2 & 0.84 & NOAA-fed \\
+Zeta 2020 & 115 & 848 & 3.77\,M / 3.60\,M / 3.08\,M & 140 / 107 & 3.8 / 3.8 / 4.2 & 0.72 & StormSight \\
+Eta 2020 & 63 & 203 & 319\,k / 500\,k / 411\,k & 8 / 0 & 2.7 / 2.3 / 2.7 & 0.46 & NOAA-fed \\
+Claudette 2021 & 46 & 347 & 276\,k / 260\,k / 224\,k & 12 / 0 & 1.8 / 1.7 / 1.8 & 0.48 & NOAA-fed \\
+Danny 2021 & 40 & 112 & 47\,k / 46\,k / 49\,k & 1 / 0 & 1.1 / 1.1 / 1.1 & 0.24 & StormSight \\
+Elsa 2021 & 63 & 676 & 1.25\,M / 661\,k / 799\,k & 26 / 1 & 1.2 / 1.3 / 1.2 & 0.44 & Weather only \\
+Fred 2021 & 63 & 180 & 180\,k / 122\,k / 103\,k & 9 / 3 & 1.6 / 1.6 / 1.6 & 0.57 & NOAA-fed \\
+Henri 2021 & 63 & 92 & 268\,k / 330\,k / 472\,k & 1 / 1 & 0.6 / 0.7 / 0.6 & 0.61 & StormSight \\
+Ida 2021 & 150 & 389 & 1.95\,M / 1.72\,M / 1.82\,M & 53 / 47 & 1.4 / 1.4 / 1.8 & 0.64 & StormSight \\
+Mindy 2021 & 58 & 151 & 128\,k / 83\,k / 72\,k & 10 / 0 & 1.6 / 1.6 / 1.6 & 0.49 & NOAA-fed \\
+Nicholas 2021 & 75 & 98 & 539\,k / 231\,k / 162\,k & 10 / 6 & 6.4 / 6.9 / 7.0 & 0.57 & StormSight \\
+Colin 2022 & 40 & 151 & 212\,k / 102\,k / 187\,k & 5 / 0 & 2.2 / 2.4 / 2.3 & 0.38 & StormSight \\
+Ian 2022 & 127 & 201 & 3.93\,M / 4.37\,M / 3.12\,M & 59 / 24 & 13.2 / 14.1 / 16.7 & 0.39 & StormSight \\
+Nicole 2022 & 75 & 146 & 561\,k / 1.66\,M / 1.23\,M & 7 / 5 & 12.2 / 9.5 / 17.4 & 0.73 & NOAA-fed \\
+Harold 2023 & 58 & 46 & 73\,k / 41\,k / 41\,k & 7 / 0 & 2.6 / 2.6 / 2.6 & 0.61 & Weather only \\
+Idalia 2023 & 115 & 292 & 954\,k / 817\,k / 700\,k & 59 / 43 & 3.4 / 3.1 / 4.6 & 0.74 & NOAA-fed \\
+Ophelia 2023 & 69 & 203 & 236\,k / 263\,k / 264\,k & 17 / 10 & 2.5 / 2.7 / 4.0 & 0.70 & StormSight \\
+Beryl 2024 & 92 & 130 & 2.90\,M / 1.36\,M / 1.55\,M & 41 / 32 & 12.4 / 11.3 / 12.2 & 0.82 & NOAA-fed \\
+Debby 2024 & 81 & 326 & 976\,k / 513\,k / 615\,k & 34 / 17 & 3.7 / 3.7 / 3.9 & 0.60 & NOAA-fed \\
+Francine 2024 & 104 & 115 & 527\,k / 716\,k / 520\,k & 26 / 23 & 8.1 / 5.6 / 7.9 & 0.84 & NOAA-fed \\
+Helene 2024 & 138 & 664 & 5.88\,M / 5.41\,M / 4.58\,M & 255 / 219 & 9.8 / 12.1 / 11.4 & 0.86 & StormSight \\
+Milton 2024 & 115 & 50 & 3.60\,M / 2.61\,M / 2.70\,M & 31 / 27 & 13.7 / 15.0 / 21.5 & 0.84 & StormSight \\
+Chantal 2025 & 52 & 122 & 176\,k / 233\,k / 179\,k & 4 / 0 & 2.4 / 2.1 / 2.9 & 0.37 & NOAA-fed \\
+\end{longtable}

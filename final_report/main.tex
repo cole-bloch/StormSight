@@ -1,0 +1,263 @@
+\documentclass{article}
+
+% The template's "preprint" option prints the author names and a neutral footer.
+% For an anonymous submission replace it by \usepackage[main]{neurips_2026}.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\graphicspath{{figures/}}
+
+\newcommand{\ci}[2]{($#1$ to $#2$)}
+\newcommand{\pp}{\,pp}
+
+\title{StormSight: Forecasting County-Level Hurricane Power Outages from Satellite Imagery, and What the Forecasts Reveal about Where the Grid Fails}
+
+\author{%
+  Anthony Ginzburg \And Cole Bloch \And Mark Hrytchak \\
+  STAT 4243, December 2026
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Utilities and emergency managers must decide where to send repair crews before a hurricane arrives, and they must do so with a forecast of the storm rather than of its consequences. This paper presents StormSight, a chain of five models that turns satellite pictures of a storm, the forecasts of everyday global weather models and public records about each county into a forecast of the peak share of customers who will lose power in every county in the storm's reach, without using any of the specialised hurricane forecasts issued by the National Oceanic and Atmospheric Administration (NOAA). On 46 storms that struck the United States between 2016 and 2025, each forecast by models that never saw it, StormSight removes 69.3\% of the error of a simple guess and finds the hardest-hit counties with a hit rate of 71.2\%, against 68.5\% and 67.4\% for the same outage model fed NOAA's official forecast, a margin whose 95\% interval includes zero. The paper then asks what the forecasts teach beyond their accuracy. Staging crews in the tenth of counties ranked highest reaches 60\% of the customers who go on to lose power, against 47\% when the largest counties are chosen. Single models that go from the satellite picture straight to outages gain nothing over a model with no storm information, so with only 46 storms the storm forecast must remain a separate step. The gust forecast, the county's history of outages and the storm's path carry the forecast, and land maps drawn by a U-Net show that counties with more and taller trees lose more power at the same wind, twice as steeply inside the zone of 58\,mph winds.
+\end{abstract}
+
+\section{Introduction}
+
+A hurricane that makes landfall in the United States can leave millions of households without electricity for days, and the length of that interruption depends in large part on decisions taken before the wind arrives: how many line crews are requested from neighbouring utilities, in which counties they wait, and which communities are told to prepare for a long outage. Those decisions are made from a forecast of the storm, yet what the decision maker needs is a forecast of its consequences, county by county, early enough for crews to travel.
+
+The official forecast of the storm comes from NOAA's National Hurricane Center, which combines supercomputer simulations built for hurricanes, reconnaissance flights and the judgement of expert forecasters. This paper asks whether a far simpler chain of models, built from satellite pictures, deep learning and the everyday global weather forecasts published for all purposes, can forecast county outages as well as a model that is handed the official forecast, and then, at greater length, what such a forecast reveals about where and why the grid fails. On the first question the home-made chain, called StormSight, scores slightly higher than the NOAA-fed model across 46 storms, although so few storms cannot establish that the difference is real. The answers to the second question are the paper's main contributions:
+\begin{itemize}
+  \item \textbf{A forecast that is useful for staging crews.} A tenth of the counties, chosen by the forecast, holds 60\% of the customers who lose power, close to the 68\% of perfect foresight (Section~\ref{sec:decision}).
+  \item \textbf{Evidence that the two-stage design is necessary at this scale.} Six unified models that map satellite readings or the picture itself directly to outages do no better than a model with no storm information (Section~\ref{sec:unified}).
+  \item \textbf{An account of what drives outages.} Retraining ablations, attribution on held-out storms, rank correlations and a spatial regression agree that forecast gusts, a county's outage history and the storm path matter most, and that tree cover and tree height, mapped by a U-Net from Sentinel-2 imagery, are tied to more outages at the same wind (Sections~\ref{sec:drivers} and~\ref{sec:terrain}).
+  \item \textbf{A storm-by-storm record.} Pictures, maps and a summary of all 46 storms show that the forecast succeeds in the large events that account for most outages and misses isolated severe counties in weak storms (Section~\ref{sec:storms}).
+\end{itemize}
+
+\section{Related work}
+
+Statistical models of hurricane outages have a long history in the engineering literature, where regression and tree ensembles trained on a utility's own records predict outages from wind, soil and land cover \citep{han2009estimating,nateghi2011comparison,guikema2014predicting}; they take the storm's wind field as given, whereas the present work builds the storm forecast itself from public imagery and evaluates on the national EAGLE-I record \citep{brelsford2024eaglei}. Reading a storm from satellite imagery descends from the Dvorak technique \citep{dvorak1975tropical} and has been taken up by convolutional networks \citep{pradhan2018tropical}, and learned weather models \citep{lam2023graphcast,bi2023pangu} now produce track forecasts without physical simulation. The outage model is explained with Shapley values for trees \citep{lundberg2017shap,lundberg2020treeshap}, permutation importance \citep{breiman2001random} and spatial regression \citep{anselin1988spatial}.
+
+\section{Problem and data}
+\label{sec:data}
+
+\paragraph{Target.} For storm $s$ and county $c$ the quantity to be forecast is the peak share of customers without power,
+\begin{equation}
+  y_{s,c} \;=\; \max_{t \in W_s} \frac{\text{customers out}_{c}(t)}{\text{customers}_{c}},
+\end{equation}
+where $W_s$ runs from one day before landfall to seven days after it and the customer count of a county is held fixed. Outage counts, reported every fifteen minutes, come from the EAGLE-I records assembled by Oak Ridge National Laboratory \citep{brelsford2024eaglei}.
+
+\paragraph{Storms and counties.} The study covers the 46 tropical storms and hurricanes that struck the United States from 2016 to 2025 and the 1,677 counties in 33 states and the District of Columbia whose centres lay within 300\,km of a storm's track, which gives 10,567 storm-and-county cases. The record of where each storm actually went, HURDAT2 \citep{landsea2013hurdat2}, is used only to train the storm models and to grade them. Figure~\ref{fig:grid} shows every storm at the moment its forecast is made.
+
+\paragraph{Inputs.} Four kinds of public data enter the chain (Figure~\ref{fig:pipeline}): infrared and water-vapour pictures of the storm every three hours from the GridSat-B1 archive \citep{knapp2011gridsat}; the forecast tracks of seven everyday global weather models; a table of weather and county facts for the outage model, comprising forecast gusts and soil moisture, the county's size, its utilities, measures of social vulnerability \citep{flanagan2011svi}, power lines, coast and elevation, and its history of outages before the storm; and Sentinel-2 photographs of the land \citep{drusch2012sentinel2} taken before each county's first storm.
+
+\paragraph{The rule on NOAA products.} Anything observed at the time of the forecast may be used, as may any general-purpose weather forecast, including NOAA's own global model. NOAA's hurricane-specific forecasts of the future, namely the official track, the wind-speed probabilities and the hurricane simulation models, may not. No model in the chain is trained with a NOAA forecast as its target.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{diagram.png}
+  \caption{The StormSight chain. No single model goes from a satellite picture to an outage forecast, so five are linked; arrows show what each passes on. Three are deep networks and two are gradient-boosted trees.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{Method: from pixels to county outages}
+\label{sec:method}
+
+\paragraph{1. Satellite network.} A convolutional network with residual blocks \citep{he2016resnet} with 2.9 million weights looks at a 1,500\,km picture of the storm in two channels, infrared and water vapour, and returns sixteen numbers: the position of the centre, the peak wind, the central pressure, and how far winds of 39, 58 and 74\,mph reach in each of four directions. It is trained on Atlantic storms from 2000 to 2017 against HURDAT2 with a Huber loss \citep{huber1964robust}, which is squared for small misses and linear for large ones,
+\begin{equation}
+  \mathcal{L}_1 = H(\hat{\mathbf c}-\mathbf c) + H(\hat v - v) + \tfrac12 H(\hat p - p) + \tfrac12\,\overline{H(\hat r - r)},
+\end{equation}
+for the centre $\mathbf c$, peak wind $v$, pressure $p$ and wind reach $r$. On the 156 later storms that it never saw it places the centre within 60\,km and the peak wind within 9\,mph on average; the 2016 and 2017 storms of the study are read by a copy trained on 2000 to 2015.
+
+\paragraph{2. Boundary tracker.} A U-Net \citep{ronneberger2015unet} colours the storm pixel by pixel, marking the cloud shield and the zones in which winds pass 39, 58 and 74\,mph, from six pictures taken at three successive times. Its loss, $\mathcal{L}_2 = 10\,\mathcal{L}_{\text{focal}} + \mathcal{L}_{\text{Dice}} + 5\,\mathcal{L}_{\text{centre}}$, joins a focal term \citep{lin2017focal}, which concentrates on hard pixels, a Dice term \citep{milletari2016vnet}, which rewards overlap so that small zones count as much as large ones, and a term for a map of the storm's centre. It is trained in five folds by storm, so that every storm is drawn by a network that never saw it; held out, its cloud shield overlaps the true one by 69\% and its far smaller wind zones by 18 to 34\%.
+
+\paragraph{3. Storm forecast.} The large-scale winds that steer a hurricane are carried by the global weather models, so the forecast of the storm's position, strength and wind reach from 6 to 72 hours ahead starts from the average $g$ of seven of them and uses gradient-boosted trees $f$ to learn a correction from the outputs of the first two steps, minimising the squared error $\lVert y - (g + f)\rVert^2$ against where the storm really went, in ten folds by storm. Three days ahead the path is off by 229\,km, against 807\,km from the pictures alone; it remains somewhat less accurate than the official forecast (52 against 44\,km at 12 hours on the same cases), a difference that Section~\ref{sec:results} shows to be immaterial for outages. Two hundred possible paths are then drawn for each storm from the errors that the forecast made on other storms, and each county's chance of 39, 58 and 74\,mph wind is the share of paths that place it inside the corresponding reach.
+
+\paragraph{4. Outage model.} Each path is reduced to five numbers per county: its distance from the path, the side of the path on which it lies, the storm's forward speed, the wind at closest approach and the storm's peak wind. The outage model is the average of four XGBoost models \citep{chen2016xgboost} of 300 trees each. One is fitted to the logarithm of the outage share and three to its logit, $t=\log\{(y+\epsilon)/(1-y+\epsilon)\}$ with $\epsilon=10^{-3}$; of the latter, two minimise the squared error $\sum w\,(t-f)^2$ and one the absolute error, and two of the three carry weights $w$ that grow with population density. It is trained on the true tracks of the other storms and, for the storm being forecast, is applied to each of the 200 simulated paths, whose answers are averaged.
+
+\paragraph{5. County U-Net.} A second U-Net reads twelve-band Sentinel-2 photographs and labels every 10\,m pixel with one of eleven land types and a tree height, trained with cross-entropy plus a Huber loss on height against the ESA WorldCover map \citep{zanaga2022worldcover} and a global canopy-height map \citep{tolan2024canopy}. On held-out counties it labels 88\% of pixels correctly and misses tree height by 2.4\,m. Nine measures per county are passed to the outage model, among them the share of land under trees, the share under trees taller than 10\,m, and the share of built-up land that lies within 30\,m of trees. Appendix~\ref{app:details} gives further detail on every step.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[height=2.7cm]{sat_ir.png}\hfill
+  \includegraphics[height=2.7cm]{boundary_ian.png}\hfill
+  \includegraphics[height=2.7cm]{paths_ian.png}\hfill
+  \includegraphics[height=2.7cm]{unet_examples.png}
+  \caption{What the deep networks see and produce, for Hurricane Ian (2022). From left: the infrared picture read by the satellite network; the boundary tracker's cloud shield (blue) and 39, 58 and 74\,mph wind zones (yellow, orange, red); the 200 simulated paths; and Sentinel-2 photographs beside the county U-Net's land maps (trees green, buildings red, grass yellow, crops pink, water blue).}
+  \label{fig:inputs}
+\end{figure}
+
+\section{Evaluation}
+\label{sec:eval}
+
+Every score comes from leave-one-storm-out cross-validation: each of the 46 storms is forecast by an outage model trained on the other 45, and every upstream model's output for a storm comes from a copy that never trained on it. Two scores are reported, both weighted by population density $w$ so that crowded counties count for more. \emph{Error removed} compares the model's weighted mean absolute error with that of a simple guess, the average outage share in all the other storms,
+\begin{equation}
+  \text{error removed} \;=\; 1 - \frac{\sum_{s,c} w_c\,\lvert \hat y_{s,c} - y_{s,c}\rvert}{\sum_{s,c} w_c\,\lvert \bar y_{-s} - y_{s,c}\rvert},
+\end{equation}
+so that 0\% is no better than the guess and 100\% is perfect. The \emph{hit rate} takes the $K$ cases with the highest forecasts, where $K=1{,}739$ is the number of cases in which more than 20\% of customers truly lost power, and reports the weighted share of them that truly did; random picks would score 8.7\%. Confidence intervals are 95\% percentile intervals from a bootstrap that redraws the 46 storms \citep{efron1993bootstrap}, and every comparison between two models is paired, computed on the same redrawn storms. Three models share one outage model and differ only in what they are told about the storm: \emph{weather and county data only} (nothing), \emph{StormSight} (its own forecast), and \emph{NOAA-fed} (NOAA's official track and wind probabilities).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy without NOAA's hurricane forecast}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.5\linewidth]{headline.png}\hfill
+  \includegraphics[width=0.37\linewidth]{leads.png}
+  \caption{Left: scores over 46 unseen storms for the forecast made at the 12\,h setting (in practice about 15 hours before landfall), with 95\% intervals, and the paired gap between StormSight and the NOAA-fed model. Right: the same scores for forecasts made from 6 hours to 2 days before landfall.}
+  \label{fig:headline}
+\end{figure}
+
+\begin{table}[!t]
+  \caption{Scores on 46 held-out storms (10,567 cases). Differences are paired over storms; brackets are 95\% intervals.}
+  \label{tab:headline}
+  \centering\small
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    Storm information given to the outage model & Error removed & Hit rate & vs.\ no storm input & vs.\ NOAA-fed \\
+    \midrule
+    None (weather and county data only) & 65.0\% & 61.3\% & & $-3.5$ \ci{-5.6}{-1.5} \\
+    StormSight, one forecast path & 69.1\% & 69.2\% & $+4.1$ \ci{+2.1}{+6.3} & $+0.6$ \ci{-0.8}{+2.3} \\
+    StormSight, 200 paths and wind chances & 69.0\% & 70.5\% & $+4.0$ \ci{+2.6}{+5.9} & $+0.5$ \ci{-0.8}{+2.1} \\
+    \textbf{StormSight, with county U-Net (final)} & \textbf{69.3\%} & \textbf{71.2\%} & $+4.3$ \ci{+2.8}{+6.2} & $+0.8$ \ci{-0.6}{+2.4} \\
+    NOAA's official hurricane forecast & 68.5\% & 67.4\% & $+3.5$ \ci{+1.5}{+5.6} & \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+StormSight removes 69.3\% of the simple guess's error and has a hit rate of 71.2\%, against 68.5\% and 67.4\% for the NOAA-fed model (Table~\ref{tab:headline}, Figure~\ref{fig:headline}); it is the more accurate of the two on 28 of the 46 storms. The paired gap is $+0.8$ points of error removed \ci{-0.6}{+2.4} and $+3.7$ points of hit rate \ci{-1.1}{+8.4}, so the proper statement is that a forecast built without NOAA's hurricane products serves the outage model at least as well as the official one, not that it is proven better. What is established is the value of knowing about the storm at all, which is worth $4.3$ points of error removed, a 12\% smaller average miss. The same ordering holds at every forecast time from six hours to two days before landfall. Simulating many paths also gives each county a range rather than one number, an extension described in Appendix~\ref{app:checks}.
+
+Three checks, shown in Appendix~\ref{app:checks}, support the reading that the score comes from the storm's path and not from a leak of the answer. Giving a storm another storm's path, or scrambling its own path among its counties, scores worse than giving no path at all (61.6\% and 62.1\%), while the storm's true track is worth only 0.4 points more than the forecast one. The model removes 76\% of the error on storms it trained on and 69\% on held-out storms, which is why only held-out scores are reported. Figure~\ref{fig:ian} maps the forecast for Hurricane Ian.
+
+\subsection{All 46 storms}
+\label{sec:storms}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.64\linewidth]{storm_grid_satellite.png}
+  \caption{Every storm in the study at the moment its forecast is made, in the infrared channel read by the satellite network, labelled with its landfall wind and the hours remaining before landfall. The pictures range from clear eyes (Michael 2018, Laura 2020, Ian 2022) to loose clusters of cloud with no visible centre (Emily 2017, Imelda 2019, Danny 2021). Real and forecast outage maps for every storm follow in Figures~\ref{fig:maps1} to~\ref{fig:maps4}.}
+  \label{fig:grid}
+\end{figure}
+
+Figure~\ref{fig:grid} shows the satellite picture of every storm, Appendix~\ref{app:storms} places the real outage map of each beside StormSight's forecast, and Table~\ref{tab:storms} summarises each in one line. Read together they show a forecast that works where it matters most and has a clear blind spot. Outages are concentrated in a few storms: thirteen put more than a million customers out and together account for 80\% of all customers out. In the seventeen storms with thirty or more severely hit counties, 71\% of those counties appear in the forecast's top list, whereas in the nineteen storms with between one and twelve such counties only 22\% do, so isolated severe outages in weak storms are mostly missed and still call for human judgement. The forecast total across a storm tracks the real total closely in relative terms, with a correlation of 0.93 across storms, but it is too low in absolute terms: summed over all storms StormSight forecasts 44.5 million customers out against 56.6 million in reality (79\%), and Isaias (2020), whose outages fell in the dense Northeast far up the path, is forecast at a third of its true size.
+
+Storms that look alike before landfall do not always cause alike outages: among the 166 pairs of storms with closely matching wind inputs, 62 differ by five or more points in the share of customers out near the path (Beryl in 2024, with 62\% out, against Nate in 2017, with 4\%), and StormSight names the worse storm of the pair in 74\% of those cases yet forecasts only about a quarter of the gap (Appendix~\ref{app:storms}).
+
+\subsection{A single unified model against the two-stage design}
+\label{sec:unified}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.56\linewidth]{unified.png}
+  \caption{Unified models, which go from the satellite network straight to county outages, against two-stage models, which forecast the storm first. Grey bars have no storm information.}
+  \label{fig:unified}
+\end{figure}
+
+The chain works in two stages, a storm forecast followed by an outage model, and a natural alternative is a single model that takes what the satellite network sees together with the same weather, county and land inputs and returns county outages directly. Six such unified models were built and scored exactly like the final model (Figure~\ref{fig:unified}): four use boosted trees on the satellite network's readings of the storm, on a compressed form of its hidden layer, or on both, and two are neural networks that take the picture itself, with the picture encoder either fixed or trained end to end through the outage loss.
+
+Every unified model is level with a model that has no storm information: the largest gain is 0.6 points of error removed, with an interval that includes zero, and all six fall 3.6 to 4.9 points below the two-stage model with intervals that exclude zero. The gain belongs to the storm-forecast step and not to the choice of boosted trees, because the same neural network that gains nothing from the picture gains 2.9 points of error removed \ci{+1.2}{+4.9} and 7.6 points of hit rate \ci{+2.6}{+12.7} once it is handed the two-stage forecast. Nor is the idea of a path enough by itself: extending the storm's last twelve hours of motion in a straight line scores 62.7\%, below a model with no storm input.
+
+The explanation is that a satellite picture shows where the storm is, whereas outages depend on where it will be half a day later, which the two-stage design learns from physical weather models and the tracks of every Atlantic storm since 2000 and a unified model must learn from 45 storms with outage labels. \emph{The practical implication is that progress on outage forecasting at this scale depends less on larger networks than on the continued public availability of global weather forecasts and on a longer archive of labelled storms.}
+
+\subsection{What drives the forecast}
+\label{sec:drivers}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{ablation_groups.png}
+  \caption{Contribution of each group of inputs, measured four ways. From left: change in the two scores when the group is removed and the whole model retrained (95\% intervals); change in error removed when the group's values are shuffled and the fitted model is kept; and the hit rate of a model trained on the group alone.}
+  \label{fig:ablation}
+\end{figure}
+
+The 64 inputs of the outage model fall into twelve groups, and each group's contribution was measured in complementary ways (Figure~\ref{fig:ablation}). In a retraining ablation the whole model is fitted again without the group, which shows what the forecast loses when the group is truly absent. Three groups are individually necessary, each with a loss whose interval excludes zero: the weather model's gust forecast ($-3.3$ points of error removed), the county's outage history ($-1.9$) and the storm path ($-1.2$). The county inputs are necessary as a block but not one by one: removing all of them costs 9.9 points of error removed and 31 points of hit rate, while removing county size, utilities, social vulnerability, power lines or coast and elevation singly changes nothing measurable, because these groups describe the same counties and stand in for one another.
+
+Attribution on the fitted model tells a different and complementary story, since it does not allow the model to compensate. Shapley values computed on held-out storms assign 29\% of all contributions to outage history, 22\% to the storm path, 19\% to the gust forecast and 13\% to the chance of strong wind, and shuffling outage history costs 15.8 points of error removed although removing it and retraining costs only 1.9. The model therefore leans heavily on how a county has fared in ordinary weather, and that information is largely recoverable from other county facts when it is withheld. \emph{For a utility regulator this is a finding in its own right: the counties that lose power most often on ordinary days are the ones that lose it most in hurricanes, so everyday reliability records are a ready guide to where storm hardening will matter.}
+
+The simplest models make the same point in a form that can be used without any machine learning. A decision tree allowed one split finds the rule that a forecast gust above 58\,mph signals a bad outcome: counties above the threshold lost 41\% of customers on average and 63\% of them were severely hit, against 7\% and 9\% below it. A linear model on the gust forecast and tree cover removes 59.6\% of the error, and six inputs reach 64.1\% with a hit rate of 69.2\% (Figure~\ref{fig:simple}).
+
+\subsection{Terrain and outages}
+\label{sec:terrain}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{terrain_maps.png}
+  \caption{The county U-Net's land measures and outages. Top: tree cover and tree height as mapped by the U-Net, beside each county's excess outage, the amount by which it loses more power than the other counties hit by the same storms. Bottom: the real share of customers out against four land measures, with counties grouped into fifths, separately for three bands of the gust forecast; shaded bands are 95\% intervals over storms.}
+  \label{fig:terrainmaps}
+\end{figure}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.78\linewidth]{terrain_correlations.png}
+  \caption{Rank correlation between the share of land in each terrain type, as mapped by the county U-Net, and the share of customers out: over all cases, within each storm, and after removing both the storm and the county's wind exposure. Blue intervals exclude zero.}
+  \label{fig:terraincorr}
+\end{figure}
+
+The county U-Net maps every ten metres of land, which makes it possible to ask of each terrain type separately whether counties with more of it lose more power. Figure~\ref{fig:terrainmaps} shows the pattern directly: where forecast gusts exceed 58\,mph, the fifth of counties with the least tree cover lost about 31\% of customers and the fifth with the most lost about 49\%, and the same rise appears for tall trees and for built-up land that lies near tall trees, while counties with more built-up land lost less.
+
+Three analyses of increasing strictness confirm the pattern (Figure~\ref{fig:terraincorr}; Table~\ref{tab:terrain} in the appendix). Rank correlations computed within each storm, and then after removing the county's wind exposure, answer whether counties with more of a terrain type lose more power in the same storm at the same wind. Trees ($+0.16$) and tree height ($+0.17$) are tied to more outages; built-up land ($-0.11$), grassland ($-0.08$) and cropland ($-0.06$) are tied to fewer; and open water and wetland, which are correlated with outages in the raw data only because coastal counties receive the strongest wind, fall to zero. In a regression with storm fixed effects and wind controls, one standard deviation more tree cover raises the odds that a customer is out by about 47\%, and the slope for tree height is twice as steep inside the storm's 58\,mph zone as outside it ($0.76$ against $0.39$, $p=0.013$). Because neighbouring counties resemble one another, a spatial regression on terrain alone, with no weather input, was also fitted across the 1,677 counties: the outcome is strongly clustered (Moran's $I=0.44$ \citep{moran1950notes}), spatial lag and error models remove the clustering, and the signs for trees, tree height, cropland, grassland and built-up land all survive ($z$ between 3.6 and 6.9).
+
+
+The relation between terrain and outages is therefore clear, and yet the contribution of the land measures to forecast accuracy is small: removing all nine and retraining costs 0.25 points of error removed \ci{-0.02}{+0.55}, and adding any single terrain type alone to a model without them gains at most 0.13 points (Appendix~\ref{app:drivers}). The likely reconciliation is that terrain is fixed, so a county's outage history already records the consequences of its trees. \emph{The value of the land maps thus lies less in sharpening the forecast than in pointing to a cause that can be acted upon: the association is strongest for tall trees beside built-up land in the corridors where strong winds are likely, which is where trimming and line hardening would be expected to matter most.}
+
+\subsection{What the forecast is worth to a decision maker}
+\label{sec:decision}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.88\linewidth]{policy.png}
+  \caption{Decision-oriented scoring on the 46 held-out storms. (a) Share of the customers who lost power that live in the counties chosen from each forecast, as more counties are staged. (b) Share of crews placed in the wrong county when crews are divided in proportion to the forecast number of customers out. (c) Real against forecast share of customers out. (d) Coverage with a tenth of the counties for forecasts made earlier.}
+  \label{fig:policy}
+\end{figure}
+
+Error removed and hit rate are statistical scores, so the held-out forecasts were also scored in the terms of the decisions they are meant to support (Figure~\ref{fig:policy}). If crews can be staged in only a tenth of the counties in a storm's reach, choosing the counties with the highest forecast number of customers out covers 60.0\% of the customers who go on to lose power \ci{53.3}{65.2}, against 47.4\% when the largest counties are chosen, 52.3\% when counties are ranked by forecast gust alone, and 67.8\% with perfect foresight. If crews are instead divided among counties in proportion to the forecast, 28\% of them are in the wrong county under StormSight, 31\% under the NOAA-fed model (a paired difference of 2.7 points, \ci{0.7}{4.4}) and 49\% when they are divided by county size. Coverage falls only from 60.0\% to 57.6\% when the forecast is made two days rather than half a day before landfall, which is the interval within which mutual-assistance crews must travel.
+
+Two cautions for use follow from the same analysis. The forecast ranks counties better than it sizes outages: cases forecast at 10 to 20\% lost 22\% on average, so totals should be scaled up or treated as a floor, while a warning issued wherever the forecast exceeds 10\% reaches 72\% of severely hit counties with 61\% of warnings correct. The fixed rule of a forecast gust above 58\,mph, which needs only a public weather forecast, reaches 53\% of them with 63\% correct, a transparent starting point for small utilities.
+
+Finally, the forecast shows no sign of serving vulnerable communities worse: counties in the highest quarter of the social vulnerability index lose more power than those in the lowest (12.6\% against 10.0\% on average), and severe outages there are found by the forecast at least as often (69\% in the top list against 46\%; Appendix~\ref{app:policy}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PLACEHOLDER: SYNTHETIC COUNTIES (to be added).
+% \subsection{Synthetic counties}
+% Extreme and invented counties passed through the fitted model; link the results
+% back to Section 6.5 (terrain) and to the conclusions on tree management.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Limitations}
+\label{sec:limits}
+
+Forty-six storms are few, every interval is wide, and only orderings whose intervals exclude zero are stated as findings; the margin over the NOAA-fed model is not among them. The terrain results are associations in county averages, not experiments and not measurements along power lines, and forested counties differ from open ones in ways that fixed effects, wind controls and spatial models cannot wholly remove. The forecast under-predicts large outages and misses most isolated severe counties in weak storms. The global models' storm positions are read from NOAA's public guidance file, the first satellite picture of a storm is centred using the post-season record, and the outage model's settings were chosen on these storms with NOAA inputs, which if anything favours the NOAA-fed model. An internal audit found no look-ahead, and a rerun under a stricter clock remains level with the NOAA-fed model (Appendix~\ref{app:checks}).
+
+\section{Conclusion}
+\label{sec:policy}
+
+A chain of five modest models, fed only public data and none of NOAA's hurricane-specific forecasts, forecasts county power outages as accurately as the same outage model fed the official forecast, and a tenth of counties chosen from it contains three fifths of the customers who lose power. It is a second opinion on outages and no substitute for the National Hurricane Center. More useful than the comparison is what the forecasts expose: the storm forecast must remain a separate step while labelled storms are few, which makes the public records behind every result here the resource most worth sustaining; forecast gusts, everyday reliability and the storm's path decide most of the outcome; and tree cover and height, read from satellite photographs by a U-Net, mark the counties where trimming and hardening are most likely to repay.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+\input{appendix.tex}
+
+\newpage
+\input{stormsight_checklist.tex}
+
+\end{document}

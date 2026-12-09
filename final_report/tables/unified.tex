@@ -1,0 +1,19 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Error removed & Hit rate & \multicolumn{2}{c}{Against the final two-stage model (95\% interval)} \\
+ & & & Error removed & Hit rate \\ \midrule
+Two-stage (StormSight, final) & 69.3\% & 71.2\% & & \\
+Two-stage, single forecast path + land maps & 69.1\% & 70.1\% & $-0.2$ ($-1.3$ to $+1.2$) & $-1.1$ ($-5.3$ to $+1.5$) \\
+Two-stage with a network as outage model & 67.4\% & 71.7\% & $-1.9$ ($-3.5$ to $-0.6$) & $+0.6$ ($-6.4$ to $+4.9$) \\
+Unified, readings, no land maps (trees) & 65.7\% & 62.3\% & $-3.6$ ($-6.6$ to $-1.7$) & $-8.9$ ($-16.3$ to $-1.6$) \\
+Unified, readings (trees) & 65.7\% & 63.1\% & $-3.6$ ($-6.5$ to $-1.7$) & $-8.0$ ($-15.6$ to $-0.7$) \\
+Unified, embedding (trees) & 65.5\% & 61.1\% & $-3.8$ ($-6.7$ to $-1.7$) & $-10.1$ ($-18.4$ to $-3.4$) \\
+Unified, readings + embedding (trees) & 65.4\% & 61.7\% & $-3.9$ ($-6.9$ to $-1.6$) & $-9.4$ ($-17.9$ to $-1.7$) \\
+Weather + county + land, no storm input & 65.3\% & 61.5\% & $-3.9$ ($-5.8$ to $-2.5$) & $-9.7$ ($-16.0$ to $-3.4$) \\
+Weather and county data only & 65.0\% & 61.3\% & $-4.3$ ($-6.2$ to $-2.8$) & $-9.8$ ($-16.4$ to $-4.2$) \\
+Unified network, trained end to end & 64.7\% & 60.9\% & $-4.5$ ($-7.3$ to $-2.0$) & $-10.3$ ($-17.1$ to $-2.2$) \\
+Network, weather and county data only & 64.5\% & 64.1\% & $-4.8$ ($-7.4$ to $-2.7$) & $-7.1$ ($-14.3$ to $-2.6$) \\
+Unified network, picture encoder fixed & 64.4\% & 61.8\% & $-4.9$ ($-7.3$ to $-2.7$) & $-9.4$ ($-16.7$ to $-2.2$) \\
+Straight-line path, no forecast model (reference) & 62.7\% & 57.5\% & $-6.6$ ($-11.3$ to $-3.7$) & $-13.7$ ($-20.5$ to $-5.5$) \\
+\bottomrule
+\end{tabular}

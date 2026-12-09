@@ -1,0 +1,32 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+u_tree                       pooled +0.089  within +0.072  partial +0.160  effect +0.385
+u_shrub                      pooled -0.034  within -0.019  partial -0.043  effect -0.026
+u_grass                      pooled -0.089  within -0.125  partial -0.083  effect -0.219
+u_crop                       pooled -0.034  within -0.031  partial -0.061  effect -0.180
+u_built_up                   pooled -0.093  within -0.090  partial -0.110  effect -0.240
+u_bare                       pooled -0.052  within -0.036  partial -0.062  effect -0.023
+u_water                      pooled +0.036  within +0.054  partial -0.004  effect -0.075
+u_wetland                    pooled +0.062  within +0.100  partial -0.002  effect -0.034
+u_mangrove                   pooled +0.040  within +0.049  partial +0.020  effect -0.029
+u_height_all                 pooled +0.074  within +0.046  partial +0.168  effect +0.425
+land_u_tree_frac             pooled +0.089  within +0.072  partial +0.160  effect +0.386
+land_u_tree_h                pooled +0.039  within +0.010  partial +0.134  effect +0.382
+land_u_tall_frac             pooled +0.075  within +0.045  partial +0.167  effect +0.428
+land_u_built_frac            pooled -0.093  within -0.090  partial -0.110  effect -0.240
+land_u_built_near_tree       pooled +0.008  within -0.002  partial +0.069  effect +0.154
+land_u_built_near_tall       pooled +0.054  within +0.027  partial +0.133  effect +0.311
+land_u_trees_near_built      pooled -0.074  within -0.072  partial -0.070  effect -0.186
+land_u_water_frac            pooled +0.036  within +0.054  partial -0.004  effect -0.075
+land_u_crop_frac             pooled -0.034  within -0.031  partial -0.061  effect -0.180
+m_tree                       pooled +0.091  within +0.070  partial +0.163  effect +0.382
+m_shrub                      pooled -0.054  within -0.030  partial -0.080  effect -0.034
+m_grass                      pooled -0.081  within -0.113  partial -0.075  effect -0.193
+m_crop                       pooled -0.038  within -0.034  partial -0.060  effect -0.181
+m_built_up                   pooled -0.106  within -0.106  partial -0.125  effect -0.246
+m_bare                       pooled -0.073  within -0.061  partial -0.086  effect -0.100
+m_water                      pooled +0.036  within +0.055  partial -0.005  effect -0.077
+m_wetland                    pooled +0.067  within +0.135  partial +0.008  effect -0.030
+m_mangrove                   pooled +0.033  within +0.057  partial +0.002  effect -0.037
+m_moss                       pooled +0.009  within +nan  partial +0.018  effect +0.028
+done

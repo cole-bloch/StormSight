@@ -1,0 +1,78 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+drop  County size                                                            removed 69.33 hit 71.0  vs final +0.04 [-0.05, +0.15] hit -0.2 [-1.1, +1.7]  (81 s)
+drop  Utilities                                                              removed 69.38 hit 70.7  vs final +0.09 [-0.04, +0.22] hit -0.5 [-1.9, +1.9]  (88 s)
+drop  Social vulnerability                                                   removed 69.39 hit 70.7  vs final +0.09 [-0.01, +0.23] hit -0.5 [-1.3, +1.5]  (105 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+drop  Power lines                                                            removed 69.31 hit 71.7  vs final +0.01 [-0.09, +0.11] hit +0.6 [-0.9, +2.2]  (110 s)
+drop  Coast and elevation                                                    removed 69.27 hit 71.2  vs final -0.03 [-0.13, +0.09] hit +0.1 [-1.0, +2.3]  (165 s)
+drop  Outage history                                                         removed 67.39 hit 67.0  vs final -1.90 [-3.44, -0.32] hit -4.2 [-9.2, +0.5]  (125 s)
+drop  Soil moisture                                                          removed 69.13 hit 71.0  vs final -0.17 [-0.76, +0.45] hit -0.2 [-1.8, +1.8]  (122 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+drop  Gust forecast (weather model)                                          removed 66.03 hit 65.5  vs final -3.27 [-5.74, -1.32] hit -5.7 [-11.0, -0.0]  (120 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+drop  Storm path (5 track measures)                                          removed 68.06 hit 68.8  vs final -1.23 [-2.31, -0.24] hit -2.4 [-6.4, +0.4]  (109 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+drop  Storm strength now                                                     removed 69.17 hit 70.4  vs final -0.12 [-0.44, +0.18] hit -0.7 [-2.6, +1.4]  (125 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+drop  Chance of strong wind                                                  removed 68.83 hit 70.2  vs final -0.47 [-1.72, +0.96] hit -1.0 [-4.2, +2.8]  (121 s)
+drop  County U-Net land measures                                             removed 69.04 hit 70.5  vs final -0.25 [-0.55, +0.02] hit -0.7 [-2.4, +1.6]  (3 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/joblib/externals/loky/process_executor.py:782: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
+drop  All storm inputs (path, strength, wind chances)                        removed 65.34 hit 61.5  vs final -3.95 [-5.81, -2.52] hit -9.7 [-16.0, -3.4]  (94 s)
+drop  All county inputs (everything that does not change with the storm)     removed 59.41 hit 39.8  vs final -9.89 [-13.87, -6.61] hit -31.4 [-46.3, -9.3]  (46 s)
+drop  Gust forecast and soil moisture (all weather-model inputs)             removed 65.75 hit 66.0  vs final -3.55 [-6.18, -1.45] hit -5.2 [-12.0, -0.0]  (117 s)
+alone County size                                                            removed 54.65 hit 20.1  vs final -14.65 [-22.77, -8.79] hit -51.0 [-59.2, -42.6]  (32 s)
+alone Utilities                                                              removed 52.40 hit 11.5  vs final -16.89 [-24.75, -11.30] hit -59.6 [-68.1, -49.6]  (36 s)
+alone Social vulnerability                                                   removed 54.34 hit 22.9  vs final -14.95 [-22.89, -9.12] hit -48.2 [-59.4, -37.9]  (35 s)
+alone Power lines                                                            removed 52.01 hit 16.4  vs final -17.28 [-24.51, -11.87] hit -54.8 [-62.9, -46.3]  (30 s)
+alone Coast and elevation                                                    removed 51.87 hit 14.7  vs final -17.42 [-24.59, -12.29] hit -56.5 [-63.4, -47.6]  (32 s)
+alone Outage history                                                         removed 52.55 hit 22.2  vs final -16.75 [-25.17, -11.38] hit -49.0 [-60.5, -38.0]  (46 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/pandas/core/nanops.py:1673: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return spearmanr(a, b)[0]
+alone Soil moisture                                                          removed 46.60 hit 19.6  vs final -22.69 [-29.71, -17.58] hit -51.5 [-63.5, -38.3]  (25 s)
+alone Gust forecast (weather model)                                          removed 56.62 hit 47.1  vs final -12.68 [-16.69, -8.44] hit -24.1 [-47.8, -10.7]  (27 s)
+alone Storm path (5 track measures)                                          removed 47.42 hit 43.6  vs final -21.87 [-36.45, -12.17] hit -27.6 [-40.8, -11.9]  (32 s)
+/Users/anthony/anaconda3/lib/python3.14/site-packages/pandas/core/nanops.py:1673: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return spearmanr(a, b)[0]
+alone Storm strength now                                                     removed 38.91 hit 13.7  vs final -30.39 [-46.76, -18.53] hit -57.5 [-70.8, -44.8]  (22 s)
+alone Chance of strong wind                                                  removed 51.88 hit 38.9  vs final -17.41 [-25.12, -11.29] hit -32.3 [-44.9, -19.3]  (25 s)
+alone County U-Net land measures                                             removed 54.13 hit 21.6  vs final -15.16 [-23.14, -9.42] hit -49.6 [-59.8, -41.4]  (34 s)
+alone All storm inputs (path, strength, wind chances)                        removed 57.32 hit 43.8  vs final -11.97 [-16.00, -8.45] hit -27.4 [-45.0, -13.3]  (40 s)
+build + Outage history                                                       removed 52.55 hit 22.2  vs final -16.75 [-25.17, -11.38] hit -49.0 [-60.5, -38.0]  (3 s)
+build + County size                                                          removed 52.95 hit 22.5  vs final -16.34 [-24.84, -10.86] hit -48.6 [-60.7, -37.9]  (45 s)
+build + Utilities                                                            removed 52.50 hit 20.6  vs final -16.80 [-25.55, -11.30] hit -50.6 [-61.9, -39.9]  (57 s)
+build + Social vulnerability                                                 removed 52.60 hit 22.0  vs final -16.69 [-25.34, -11.31] hit -49.2 [-61.3, -38.5]  (63 s)
+build + Power lines                                                          removed 52.70 hit 22.0  vs final -16.59 [-25.22, -11.21] hit -49.2 [-60.8, -38.1]  (70 s)
+build + Coast and elevation                                                  removed 52.34 hit 21.5  vs final -16.95 [-25.87, -11.45] hit -49.7 [-60.7, -39.4]  (73 s)
+build + Soil moisture                                                        removed 51.95 hit 27.0  vs final -17.35 [-26.64, -11.50] hit -44.1 [-58.9, -33.8]  (74 s)
+build + Gust forecast (weather model)                                        removed 65.04 hit 61.3  vs final -4.25 [-6.16, -2.78] hit -9.8 [-16.4, -4.2]  (88 s)
+build + Storm path (5 track measures)                                        removed 68.02 hit 67.9  vs final -1.27 [-2.39, -0.08] hit -3.3 [-6.3, +0.5]  (110 s)
+build + Storm strength now                                                   removed 68.85 hit 69.6  vs final -0.45 [-1.62, +0.90] hit -1.6 [-4.1, +2.0]  (110 s)
+build + Chance of strong wind                                                removed 69.04 hit 70.5  vs final -0.25 [-0.55, +0.02] hit -0.7 [-2.4, +1.6]  (3 s)
+build + County U-Net land measures                                           removed 69.29 hit 71.2  vs final +0.00 [+0.00, +0.00] hit +0.0 [+0.0, +0.0]  (3 s)

@@ -1,0 +1,20 @@
+\begin{table}[H]
+  \caption{Terrain types from the county U-Net and outages. Correlations are Spearman rank correlations with 95\% intervals over storms; the effect is the change in log-odds of the outage share per standard deviation, with storm fixed effects and wind controls; the last two columns are standardised coefficients from county-level regressions without weather data.}
+  \label{tab:terrain}
+  \centering\small
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    Terrain type (share of land) & Within storm & Same storm, same wind & Effect ($p$) & OLS & Spatial error \\
+    \midrule
+    Trees (64.0\%) & $+0.07$ & $+0.16$ \ci{+0.10}{+0.21} & $+0.39$ ($<\!0.001$) & $+0.43$ & $+0.31$ \\
+    Mean tree height & $+0.05$ & $+0.17$ \ci{+0.11}{+0.22} & $+0.43$ ($<\!0.001$) & $+0.35$ & $+0.37$ \\
+    Grassland (16.1\%) & $-0.13$ & $-0.08$ \ci{-0.13}{-0.04} & $-0.22$ ($<\!0.001$) & $-0.27$ & $-0.17$ \\
+    Cropland (12.0\%) & $-0.03$ & $-0.06$ \ci{-0.12}{-0.01} & $-0.18$ ($0.007$) & $-0.41$ & $-0.23$ \\
+    Built-up (3.1\%) & $-0.09$ & $-0.11$ \ci{-0.14}{-0.08} & $-0.24$ ($<\!0.001$) & $-0.14$ & $-0.24$ \\
+    Open water (3.1\%) & $+0.05$ & $\phantom{+}0.00$ \ci{-0.04}{+0.03} & $-0.08$ ($0.014$) & $+0.21$ & $+0.09$ \\
+    Wetland (1.0\%) & $+0.10$ & $\phantom{+}0.00$ \ci{-0.05}{+0.04} & $-0.03$ ($0.25$) & $+0.21$ & $+0.05$ \\
+    Shrubland (0.6\%) & $-0.02$ & $-0.04$ \ci{-0.11}{0.00} & $-0.03$ ($0.55$) & $-0.02$ & $-0.02$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

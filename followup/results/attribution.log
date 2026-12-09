@@ -1,0 +1,81 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /Users/anthony/StormSight/.venv, got /Users/anthony/StormSight/followup/../.venv
+368 models fitted in 152 s
+held-out, single path: hit 69.78  error removed 69.55
+log_customers                shap   0.1%  perm: removed -0.01  hit -0.02
+log_pop_density              shap   0.1%  perm: removed --0.01  hit --0.07
+fc_soil_moisture             shap   2.0%  perm: removed -0.39  hit --0.24
+n_utilities                  shap   0.1%  perm: removed -0.01  hit --0.06
+frac_coop                    shap   0.1%  perm: removed --0.00  hit --0.07
+frac_public                  shap   0.3%  perm: removed -0.04  hit -0.01
+iou_present                  shap   0.0%  perm: removed --0.00  hit --0.00
+log_max_utility_customers    shap   2.6%  perm: removed -0.11  hit --0.12
+saidi_nomed                  shap   0.5%  perm: removed --0.03  hit -0.04
+saifi_nomed                  shap   0.6%  perm: removed -0.04  hit --0.31
+svi_overall                  shap   0.1%  perm: removed --0.01  hit -0.01
+pct_mobile_homes             shap   0.2%  perm: removed -0.00  hit -0.03
+pct_poverty150               shap   0.2%  perm: removed -0.00  hit --0.12
+pct_age65                    shap   0.2%  perm: removed --0.01  hit --0.07
+pct_no_vehicle               shap   0.2%  perm: removed -0.01  hit --0.04
+log_housing_density          shap   0.1%  perm: removed -0.01  hit --0.10
+tx_km_per_100km2             shap   0.2%  perm: removed --0.00  hit --0.00
+tx_hv_km_per_100km2          shap   0.5%  perm: removed -0.00  hit -0.03
+coast_km                     shap   0.5%  perm: removed --0.01  hit --0.35
+elev_mean_m                  shap   0.9%  perm: removed -0.03  hit --0.42
+elev_min_m                   shap   0.2%  perm: removed -0.02  hit --0.02
+frac_below_10m               shap   0.0%  perm: removed -0.00  hit --0.03
+h_days_01                    shap   1.6%  perm: removed -0.04  hit --0.38
+h_days_1                     shap   4.1%  perm: removed -0.16  hit -0.19
+h_days_5                     shap   0.4%  perm: removed --0.06  hit --0.06
+h_p99                        shap   0.4%  perm: removed --0.04  hit --0.23
+h_max                        shap   0.3%  perm: removed -0.04  hit -0.29
+h_mean                       shap   2.0%  perm: removed -0.14  hit -0.68
+ge_gust_max                  shap   5.5%  perm: removed -1.51  hit --2.17
+ge_gust_max9                 shap  10.6%  perm: removed -3.96  hit -2.81
+ge_h15                       shap   0.6%  perm: removed --0.06  hit --0.36
+ge_h20                       shap   0.9%  perm: removed --0.01  hit --0.51
+ge_h25                       shap   0.2%  perm: removed -0.00  hit --0.11
+ge_t_max                     shap   0.8%  perm: removed --0.06  hit --0.17
+h2_evt_mean                  shap   0.4%  perm: removed --0.02  hit --0.08
+h2_evt_max                   shap   0.3%  perm: removed --0.00  hit -0.03
+h2_evt_rel                   shap   0.4%  perm: removed --0.00  hit --0.13
+h2_quiet_mean                shap   5.9%  perm: removed -0.24  hit -1.81
+h2_corr                      shap   0.2%  perm: removed --0.04  hit --0.39
+h2_persist                   shap   0.3%  perm: removed -0.04  hit -0.17
+h2_mean_1y                   shap   2.9%  perm: removed -0.08  hit -0.69
+h2_recent90                  shap   7.1%  perm: removed -1.15  hit -2.86
+h2_mean_all                  shap   2.1%  perm: removed -0.10  hit -0.57
+h2_ndays                     shap   0.3%  perm: removed -0.00  hit --0.29
+o_vmax_now                   shap   2.6%  perm: removed -0.12  hit --0.29
+o_mslp_now                   shap   1.7%  perm: removed -0.09  hit -0.06
+o_p34                        shap   6.1%  perm: removed -1.25  hit -0.78
+o_p50                        shap   4.9%  perm: removed -1.28  hit -1.30
+o_p64                        shap   0.7%  perm: removed -0.47  hit --0.07
+o_spread_km                  shap   1.7%  perm: removed -0.21  hit --0.70
+land_u_tree_frac             shap   0.9%  perm: removed --0.00  hit --0.31
+land_u_tree_h                shap   0.1%  perm: removed --0.00  hit --0.06
+land_u_tall_frac             shap   0.9%  perm: removed -0.04  hit --0.63
+land_u_built_frac            shap   0.1%  perm: removed -0.01  hit --0.00
+land_u_built_near_tree       shap   1.1%  perm: removed -0.06  hit --0.49
+land_u_built_near_tall       shap   0.5%  perm: removed -0.03  hit --0.20
+land_u_trees_near_built      shap   0.2%  perm: removed -0.03  hit --0.22
+land_u_water_frac            shap   0.1%  perm: removed --0.00  hit -0.03
+land_u_crop_frac             shap   0.1%  perm: removed -0.02  hit -0.03
+g_dist_km                    shap   5.6%  perm: removed -1.35  hit -1.95
+g_signed_km                  shap   8.9%  perm: removed -1.59  hit -0.55
+g_speed_kmh                  shap   2.1%  perm: removed -0.41  hit --1.36
+g_vmax_near                  shap   1.9%  perm: removed -0.30  hit --0.53
+g_track_vmax                 shap   3.0%  perm: removed -0.66  hit --0.07
+GROUP County size                              shap   0.4%  perm: removed -0.02  hit --0.15
+GROUP Utilities                                shap   4.3%  perm: removed -0.17  hit -0.15
+GROUP Social vulnerability                     shap   0.8%  perm: removed -0.01  hit --0.30
+GROUP Power lines                              shap   0.6%  perm: removed -0.00  hit --0.00
+GROUP Coast and elevation                      shap   1.6%  perm: removed -0.05  hit --0.70
+GROUP Outage history                           shap  28.6%  perm: removed -15.79  hit -23.63
+GROUP Soil moisture                            shap   2.0%  perm: removed -0.39  hit --0.24
+GROUP Gust forecast (weather model)            shap  18.6%  perm: removed -9.62  hit -20.42
+GROUP Storm path (5 track measures)            shap  21.5%  perm: removed -4.06  hit -5.05
+GROUP Storm strength now                       shap   4.3%  perm: removed -0.37  hit -0.69
+GROUP Chance of strong wind                    shap  13.3%  perm: removed -5.63  hit -8.00
+GROUP County U-Net land measures               shap   4.0%  perm: removed -0.41  hit -0.03
+done in 10.3 min

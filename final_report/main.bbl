@@ -1,0 +1,202 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anselin(1988)]{anselin1988spatial}
+Luc Anselin.
+\newblock \emph{Spatial Econometrics: Methods and Models}.
+\newblock Kluwer Academic Publishers, 1988.
+
+\bibitem[Bi et~al.(2023)Bi, Xie, Zhang, Chen, Gu, and Tian]{bi2023pangu}
+Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi~Tian.
+\newblock Accurate medium-range global weather forecasting with {3D} neural
+  networks.
+\newblock \emph{Nature}, 619\penalty0 (7970):\penalty0 533--538, 2023.
+
+\bibitem[Breiman(2001)]{breiman2001random}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32, 2001.
+
+\bibitem[Brelsford et~al.(2024)Brelsford, Tennille, Myers, Chinthavali,
+  Tansakul, Denman, Coletti, Grant, Lee, Allen, et~al.]{brelsford2024eaglei}
+Christa Brelsford, Sarah Tennille, Aaron Myers, Supriya Chinthavali, Varisara
+  Tansakul, Matthew Denman, Mark Coletti, Joshua Grant, Sangkeun Lee, Karl
+  Allen, et~al.
+\newblock A dataset of recorded electricity outages by {U}nited {S}tates county
+  2014--2022.
+\newblock \emph{Scientific Data}, 11\penalty0 (1):\penalty0 271, 2024.
+
+\bibitem[Chen and Guestrin(2016)]{chen2016xgboost}
+Tianqi Chen and Carlos Guestrin.
+\newblock {XGBoost}: A scalable tree boosting system.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, pages 785--794, 2016.
+
+\bibitem[Drusch et~al.(2012)Drusch, Del~Bello, Carlier, Colin, Fernandez,
+  Gascon, Hoersch, Isola, Laberinti, Martimort, et~al.]{drusch2012sentinel2}
+Matthias Drusch, Umberto Del~Bello, Stefane Carlier, Olivier Colin, Valerie
+  Fernandez, Ferran Gascon, Bianca Hoersch, Claudia Isola, Paolo Laberinti,
+  Philippe Martimort, et~al.
+\newblock Sentinel-2: {ESA}'s optical high-resolution mission for {GMES}
+  operational services.
+\newblock \emph{Remote Sensing of Environment}, 120:\penalty0 25--36, 2012.
+
+\bibitem[Dvorak(1975)]{dvorak1975tropical}
+Vernon~F. Dvorak.
+\newblock Tropical cyclone intensity analysis and forecasting from satellite
+  imagery.
+\newblock \emph{Monthly Weather Review}, 103\penalty0 (5):\penalty0 420--430,
+  1975.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993bootstrap}
+Bradley Efron and Robert~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+
+\bibitem[Flanagan et~al.(2011)Flanagan, Gregory, Hallisey, Heitgerd, and
+  Lewis]{flanagan2011svi}
+Barry~E. Flanagan, Edward~W. Gregory, Elaine~J. Hallisey, Janet~L. Heitgerd,
+  and Brian Lewis.
+\newblock A social vulnerability index for disaster management.
+\newblock \emph{Journal of Homeland Security and Emergency Management},
+  8\penalty0 (1), 2011.
+
+\bibitem[Guikema et~al.(2014)Guikema, Nateghi, Quiring, Staid, Reilly, and
+  Gao]{guikema2014predicting}
+Seth~D. Guikema, Roshanak Nateghi, Steven~M. Quiring, Andrea Staid, Allison~C.
+  Reilly, and Michael Gao.
+\newblock Predicting hurricane power outages to support storm response
+  planning.
+\newblock \emph{IEEE Access}, 2:\penalty0 1364--1373, 2014.
+
+\bibitem[Han et~al.(2009)Han, Guikema, Quiring, Lee, Rosowsky, and
+  Davidson]{han2009estimating}
+Seung-Ryong Han, Seth~D. Guikema, Steven~M. Quiring, Kyung-Ho Lee, David
+  Rosowsky, and Rachel~A. Davidson.
+\newblock Estimating the spatial distribution of power outages during
+  hurricanes in the {G}ulf coast region.
+\newblock \emph{Reliability Engineering \& System Safety}, 94\penalty0
+  (2):\penalty0 199--210, 2009.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 770--778, 2016.
+
+\bibitem[Huber(1964)]{huber1964robust}
+Peter~J. Huber.
+\newblock Robust estimation of a location parameter.
+\newblock \emph{The Annals of Mathematical Statistics}, 35\penalty0
+  (1):\penalty0 73--101, 1964.
+
+\bibitem[Knapp et~al.(2011)Knapp, Ansari, Bain, Bourassa, Dickinson, Funk,
+  Helms, Hennon, Holmes, Huffman, et~al.]{knapp2011gridsat}
+Kenneth~R. Knapp, Steve Ansari, Caroline~L. Bain, Mark~A. Bourassa, Michael~J.
+  Dickinson, Chris Funk, Chip~N. Helms, Christopher~C. Hennon, Christopher~D.
+  Holmes, George~J. Huffman, et~al.
+\newblock Globally gridded satellite observations for climate studies.
+\newblock \emph{Bulletin of the American Meteorological Society}, 92\penalty0
+  (7):\penalty0 893--907, 2011.
+
+\bibitem[Lam et~al.(2023)Lam, Sanchez-Gonzalez, Willson, Wirnsberger,
+  Fortunato, Alet, Ravuri, Ewalds, Eaton-Rosen, Hu, et~al.]{lam2023graphcast}
+Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Wirnsberger, Meire
+  Fortunato, Ferran Alet, Suman Ravuri, Timo Ewalds, Zach Eaton-Rosen, Weihua
+  Hu, et~al.
+\newblock Learning skillful medium-range global weather forecasting.
+\newblock \emph{Science}, 382\penalty0 (6677):\penalty0 1416--1421, 2023.
+
+\bibitem[Landsea and Franklin(2013)]{landsea2013hurdat2}
+Christopher~W. Landsea and James~L. Franklin.
+\newblock Atlantic hurricane database uncertainty and presentation of a new
+  database format.
+\newblock \emph{Monthly Weather Review}, 141\penalty0 (10):\penalty0
+  3576--3592, 2013.
+
+\bibitem[Lin et~al.(2017)Lin, Goyal, Girshick, He, and
+  Doll{\'a}r]{lin2017focal}
+Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll{\'a}r.
+\newblock Focal loss for dense object detection.
+\newblock In \emph{Proceedings of the IEEE International Conference on Computer
+  Vision}, pages 2980--2988, 2017.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+
+\bibitem[Lundberg and Lee(2017)]{lundberg2017shap}
+Scott~M. Lundberg and Su-In Lee.
+\newblock A unified approach to interpreting model predictions.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+
+\bibitem[Lundberg et~al.(2020)Lundberg, Erion, Chen, DeGrave, Prutkin, Nair,
+  Katz, Himmelfarb, Bansal, and Lee]{lundberg2020treeshap}
+Scott~M. Lundberg, Gabriel Erion, Hugh Chen, Alex DeGrave, Jordan~M. Prutkin,
+  Bala Nair, Ronit Katz, Jonathan Himmelfarb, Nisha Bansal, and Su-In Lee.
+\newblock From local explanations to global understanding with explainable {AI}
+  for trees.
+\newblock \emph{Nature Machine Intelligence}, 2\penalty0 (1):\penalty0 56--67,
+  2020.
+
+\bibitem[Milletari et~al.(2016)Milletari, Navab, and Ahmadi]{milletari2016vnet}
+Fausto Milletari, Nassir Navab, and Seyed-Ahmad Ahmadi.
+\newblock {V-Net}: Fully convolutional neural networks for volumetric medical
+  image segmentation.
+\newblock In \emph{Fourth International Conference on 3D Vision}, pages
+  565--571, 2016.
+
+\bibitem[Moran(1950)]{moran1950notes}
+Patrick A.~P. Moran.
+\newblock Notes on continuous stochastic phenomena.
+\newblock \emph{Biometrika}, 37\penalty0 (1/2):\penalty0 17--23, 1950.
+
+\bibitem[Nateghi et~al.(2011)Nateghi, Guikema, and
+  Quiring]{nateghi2011comparison}
+Roshanak Nateghi, Seth~D. Guikema, and Steven~M. Quiring.
+\newblock Comparison and validation of statistical methods for predicting power
+  outage durations in the event of hurricanes.
+\newblock \emph{Risk Analysis}, 31\penalty0 (12):\penalty0 1897--1906, 2011.
+
+\bibitem[Pradhan et~al.(2018)Pradhan, Aygun, Maskey, Ramachandran, and
+  Cecil]{pradhan2018tropical}
+Ritesh Pradhan, Ramazan~S. Aygun, Manil Maskey, Rahul Ramachandran, and
+  Daniel~J. Cecil.
+\newblock Tropical cyclone intensity estimation using a deep convolutional
+  neural network.
+\newblock \emph{IEEE Transactions on Image Processing}, 27\penalty0
+  (2):\penalty0 692--702, 2018.
+
+\bibitem[Ronneberger et~al.(2015)Ronneberger, Fischer, and
+  Brox]{ronneberger2015unet}
+Olaf Ronneberger, Philipp Fischer, and Thomas Brox.
+\newblock {U-Net}: Convolutional networks for biomedical image segmentation.
+\newblock In \emph{Medical Image Computing and Computer-Assisted Intervention},
+  pages 234--241, 2015.
+
+\bibitem[Tolan et~al.(2024)Tolan, Yang, Nosarzewski, Couairon, Vo, Brandt,
+  Spore, Majumdar, Haziza, Vamaraju, et~al.]{tolan2024canopy}
+Jamie Tolan, Hung-I Yang, Benjamin Nosarzewski, Guillaume Couairon, Huy~V. Vo,
+  John Brandt, Justine Spore, Sayantan Majumdar, Daniel Haziza, Janaki
+  Vamaraju, et~al.
+\newblock Very high resolution canopy height maps from {RGB} imagery using
+  self-supervised vision transformer and convolutional decoder trained on
+  aerial lidar.
+\newblock \emph{Remote Sensing of Environment}, 300:\penalty0 113888, 2024.
+
+\bibitem[Zanaga et~al.(2022)Zanaga, Van De~Kerchove, Daems, De~Keersmaecker,
+  Brockmann, Kirches, Wevers, Cartus, Santoro, Fritz,
+  et~al.]{zanaga2022worldcover}
+Daniele Zanaga, Ruben Van De~Kerchove, Dirk Daems, Wanda De~Keersmaecker,
+  Carsten Brockmann, Grit Kirches, Jan Wevers, Oliver Cartus, Maurizio Santoro,
+  Steffen Fritz, et~al.
+\newblock {ESA WorldCover} 10 m 2021 v200.
+\newblock Zenodo, 2022.
+
+\end{thebibliography}

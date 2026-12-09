@@ -1,0 +1,62 @@
+spec,method,n,r2,moran_I_residual,moran_p,rho
+outcome itself,-,1677,,0.43961417672919,0.001,
+one terrain type at a time: Trees,OLS,1677,0.0712853260455586,0.405375425193748,0.001,
+one terrain type at a time: Trees,spatial lag (ML),1677,0.40086714647609156,-0.028349932505383733,0.997,0.6989311822992956
+one terrain type at a time: Trees,spatial error (ML),1677,0.4013109470129851,-0.0320960854918395,1.0,0.7085086425624991
+one terrain type at a time: Grassland,OLS,1677,0.02953803886934747,0.4249916665611539,0.001,
+one terrain type at a time: Grassland,spatial lag (ML),1677,0.3952025888818903,-0.03138289026777644,0.999,0.717866438988734
+one terrain type at a time: Grassland,spatial error (ML),1677,0.3948053990211985,-0.0318824369211152,1.0,0.7213985542798657
+one terrain type at a time: Cropland,OLS,1677,0.06540885719384415,0.3983420841644722,0.001,
+one terrain type at a time: Cropland,spatial lag (ML),1677,0.39551922977956555,-0.029785999062227647,0.998,0.7025883492893994
+one terrain type at a time: Cropland,spatial error (ML),1677,0.39423617908991515,-0.031292890222617706,1.0,0.7103781963041974
+one terrain type at a time: Built-up,OLS,1677,0.008199112480869242,0.4463568793335679,0.001,
+one terrain type at a time: Built-up,spatial lag (ML),1677,0.39913213732776764,-0.02834892627685099,0.998,0.730655180345389
+one terrain type at a time: Built-up,spatial error (ML),1677,0.4053916588438302,-0.035034162590152816,1.0,0.7344785970842063
+one terrain type at a time: Open water,OLS,1677,0.016977602805120395,0.427644728591871,0.001,
+one terrain type at a time: Open water,spatial lag (ML),1677,0.39389560519292666,-0.03222142343275276,0.999,0.723189063678037
+one terrain type at a time: Open water,spatial error (ML),1677,0.3935946703593709,-0.0322974853745179,0.999,0.726643777861573
+one terrain type at a time: Wetland,OLS,1677,0.018117216664506497,0.4231075770081268,0.001,
+one terrain type at a time: Wetland,spatial lag (ML),1677,0.392582671108088,-0.03329240006719777,1.0,0.723231348585854
+one terrain type at a time: Wetland,spatial error (ML),1677,0.3920002541432255,-0.032847462242840124,1.0,0.7267810126309963
+one terrain type at a time: Shrubland,OLS,1677,0.00015046840494337133,0.4397291589286796,0.001,
+one terrain type at a time: Shrubland,spatial lag (ML),1677,0.39230683564157864,-0.033467219003456436,1.0,0.7303685387859306
+one terrain type at a time: Shrubland,spatial error (ML),1677,0.391989415763105,-0.0333154558929687,1.0,0.7299393155624839
+one terrain type at a time: Mean tree height,OLS,1677,0.047679295723540016,0.42947337701014254,0.001,
+one terrain type at a time: Mean tree height,spatial lag (ML),1677,0.40171424884362805,-0.026038403031395773,0.989,0.7106236136298476
+one terrain type at a time: Mean tree height,spatial error (ML),1677,0.40837399401087116,-0.033676854581628085,1.0,0.7204767563292338
+all terrain types together (reference: grassland),OLS,1677,0.1477707554752723,0.34708753169675266,0.001,
+all terrain types together (reference: grassland),spatial lag (ML),1677,0.41244105443148604,-0.02244851537963234,0.973,0.6667287466843571
+all terrain types together (reference: grassland),spatial error (ML),1677,0.4189272894205117,-0.03217285396173273,1.0,0.7031585028617126
+all terrain types + state fixed effects,OLS,1677,0.3007685873353678,0.23398964197775426,0.001,
+all terrain types + state fixed effects,spatial lag (ML),1677,0.43141259795795683,-0.013121013714671675,0.864,0.5547053496639673
+all terrain types + state fixed effects,spatial error (ML),1677,0.4316485827760057,-0.017474911361048895,0.927,0.5923671161241931
+all terrain types + other county facts,OLS,1677,0.2972700377666505,0.25621831817814616,0.001,
+all terrain types + other county facts,spatial lag (ML),1677,0.4373231786079399,-0.004517838575410598,0.635,0.5693236635064431
+all terrain types + other county facts,spatial error (ML),1677,0.446255721831179,-0.018442722790408,0.945,0.6169997322981894
+all terrain types + other county facts + wind exposure,OLS,1677,0.3263097699911025,0.22288200737768732,0.001,
+all terrain types + other county facts + wind exposure,spatial lag (ML),1677,0.443614752839655,-0.0065479422315076604,0.693,0.5383857269061301
+all terrain types + other county facts + wind exposure,spatial error (ML),1677,0.4489050576138197,-0.01658519456029182,0.926,0.5892287903350422
+"one at a time, wind exposure added: Trees",OLS,1677,0.21637976867149566,0.2933450863952308,0.001,
+"one at a time, wind exposure added: Trees",spatial lag (ML),1677,0.41106442911766516,-0.022889998785402602,0.978,0.6141946038126452
+"one at a time, wind exposure added: Trees",spatial error (ML),1677,0.4051440573105026,-0.0231263368541494,0.975,0.6315121402813025
+"one at a time, wind exposure added: Grassland",OLS,1677,0.1415259554489181,0.35375901513646396,0.001,
+"one at a time, wind exposure added: Grassland",spatial lag (ML),1677,0.39929662287669077,-0.0240893152689659,0.986,0.6652916688519642
+"one at a time, wind exposure added: Grassland",spatial error (ML),1677,0.3978944095281578,-0.02540816675374311,0.99,0.6715561834391331
+"one at a time, wind exposure added: Cropland",OLS,1677,0.1840698013757449,0.3093463281507737,0.001,
+"one at a time, wind exposure added: Cropland",spatial lag (ML),1677,0.4026486463990019,-0.025278388386585016,0.99,0.6373994127622836
+"one at a time, wind exposure added: Cropland",spatial error (ML),1677,0.3967956364146489,-0.02422570702488491,0.983,0.6514869408224719
+"one at a time, wind exposure added: Built-up",OLS,1677,0.15192141313039775,0.35357410863212263,0.001,
+"one at a time, wind exposure added: Built-up",spatial lag (ML),1677,0.4077573943826299,-0.02321859881264034,0.979,0.6633353663987887
+"one at a time, wind exposure added: Built-up",spatial error (ML),1677,0.40735219343217766,-0.026845509506063993,0.996,0.6764191983953103
+"one at a time, wind exposure added: Open water",OLS,1677,0.1289187045848016,0.3589035129617775,0.001,
+"one at a time, wind exposure added: Open water",spatial lag (ML),1677,0.39785246440810196,-0.025711144029946682,0.988,0.6731970685098092
+"one at a time, wind exposure added: Open water",spatial error (ML),1677,0.3957108772638841,-0.025908259992368374,0.989,0.6792975625332043
+"one at a time, wind exposure added: Wetland",OLS,1677,0.12834983161841795,0.35836941876230755,0.001,
+"one at a time, wind exposure added: Wetland",spatial lag (ML),1677,0.39728176795040393,-0.02642082836064354,0.995,0.6731025750069036
+"one at a time, wind exposure added: Wetland",spatial error (ML),1677,0.39449343130580095,-0.02629552679624252,0.994,0.6783771039411904
+"one at a time, wind exposure added: Shrubland",OLS,1677,0.1281324005382085,0.3582717656090969,0.001,
+"one at a time, wind exposure added: Shrubland",spatial lag (ML),1677,0.39726736520454264,-0.026532443762958817,0.995,0.6734251407762053
+"one at a time, wind exposure added: Shrubland",spatial error (ML),1677,0.39436508405888526,-0.02626504305154023,0.993,0.6784537626593635
+"one at a time, wind exposure added: Mean tree height",OLS,1677,0.21188427880237815,0.3066760855560321,0.001,
+"one at a time, wind exposure added: Mean tree height",spatial lag (ML),1677,0.41414847414433886,-0.020298787196001637,0.963,0.6194247240824943
+"one at a time, wind exposure added: Mean tree height",spatial error (ML),1677,0.4118256355533165,-0.023881476514700115,0.981,0.6411649895529707
