@@ -10,7 +10,7 @@ Written 2026-12-04 after Cole rejected version C at 3 h as the headline (see sec
 - **Status update every ~5 min while jobs run** (big heading + time left). Give realistic ETAs: past plans ran 4-8x
   faster than estimated (one LOSO run of the best model = ~9 s; a nested set of 46 x 45 fits = ~4.5 min on 8 cores).
 - Run straight through all steps; stop only if something is impossible or a result is wildly off.
-- Machine: 8 cores / 8 GB, `.venv/bin/python`, repo root `/Users/cole/milestone_1_stat4243`.
+- Machine: 8 cores / 8 GB, `.venv/bin/python`, repo root `/Users/cole/StormSight`.
   Never run Anthony's U-Net. Keep the 2024-2025 storms.
 - **Folder rule:** all new code and outputs go in `storm_surprise/`. Every other folder (`short_lead/`,
   `model_fixes/`, `outage/`, `cnn/`, `M3/`, ...) and `outage_pipeline.py` are **import/read-only**. Do not call

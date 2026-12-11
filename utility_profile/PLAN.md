@@ -18,7 +18,7 @@ prospective test (already written in `model_fixes/REPORT.md` section 2; needs on
 - **Status update every ~5 min while jobs run** (big heading + time left). Realistic ETAs: past plans ran 4-8x faster
   than estimated (one leave-one-storm-out run of the best model = ~9 s on 8 cores).
 - Run straight through; stop only if something is impossible or wildly off.
-- Machine: 8 cores / 8 GB RAM, `.venv/bin/python`, repo root `/Users/cole/milestone_1_stat4243`. Never run Anthony's
+- Machine: 8 cores / 8 GB RAM, `.venv/bin/python`, repo root `/Users/cole/StormSight`. Never run Anthony's
   U-Net. Keep the 2024-2025 storms. Stream big files (pyarrow), never load a whole yearly EAGLE-I CSV into pandas.
 - **Folder rule:** all new code and outputs in `utility_profile/`. Every other folder (`short_lead/`, `model_fixes/`,
   `storm_surprise/`, `outage/`, `cnn/`, ...) and `outage_pipeline.py` are import/read-only. Do not call functions that

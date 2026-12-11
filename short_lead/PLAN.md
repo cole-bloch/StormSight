@@ -4,7 +4,7 @@ Written 2026-12-03 for a fresh Claude Code chat with no memory of earlier sessio
 
 ## 0. Who you are working for and how
 
-Cole Bloch, STAT 4243 student. Repo: `cole-bloch/StormSight` (private), local copy `/Users/cole/milestone_1_stat4243`.
+Cole Bloch, STAT 4243 student. Repo: `cole-bloch/StormSight` (private), local copy `/Users/cole/StormSight`.
 Python is `.venv/bin/python`. Teammates: Anthony (CNN, U-Net, boundary tracker, and the project's best XGBoost) and Mark (simulation work).
 
 Working rules (all come from Cole's direct requests):

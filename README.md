@@ -1,4 +1,4 @@
-# STAT 4243 — Hurricane power-outage prediction
+# StormSight — hurricane power-outage prediction (STAT 4243)
 
 ## The final pipeline (December 2026)
 
