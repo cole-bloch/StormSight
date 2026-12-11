@@ -27,7 +27,7 @@ error of a simple guess with a 71.2% hit rate; the same outage model fed NOAA's 
 | Other versions of our forecast (pictures only, fewer weather models, with NOAA's hurricane models, strict clock) | `homemade/REPORT.md` |
 | Boundary-tracker outlines given straight to the outage model (Cole's PLAN.md tests) | `unet_features/REPORT.md` |
 | Wind-zone step (CATE, 34 / 50 / 64 kt) and stability check | `cate/`, `pcs/` |
-| Earlier XGBoost work: short leads, fixes, storm surprise, utility profiles | `WHAT_HELPED.md` and the folders it names |
+| Earlier XGBoost work: short leads, fixes, storm surprise, utility profiles | `side_projects/WHAT_HELPED.md` and the folders it names |
 | Old CNN and transformer experiments (write-up and result tables; code removed) | `cnn/REPORT.md`, `cnn/EXPERIMENTS_LOG.md`, `data/processed/cnn/` |
 | Milestone 1-3 material (GRU, Mark's simulation, notebooks, write-ups) | not on this branch; see below |
 
@@ -117,6 +117,9 @@ Small processed outputs (labels, Sentinel-2 checks, patch counts, learning curve
 
 | Path | What it is |
 |---|---|
+| `final_report/` | The paper (LaTeX, tables, figures) |
+| `followup/` | Paper sections 6.2-6.6: unified models, what drives the forecast, terrain, every storm, decision scoring |
+| `stress_test/` | Paper section 6.7: synthetic counties (stress tests) |
 | `homemade/` | The final pipeline: our own storm forecast, Monte Carlo, outage runs, checks, report and PDF |
 | `best_model/` | The outage model (average of four XGBoost versions), the NOAA-fed reference and the search behind it |
 | `satellite/` | Satellite network (CNN), the boosted-tree storm forecast and their scores |
@@ -124,13 +127,27 @@ Small processed outputs (labels, Sentinel-2 checks, patch counts, learning curve
 | `cnn/` | County U-Net (Sentinel-2 tiles, training, land measures) and the weather-feature builders the tables use |
 | `outage/` | The earlier best XGBoost (`best_xgboost.py`), its table and the county land test |
 | `short_lead/`, `model_fixes/`, `weighted_scoring/` | Build the lead-time tables and the NOAA-fed XGBoost results; scoring |
-| `storm_surprise/`, `utility_profile/` | Two later experiments on the NOAA-fed XGBoost (see `WHAT_HELPED.md`) |
 | `unet_features/`, `cate/`, `pcs/` | Boundary-tracker outlines in the outage model; wind-zone step (CATE); stability check |
 | `outage_pipeline.py`, `inputs_pipeline.py`, `feature_sets.py`, `modeling_prep.py` | Shared data pipeline: storms, labels, inputs, folds |
-| `label_check.py`, `leakage_check.py`, `imagery_preview.py` | Data checks |
+| `label_check.py`, `leakage_check.py` | Data checks |
 | `data_inputs.md`, `DECISIONS.md` | What the tabular inputs are and the judgment calls behind them |
 | `paper_style.py`, `figures/paper/` | Shared figure style and paper figures |
 | `data/processed/`, `data/satellite/` | Small tables, trained models and score files; `data/raw/` is not in git |
+
+## Side projects (not in the paper)
+
+Work that is not part of the paper lives in `side_projects/`, so nothing is lost:
+
+| Path | What it is |
+|---|---|
+| `side_projects/storm_surprise/` | Using outages already seen earlier in a storm (Florida) to update later counties (South Carolina); did not help |
+| `side_projects/utility_profile/` | Utility and county weather profiles; did not help |
+| `side_projects/working_ideas/` | Ideas not started (TabPFN, latent storm factor, gust correction, typhoons, literature) |
+| `side_projects/WHAT_HELPED.md` | Every XGBoost experiment and whether it helped |
+| `side_projects/cole_images/` | Milestone 1 figures as PNGs and a PDF |
+| `side_projects/presentations/` | Poster, slide deck and the visual guide to the storm models |
+| `side_projects/imagery_preview.py` | Milestone 1 Sentinel-2 preview check |
+| `joint_training/` | Joint training of the three networks with the outage model (future work; to move into `side_projects/` once its downloads are stopped) |
 
 ## What is not on this branch
 

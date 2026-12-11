@@ -16,7 +16,7 @@ import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[2]
 OUT = HERE / "figures"
 OUT.mkdir(exist_ok=True)
 RES = ROOT / "homemade/results"

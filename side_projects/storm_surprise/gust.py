@@ -35,7 +35,7 @@ if __name__ == "__main__":
         res = Parallel(n_jobs=8, verbose=5)(delayed(_outer)(d, Z, tracks, h, storms) for h in storms)
         pd.concat(res, ignore_index=True).to_parquet(fn, index=False)
         print(f"nested B{TAG}: {time.time() - t0:.0f} s", flush=True)
-    pb_plain = pd.read_parquet(HERE.parent / f"short_lead/results/pred_B_L{L}.parquet")
+    pb_plain = pd.read_parquet(HERE.parents[1] / f"short_lead/results/pred_B_L{L}.parquet")
     pb = pd.read_parquet(fb)
     pb = pb_plain[KEY].merge(pb, on=KEY, how="left", validate="one_to_one")
     lead = Lead(L, table_dir=MF / "data", pb=pb, nb=pd.read_parquet(fn), tag=TAG)

@@ -14,7 +14,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 ROOT = Path("/Users/anthony/StormSight")
 SAT, BND = ROOT / "data/satellite", ROOT / "data/processed/boundary"
-OUT = ROOT / "StormSight storm models - visual guide.pdf"
+OUT = ROOT / "side_projects/presentations/StormSight storm models - visual guide.pdf"
 STEP, NM = 0.07, 1.852
 WINDS, QUADS = (34, 50, 64), ("ne", "se", "sw", "nw")
 WCOL = {34: "#ffd24a", 50: "#ff8a3c", 64: "#ff2d55"}

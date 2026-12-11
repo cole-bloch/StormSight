@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt                          # noqa: E402
 from matplotlib.backends.backend_pdf import PdfPages     # noqa: E402
 from PIL import Image                                    # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "Cole Images.pdf"
 FIG_DIR = HERE / "figures"

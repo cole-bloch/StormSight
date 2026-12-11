@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]          # repo root (this folder now lives in side_projects/)
 sys.path[:0] = [str(ROOT / "short_lead")]
 import hrrr_features as hf  # noqa: E402
 

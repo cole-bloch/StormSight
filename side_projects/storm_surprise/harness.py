@@ -22,7 +22,7 @@ import pandas as pd
 from joblib import Parallel, delayed
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[1]          # repo root (this folder now lives in side_projects/)
 SL, MF = ROOT / "short_lead", ROOT / "model_fixes"
 sys.path[:0] = [str(MF), str(SL), str(ROOT), str(ROOT / "cnn"), str(ROOT / "outage")]
 import common as mf  # noqa: E402  (model_fixes/common.py)

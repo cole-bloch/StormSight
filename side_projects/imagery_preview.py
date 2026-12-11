@@ -12,6 +12,9 @@ import numpy as np
 import pandas as pd
 import requests
 
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # repo root (this file now lives in side_projects/)
 import inputs_pipeline as ip
 import outage_pipeline as op
 
