@@ -45,3 +45,8 @@ data/satellite/adeck/
 
 # exported pages of the visual guide (the PDF is in the repository)
 visual guide figures/
+
+# joint training: PyTorch 2.9.1 for GPU training on macOS 14 (2.15 needs macOS 15 for MPS backward); data and logs
+joint_training/.torch/
+joint_training/data/
+joint_training/logs/
